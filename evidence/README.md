@@ -1,16 +1,6 @@
-# B?ng ch?ng th?c hi?n ? 2026-12-03
+# Bằng chứng · 2026-12-03
 
-B?i l?m c? nh?n, Codex h? tr?. Kh?ng c? nh?m red-team ??c l?p. Kh?ng t? khai ?i?m gi?ng vi?n.
-
-## K? ho?ch t?m commit
-
-1. Chu?n b? v? s?a UTF-8 cho ti?n tr?nh Python c? l?p tr?n Windows.
-2. Kh?o s?t d? li?u 10 d?ng.
-3. Ho?n thi?n ba skill, b?ng vai tr? gi? ??nh.
-4. Ph?ng th?, b?ng ch?ng script v? tr?ng th?i b?i th? agent.
-5. Th? quy t?c, SQL, SLA v? ki?m th? d? li?u t?ng h?p.
-6. Lineage, h?p ??ng, charter v? m?c tr??ng th?nh.
-7. Ki?m tra t?ng h?p, s?a l?i v? l?u k?t qu?.
-8. B?n giao ??i chi?u rubric/submission, ghi ph?n c?n thi?u.
-
-Owner/ng??ng/SLA trong b?i l? gi? ??nh thi?t k? cho CaseCo, kh?ng ph?i RACI ?? x?c nh?n ? Ng?y 2/3.
+Bài cá nhân, Codex hỗ trợ. Không khai nhận có nhóm red-team độc lập hoặc điểm giảng viên.
+Owner, ngưỡng và SLA là giả định thiết kế CaseCo, chưa có RACI Ngày 2/catalog Ngày 3 để xác nhận.
+Tám commit: chuẩn bị → khảo sát → ba skill → kiểm thử → SQL/SLA → quản trị → kiểm tra → bàn giao.
+Log máy là bằng chứng thực thi; đọc/review skill không tương đương chạy prompt trong phiên agent mới.

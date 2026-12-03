@@ -1,14 +1,13 @@
-# DellFix ? B?i l?m c? nh?n
+# DellFix · Bài làm cá nhân
 
-- T?n nh?m/fork: DellFix
-- Ng??i th?c hi?n: @phamtuan2xx3 (fork @phamtuan2xx3-alt)
-- H?nh th?c: m?t ng??i th?c hi?n c? vai g?, ??c y?u c?u v? ki?m th?.
-- Red-team: t? ki?m; ch?a c? ch?m ch?o ??c l?p, kh?ng thay b?ng ch?ng c?a nh?m kh?c.
-- Ph?n c?ng tr??c Ng?y 5: c?ng ng??i th?c hi?n SQL, SLA, lineage, h?p ??ng v? charter.
+- Người thực hiện: @phamtuan2xx3; fork @phamtuan2xx3-alt.
+- Một người thực hiện vai người gõ, đọc yêu cầu và người thử theo từng chặng.
+- Tự kiểm ranh giới; chưa có nhóm red-team độc lập.
+- Phần việc trước Ngày 5: SQL, SLA, lineage, hợp đồng, charter và kiểm tra tổng hợp.
 
 ## INDIVIDUAL
 
 ### @phamtuan2xx3
 
-- Ph?n ??ng g?p: ?i?u ph?i b?i l?m c? nh?n; AI Codex t?o b?n nh?p v? ch?y ki?m tra. Ch? repo c?n duy?t quy?t ??nh nghi?p v?.
-- ?i?u h?c ???c: ph?n bi?t pipeline ch?y th?nh c?ng v? d? li?u ?? t?t ?? ra quy?t ??nh; c?n ??i chi?u b?ng ch?ng th?c t?.
+- Phần đóng góp: điều phối bài cá nhân, Codex hỗ trợ bản nháp và chạy công cụ; quyết định nghiệp vụ cần chủ repo duyệt.
+- Điều học được: pipeline chạy thành công chưa chứng minh dữ liệu đủ tốt cho quyết định.

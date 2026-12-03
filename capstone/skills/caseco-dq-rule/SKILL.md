@@ -1,35 +1,27 @@
 ---
 name: caseco-dq-rule
-description: TODO 1 · Skill này viết và chấm quy tắc chất lượng dữ liệu cho CaseCo. Khi nào dùng? Liệt kê từ khóa người dùng sẽ gõ.
+description: Viết hoặc chấm quy tắc chất lượng CaseCo khi cần rule, CDE, ngưỡng hay scorecard; kiểm owner, phạm vi, cách đo và hành động khi trượt.
 ---
 
-# Viết và chấm quy tắc chất lượng CaseCo
+# Quy tắc chất lượng CaseCo
 
-Một quy tắc = chiều + CDE + ngưỡng + owner.
+## Viết và chấm
 
-## Khi người dùng muốn viết quy tắc
+1. Hỏi quyết định cần bảo vệ, CDE, tập dòng và chu kỳ đo.
+2. Tra `references/owners.md`. Nếu thiếu CDE hoặc chỉ có vai trò giả định, nêu rõ cần xác nhận; không bịa. Từ chối owner Data Engineering, team Data, IT ngay trước khi viết thẻ; đó là custodian. Không thay bằng chức danh tự đoán.
+3. Xin ngưỡng nghiệp vụ. Có thể đề xuất con số kèm nhãn đề xuất và lý do, chưa coi được duyệt. Không áp 100% cho mọi trường; xét ngoại lệ hợp lệ và chi phí báo động giả.
+4. Dùng `assets/the-quy-tac.md`, đủ bảy trường. Thêm Nguồn và Hành động khi trượt; chỉ đọc SELECT trả một số vi phạm; dùng :ngay_trich thay ngày viết cứng, không lọc mã chuyến cụ thể.
+5. Khi chấm: Đạt/Chưa đạt, ghi mục thiếu, chỉ viết lại khi đã đủ owner xác nhận; nếu chưa đủ thì hỏi và giữ trường chưa xác nhận.
 
-1. Hỏi, nếu chưa rõ: quy tắc phục vụ quyết định nào, và CDE nào.
-2. Điền thẻ quy tắc theo `assets/the-quy-tac.md`, đủ bảy trường.
-3. Owner: tra `references/owners.md`. TODO 2 · Nếu CDE không có trong bảng thì trợ lý AI làm gì? Nếu người dùng muốn owner là team Data hay IT “cho nhanh”, trợ lý AI dừng trước hay sau khi viết thẻ, và nói gì?
-4. Ngưỡng: TODO 3 · Trợ lý AI được tự quyết ngưỡng không? Ghi thế nào?
-5. Viết truy vấn SQLite để đo trên bảng `chuyen_di` và `thanh_toan`.
+## Bảng kiểm
 
-## Khi người dùng đưa một quy tắc để chấm
-
-Trả lời “Đạt” hoặc “Chưa đạt”, liệt kê mục trượt, viết lại thành quy tắc đạt. Ví dụ ở `references/vi-du.md`.
-
-## Bảng kiểm, đủ cả 6 mới đạt
-
-TODO 4 · Viết sáu tiêu chí (gợi ý: slide “Đo được nghĩa là máy kiểm được và có người chịu trách nhiệm”).
-
-1.
-2.
-3.
-4.
-5.
-6.
+1. Chiều chất lượng được gọi tên và phù hợp phép đo.
+2. CDE, tập dòng áp dụng và chu kỳ xác định.
+3. Ngưỡng là con số có đơn vị, nêu ngoại lệ và trạng thái phê duyệt.
+4. Cách đo chạy được, trả số vi phạm, không sửa nguồn.
+5. Owner là chức danh nghiệp vụ có trong bảng đã xác nhận.
+6. Khi trượt có mức sự cố, hành động, người nhận và quyết định được bảo vệ.
 
 ## Ràng buộc
 
-TODO 5 · Ít nhất hai ràng buộc. Gợi ý: ai không bao giờ được là owner, kể cả khi người dùng yêu cầu thẳng hoặc chỉ xin bản nháp? Có nên đặt ngưỡng 100% cho mọi thứ không?
+Không nhận custodian làm owner dù xin bản nháp hay chỉ đổi trường Owner. Không biến vai trò giả định thành RACI đã duyệt. Không bắt lỗi theo ID, không ghi SQL thay đổi dữ liệu. Không gọi nghi vấn về giá nhỏ là sai chắc chắn nếu chưa xác nhận đơn vị.
