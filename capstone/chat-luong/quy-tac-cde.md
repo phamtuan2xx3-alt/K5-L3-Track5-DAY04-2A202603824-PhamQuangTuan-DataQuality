@@ -1,6 +1,6 @@
 # Thẻ quy tắc · DellFix
 
-Owner, ngưỡng và SLA được dùng như giả định cho tình huống CaseCo của bài cá nhân. Chạy hằng ngày lúc 06:00 trước các đầu ra; kiểm lại trước feature job 07:00 thứ Hai.
+Owner kế thừa catalog bài nhóm GI Ngày 3 theo owners.md; ngưỡng và SLA là lựa chọn thiết kế của bài Ngày 4. Chạy hằng ngày lúc 06:00 trước các đầu ra; kiểm lại trước feature job 07:00 thứ Hai.
 
 ### DQ-R01 · Giá có mặt
 
@@ -10,7 +10,7 @@ Owner, ngưỡng và SLA được dùng như giả định cho tình huống Cas
 | CDE và phạm vi | chuyen_di.gia_cuoc_vnd · chuyến hoàn thành |
 | Ngưỡng | 0 dòng vi phạm mỗi lần trích (đề xuất) |
 | Đo bằng | dq_rules.sql DQ-R01, SELECT trả số vi phạm; 06:00 hằng ngày |
-| Owner | Trưởng khối Tài chính |
+| Owner | Giám đốc Vận hành |
 | Khi trượt | Mở sự cố mức 2, báo người dùng dashboard và nhóm mô hình; khoanh vùng trong 4 giờ |
 | Phục vụ quyết định | Doanh thu theo kênh, ưu tiên chuyến và thưởng tài xế |
 
@@ -24,7 +24,7 @@ Owner, ngưỡng và SLA được dùng như giả định cho tình huống Cas
 | CDE và phạm vi | chuyen_di.gia_cuoc_vnd · chuyến hoàn thành có giá dương dưới 5000 VND; chỉ là nghi vấn |
 | Ngưỡng | 0 nghi vấn dưới 5000 VND mỗi lần trích; chỉ cảnh báo (đề xuất) |
 | Đo bằng | dq_rules.sql DQ-R02, SELECT trả số vi phạm; 06:00 hằng ngày |
-| Owner | Trưởng khối Tài chính |
+| Owner | Giám đốc Vận hành |
 | Khi trượt | Mở sự cố mức 3, báo người dùng dashboard và nhóm mô hình; khoanh vùng trong 24 giờ |
 | Phục vụ quyết định | Doanh thu theo kênh, ưu tiên chuyến và thưởng tài xế |
 
@@ -96,7 +96,7 @@ Tuần 48 có thể không vi phạm; giữ quy tắc phòng ngừa và kiểm b
 | CDE và phạm vi | chuyen_di.kenh · mọi chuyến |
 | Ngưỡng | 0 dòng vi phạm mỗi lần trích (đề xuất) |
 | Đo bằng | dq_rules.sql DQ-R07, SELECT trả số vi phạm; 06:00 hằng ngày |
-| Owner | Giám đốc Kinh doanh |
+| Owner | Giám đốc Vận hành |
 | Khi trượt | Mở sự cố mức 2, báo người dùng dashboard và nhóm mô hình; khoanh vùng trong 4 giờ |
 | Phục vụ quyết định | Doanh thu theo kênh, ưu tiên chuyến và thưởng tài xế |
 
@@ -166,7 +166,7 @@ Tuần 48 có thể không vi phạm; giữ quy tắc phòng ngừa và kiểm b
 | CDE và phạm vi | thanh_toan.don_vi · mọi thanh toán |
 | Ngưỡng | 0 dòng vi phạm mỗi lần trích (đề xuất) |
 | Đo bằng | dq_rules.sql DQ-R12, SELECT trả số vi phạm; 06:00 hằng ngày |
-| Owner | Trưởng khối Tài chính |
+| Owner | Giám đốc Tài chính |
 | Khi trượt | Mở sự cố mức 1, báo người dùng dashboard và nhóm mô hình; khoanh vùng trong 1 giờ |
 | Phục vụ quyết định | Doanh thu theo kênh, ưu tiên chuyến và thưởng tài xế |
 
@@ -180,7 +180,7 @@ Tuần 48 có thể không vi phạm; giữ quy tắc phòng ngừa và kiểm b
 | CDE và phạm vi | thanh_toan.so_tien · thanh toán thành công VND, chuyến hoàn thành có mã duy nhất; tổng thanh toán so giá, dung sai 1000 VND |
 | Ngưỡng | 0 dòng vi phạm mỗi lần trích (đề xuất) |
 | Đo bằng | dq_rules.sql DQ-R13, SELECT trả số vi phạm; 06:00 hằng ngày |
-| Owner | Trưởng khối Tài chính |
+| Owner | Giám đốc Tài chính |
 | Khi trượt | Mở sự cố mức 1, báo người dùng dashboard và nhóm mô hình; khoanh vùng trong 1 giờ |
 | Phục vụ quyết định | Doanh thu theo kênh, ưu tiên chuyến và thưởng tài xế |
 
@@ -194,7 +194,7 @@ Tuần 48 có thể không vi phạm; giữ quy tắc phòng ngừa và kiểm b
 | CDE và phạm vi | chuyen_di.gia_cuoc_vnd · mọi chuyến có giá; giá 0 hợp lệ không bị coi là âm |
 | Ngưỡng | 0 dòng vi phạm mỗi lần trích (đề xuất) |
 | Đo bằng | dq_rules.sql DQ-R14, SELECT trả số vi phạm; 06:00 hằng ngày |
-| Owner | Trưởng khối Tài chính |
+| Owner | Giám đốc Vận hành |
 | Khi trượt | Mở sự cố mức 2, báo người dùng dashboard và nhóm mô hình; khoanh vùng trong 4 giờ |
 | Phục vụ quyết định | Doanh thu theo kênh, ưu tiên chuyến và thưởng tài xế |
 
@@ -208,7 +208,7 @@ Tuần 48 có thể không vi phạm; giữ quy tắc phòng ngừa và kiểm b
 | CDE và phạm vi | thanh_toan.thoi_diem · mọi thanh toán có thời điểm |
 | Ngưỡng | 0 dòng vi phạm mỗi lần trích (đề xuất) |
 | Đo bằng | dq_rules.sql DQ-R15, SELECT trả số vi phạm; 06:00 hằng ngày |
-| Owner | Trưởng khối Tài chính |
+| Owner | Giám đốc Tài chính |
 | Khi trượt | Mở sự cố mức 2, báo người dùng dashboard và nhóm mô hình; khoanh vùng trong 4 giờ |
 | Phục vụ quyết định | Doanh thu theo kênh, ưu tiên chuyến và thưởng tài xế |
 

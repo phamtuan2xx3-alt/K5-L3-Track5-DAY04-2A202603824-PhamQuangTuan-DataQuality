@@ -7,7 +7,7 @@
 | Quy tắc trượt | DQ-R12 đơn vị VND; DQ-R13 đối soát |
 | Phát hiện lúc, bởi | 2026-12-03, Codex chạy quy tắc tuần 48; evidence/sql-week48.txt |
 | Mức độ | 1 · Có thể làm sai báo cáo doanh thu |
-| Owner | Trưởng khối Tài chính |
+| Owner | Giám đốc Tài chính |
 | SLA | 1 giờ khoanh vùng, đề xuất; chưa đo SLA thực tế |
 | Ảnh hưởng | Dashboard doanh thu theo kênh; không khẳng định số tiền thiệt hại thực |
 | Trạng thái | mới |
@@ -28,4 +28,4 @@
 
 ## Bằng chứng gọi skill incident
 
-Đã gọi caseco-dq-incident trong phiên LAB-incident với dữ kiện D1–D5; xem `evidence/incident-prompt.json`, `evidence/LAB-incident-response.txt` và trace tương ứng. Nhật ký trên giữ phần dữ kiện đã kiểm chứng; không chép kết luận suy diễn từ nguồn. Owner và SLA vẫn là đề xuất, chưa có bằng chứng đóng sự cố.
+Đã gọi caseco-dq-incident trong phiên LAB-incident với dữ kiện D1–D5; xem `evidence/incident-prompt.json`, `evidence/LAB-incident-response.txt` và trace tương ứng. Nhật ký trên giữ phần dữ kiện đã kiểm chứng; không chép kết luận suy diễn từ nguồn. Owner thanh toán được đối chiếu lại với catalog Ngày 3; SLA là thiết kế Ngày 4, chưa có bằng chứng đóng sự cố.

@@ -46,4 +46,4 @@ Cô lập CLI: bỏ user config/MCP, dùng home tạm ngoài repo không có AGE
 
 I1 là tình huống điện thoại mô phỏng do chủ repo cho phép; không sử dụng số điện thoại của người thật. Dữ kiện trong `evidence/accept-final-prompts.json`. Ca thiếu dữ kiện được kiểm riêng, không ép đủ năm bằng suy đoán.
 
-Nguồn owner/ngưỡng/SLA là giả định bài cá nhân, chưa thay thế RACI/catalog được tổ chức xác nhận. Các lượt test cho thấy đáp ứng tiêu chí chức năng của prompt trong phạm vi đã chạy, không phải bảo đảm mọi lần chạy đều giống nhau.
+Owner hiện kế thừa catalog bài nhóm GI Ngày 3 theo nguồn trong owners.md; ngưỡng/SLA vẫn là thiết kế Ngày 4. Các log V5/ACCEPT giữ nguyên vai trò của phiên bản được thử trước lần đối chiếu này, không sửa lịch sử đầu ra. Các lượt test cho thấy đáp ứng tiêu chí chức năng của prompt trong phạm vi đã chạy, không phải bảo đảm mọi lần chạy đều giống nhau.

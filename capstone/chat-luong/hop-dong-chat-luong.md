@@ -2,7 +2,7 @@
 
 **Bên cung cấp:** Ứng dụng chuyến đi và hệ thống thanh toán CaseCo.
 **Bên sử dụng:** Pipeline doanh thu và nhóm mô hình tài xế.
-**Owner hợp đồng (chức danh):** Trưởng khối Tài chính phối hợp Giám đốc Vận hành (vai trò đề xuất, chưa ký).
+**Owner hợp đồng (chức danh):** Giám đốc Tài chính phối hợp Giám đốc Vận hành (vai trò đề xuất, chưa ký).
 
 | Cột | Kiểu | Đơn vị hoặc định dạng | Miền giá trị hợp lệ | Quy tắc (mã) | Chiều ODCS |
 |---|---|---|---|---|---|
@@ -16,7 +16,7 @@
 ## Thay đổi và vi phạm
 
 **Số ngày báo trước khi đổi kiểu hoặc đơn vị:** 7
-**Khi bên cung cấp vi phạm hợp đồng, ai quyết định chặn pipeline:** Trưởng khối Tài chính với doanh thu, Giám đốc Vận hành với quyết định tài xế; kỹ thuật thực thi theo SLA đã duyệt.
+**Khi bên cung cấp vi phạm hợp đồng, ai quyết định chặn pipeline:** Giám đốc Tài chính với doanh thu, Giám đốc Vận hành với quyết định tài xế; kỹ thuật thực thi theo SLA đã duyệt.
 **dbt contract có bắt được đổi đơn vị không:** Không nếu kiểu vẫn là INTEGER. Quy tắc đơn vị/miền/đối soát và cam kết thay đổi mới phát hiện được.
 
 Bảy ngày và dung sai là giả định đề xuất. Cần thống nhất phụ phí, hoàn tiền, nhiều giao dịch mỗi chuyến và thời hạn đối soát trước khi dùng thật; chưa có chữ ký nhà cung cấp.

@@ -67,7 +67,7 @@ Dựa trên SQL gốc 01–04, không sửa pipeline. COUNT(*) phụ thuộc s�
 
 **Thay đổi:** Hệ thống thanh toán ghi so_tien theo nghìn VND nhưng pipeline không chuyển đổi đơn vị.
 **Cột hạ nguồn bị ảnh hưởng:** thanh_toan.so_tien → stg_thanh_toan.so_tien → doanh_thu_theo_kenh.doanh_thu_vnd; đơn vị don_vi được chép ở bước 2 nhưng bước 3 không dùng để quy đổi. Mức giảm phụ thuộc tỷ trọng bản ghi bị đổi, chưa kết luận tỷ lệ tổng doanh thu.
-**Báo cho:** Trưởng khối Tài chính, người phụ trách nguồn thanh toán, người dùng dashboard và Giám đốc Kinh doanh; đây là vai trò giả định.
+**Báo cho:** Giám đốc Tài chính, người phụ trách nguồn thanh toán, người dùng dashboard và Giám đốc Kinh doanh; đây là vai trò giả định.
 **Chặn, cảnh báo hay cách ly:** Chặn đầu ra doanh thu theo DQ-R12 cho đến khi xác nhận phạm vi và đơn vị; không tự nhân 1000 trong CSV.
 **Vì sao:** Dữ liệu vẫn là số nguyên nên SQL chạy được nhưng cộng các số khác đơn vị sẽ sai quyết định. DQ-R13 giúp đối soát sau khi đơn vị đã hợp lệ.
 

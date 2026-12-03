@@ -1,0 +1,28 @@
+{
+  "day2": {
+    "repository": "C:\\PROJECT\\_VINstudy\\K5-L3-Track5-DAY02-GI-GovernanceCouncil",
+    "commit": "170d9f75b2383c7e8fe2068873e20ac556ea9683",
+    "source": "https://github.com/Nguyenvantung04/K5-L3-Track5-DAY02-GI-GovernanceCouncil/blob/170d9f75b2383c7e8fe2068873e20ac556ea9683/ngay-02/lab-hoi-dong.md",
+    "finding": "Lab 2 completed, learner assigned Operations owner role; no standalone RACI file found"
+  },
+  "day3": {
+    "repository": "C:\\PROJECT\\_VINstudy\\K5-L3-Track5-DAY03-GI-MetadataCatalog",
+    "commit": "f16e40de81b752e42294cbc4a7069a16c24a03d1",
+    "source": "https://github.com/Nguyenvantung04/K5-L3-Track5-DAY03-GI-MetadataCatalog/blob/f16e40de81b752e42294cbc4a7069a16c24a03d1/capstone/catalog/README.md",
+    "owners": {
+      "chuyen_di": "Giám đốc Vận hành",
+      "thanh_toan": "Giám đốc Tài chính"
+    },
+    "finding": "Completed catalog and glossary/catalog charter inherited; existing group submission, not a blank template"
+  },
+  "lms_downloads": {
+    "directory_outside_repo": "C:\\PROJECT\\_VINstudy\\K5-L3-Track5-DAY04-DellFix-DataQuality-phong-thu\\tai-lieu-ngay-2-3",
+    "files": [
+      "ngay-2-02-lab-2-phien-hoi-dong.html",
+      "ngay-2-04-slides-ngay-2.html",
+      "ngay-3-02-lab-3-catalog-lineage.html",
+      "ngay-3-04-slides-ngay-3.html"
+    ]
+  },
+  "no_credentials_in_repo": true
+}
