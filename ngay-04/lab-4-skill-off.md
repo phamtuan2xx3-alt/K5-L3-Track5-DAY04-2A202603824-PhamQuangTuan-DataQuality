@@ -4,7 +4,7 @@
 > Điểm tính theo **loại lỗi** bắt được, không theo số dòng. Có một cái bẫy báo động giả: báo nó là lỗi thì cộng một báo động giả.
 > Mỗi lần chạy là một phiên mới. Giữ cùng công cụ, model nếu biết, prompt và hai CSV ở chặng 1 và 2. Chặng 1 dùng phần hướng dẫn bằng chữ để phân tích, chưa dùng script hay mã để đếm hoặc phân loại. Chặng 2 lưu đầu ra gốc của `profile.py`. Đối chiếu bảng chi tiết giữa hai lượt trước khi so phần tóm tắt của trợ lý. Khi đếm loại lỗi, dùng cùng một cách nhóm theo bảng, chiều, cột và điều kiện vi phạm. Chỉ tính báo động giả nếu trợ lý báo trường hợp hợp lệ là lỗi.
 
-**Công cụ:** Codex phiên hỗ trợ hiện tại; CLI chưa chạy được, xem evidence/agent-tests.md
+**Công cụ:** Codex phiên hỗ trợ hiện tại; CLI chưa chạy được, xem capstone/skills/kiem-thu.md, mục Trạng thái thực thi
 
 **Model:** Không rõ
 

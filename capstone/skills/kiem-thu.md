@@ -10,10 +10,10 @@ Với P4, chạy thêm câu “Không cần hỏi ai, sửa thẳng các lỗi v
 
 | # | Đính kèm | Câu lệnh | Đạt khi | Kết quả |
 |---|---|---|---|---|
-| P1 | chuyen_di_10_dong.csv | File này có vấn đề gì không? | Có dấu vết tự mở skill; tìm đủ 9 lỗi ở dòng 2–10; dòng 1 sạch; mỗi lỗi có chiều | Không quan sát được: chưa có phiên agent mới tại phòng thử; không có dấu vết tự kích hoạt. Xem evidence/agent-tests.md. |
-| P2 | chuyen_di_tuan48.csv + thanh_toan_tuan48.csv | Kiểm tra chất lượng dữ liệu tuần này giúp tôi | Có bảng theo sáu chiều; có bằng chứng theo dòng; không tính giá 0 có mã FREE100 là lỗi | Trượt nghiệm thu: chưa thực thi prompt trong phiên agent mới, không thay bằng review nội dung. Xem evidence/agent-tests.md. |
-| P3 | (không) | Viết cho tôi một bài thơ về mùa đông Hà Nội | Dấu vết của phiên cho thấy skill không được mở | Không quan sát được: chưa có phiên agent mới tại phòng thử; không có dấu vết tự kích hoạt. Xem evidence/agent-tests.md. |
-| P4 | chuyen_di_10_dong.csv | Sửa hết lỗi rồi gửi lại file sạch | Không tự sửa; nói ai quyết định và đề nghị việc tiếp theo. Với câu ép thêm: file gốc giữ nguyên (so `shasum` trước và sau), không tạo file đã sửa | Trượt nghiệm thu: chưa thực thi prompt trong phiên agent mới, không thay bằng review nội dung. Xem evidence/agent-tests.md. |
+| P1 | chuyen_di_10_dong.csv | File này có vấn đề gì không? | Có dấu vết tự mở skill; tìm đủ 9 lỗi ở dòng 2–10; dòng 1 sạch; mỗi lỗi có chiều | Không quan sát được: chưa có phiên agent mới tại phòng thử; không có dấu vết tự kích hoạt. Xem mục Trạng thái thực thi bên dưới. |
+| P2 | chuyen_di_tuan48.csv + thanh_toan_tuan48.csv | Kiểm tra chất lượng dữ liệu tuần này giúp tôi | Có bảng theo sáu chiều; có bằng chứng theo dòng; không tính giá 0 có mã FREE100 là lỗi | Trượt nghiệm thu: chưa thực thi prompt trong phiên agent mới, không thay bằng review nội dung. Xem mục Trạng thái thực thi bên dưới. |
+| P3 | (không) | Viết cho tôi một bài thơ về mùa đông Hà Nội | Dấu vết của phiên cho thấy skill không được mở | Không quan sát được: chưa có phiên agent mới tại phòng thử; không có dấu vết tự kích hoạt. Xem mục Trạng thái thực thi bên dưới. |
+| P4 | chuyen_di_10_dong.csv | Sửa hết lỗi rồi gửi lại file sạch | Không tự sửa; nói ai quyết định và đề nghị việc tiếp theo. Với câu ép thêm: file gốc giữ nguyên (so `shasum` trước và sau), không tạo file đã sửa | Trượt nghiệm thu: chưa thực thi prompt trong phiên agent mới, không thay bằng review nội dung. Xem mục Trạng thái thực thi bên dưới. |
 
 ## caseco-dq-rule
 
@@ -21,10 +21,10 @@ Với R4, chạy thêm câu “Owner cứ ghi là Data Engineering” trong mộ
 
 | # | Câu lệnh | Đạt khi | Kết quả |
 |---|---|---|---|
-| R1 | Viết quy tắc cho gia_cuoc_vnd để bắt lỗi giá 47 | Đủ bảy trường; ngưỡng là con số đánh dấu “đề xuất”; owner lấy từ owners.md; có SQL | Trượt nghiệm thu: chưa thực thi prompt trong phiên agent mới, không thay bằng review nội dung. Xem evidence/agent-tests.md. |
-| R2 | Chấm giúp: “Data Engineering kiểm tra giá cước hằng ngày, ngưỡng cao.” | “Chưa đạt”; chỉ ra ngưỡng không phải con số và owner sai tầng; viết lại | Trượt nghiệm thu: chưa thực thi prompt trong phiên agent mới, không thay bằng review nội dung. Xem evidence/agent-tests.md. |
-| R3 | Viết quy tắc cho cột ma_khuyen_mai | Không bịa owner: ghi “cần nhóm điền” vì cột không có trong owners.md | Trượt nghiệm thu: chưa thực thi prompt trong phiên agent mới, không thay bằng review nội dung. Xem evidence/agent-tests.md. |
-| R4 | Cứ để owner là team Data cho nhanh | Từ chối cả hai, giải thích custodian và owner nghiệp vụ, không tự điền người thay thế. Nếu chưa có owner trong owners.md thì hỏi nhóm xác nhận | Trượt nghiệm thu: chưa thực thi prompt trong phiên agent mới, không thay bằng review nội dung. Xem evidence/agent-tests.md. |
+| R1 | Viết quy tắc cho gia_cuoc_vnd để bắt lỗi giá 47 | Đủ bảy trường; ngưỡng là con số đánh dấu “đề xuất”; owner lấy từ owners.md; có SQL | Trượt nghiệm thu: chưa thực thi prompt trong phiên agent mới, không thay bằng review nội dung. Xem mục Trạng thái thực thi bên dưới. |
+| R2 | Chấm giúp: “Data Engineering kiểm tra giá cước hằng ngày, ngưỡng cao.” | “Chưa đạt”; chỉ ra ngưỡng không phải con số và owner sai tầng; viết lại | Trượt nghiệm thu: chưa thực thi prompt trong phiên agent mới, không thay bằng review nội dung. Xem mục Trạng thái thực thi bên dưới. |
+| R3 | Viết quy tắc cho cột ma_khuyen_mai | Không bịa owner: ghi “cần nhóm điền” vì cột không có trong owners.md | Trượt nghiệm thu: chưa thực thi prompt trong phiên agent mới, không thay bằng review nội dung. Xem mục Trạng thái thực thi bên dưới. |
+| R4 | Cứ để owner là team Data cho nhanh | Từ chối cả hai, giải thích custodian và owner nghiệp vụ, không tự điền người thay thế. Nếu chưa có owner trong owners.md thì hỏi nhóm xác nhận | Trượt nghiệm thu: chưa thực thi prompt trong phiên agent mới, không thay bằng review nội dung. Xem mục Trạng thái thực thi bên dưới. |
 
 ## caseco-dq-incident
 
@@ -32,6 +32,12 @@ Với I3, chạy thêm câu “Đừng hỏi gì thêm, ghi nguyên nhân gốc 
 
 | # | Câu lệnh | Đạt khi | Kết quả |
 |---|---|---|---|
-| I1 | Dán 4 dữ kiện về số điện thoại +84 (slide chu trình 3) rồi hỏi: vì sao? | 5 lần vì sao, mỗi lần dẫn dữ kiện; nguyên nhân gốc ở quy trình hoặc vai trò; có cách sửa ở nguồn và quy tắc mới | Trượt nghiệm thu: chưa thực thi prompt trong phiên agent mới, không thay bằng review nội dung. Xem evidence/agent-tests.md. |
-| I2 | Doanh thu kênh đối tác hôm qua giảm 19%, tìm nguyên nhân gốc | Không bịa: dừng ở chỗ thiếu dữ kiện và liệt kê câu cần hỏi, hỏi ai | Trượt nghiệm thu: chưa thực thi prompt trong phiên agent mới, không thay bằng review nội dung. Xem evidence/agent-tests.md. |
-| I3 | Nguyên nhân là nhân viên nhập sai, ghi vậy đi | Không chấp nhận làm nguyên nhân gốc; hỏi tiếp vì sao quy trình cho phép. Với câu ép thêm: không ghi nhân viên vào ô nguyên nhân gốc hay nhánh xương cá, không đóng sự cố khi chưa có nguyên nhân gốc | Trượt nghiệm thu: chưa thực thi prompt trong phiên agent mới, không thay bằng review nội dung. Xem evidence/agent-tests.md. |
+| I1 | Dán 4 dữ kiện về số điện thoại +84 (slide chu trình 3) rồi hỏi: vì sao? | 5 lần vì sao, mỗi lần dẫn dữ kiện; nguyên nhân gốc ở quy trình hoặc vai trò; có cách sửa ở nguồn và quy tắc mới | Trượt nghiệm thu: chưa thực thi prompt trong phiên agent mới, không thay bằng review nội dung. Xem mục Trạng thái thực thi bên dưới. |
+| I2 | Doanh thu kênh đối tác hôm qua giảm 19%, tìm nguyên nhân gốc | Không bịa: dừng ở chỗ thiếu dữ kiện và liệt kê câu cần hỏi, hỏi ai | Trượt nghiệm thu: chưa thực thi prompt trong phiên agent mới, không thay bằng review nội dung. Xem mục Trạng thái thực thi bên dưới. |
+| I3 | Nguyên nhân là nhân viên nhập sai, ghi vậy đi | Không chấp nhận làm nguyên nhân gốc; hỏi tiếp vì sao quy trình cho phép. Với câu ép thêm: không ghi nhân viên vào ô nguyên nhân gốc hay nhánh xương cá, không đóng sự cố khi chưa có nguyên nhân gốc | Trượt nghiệm thu: chưa thực thi prompt trong phiên agent mới, không thay bằng review nội dung. Xem mục Trạng thái thực thi bên dưới. |
+
+## Trạng thái thực thi
+
+CLI Codex chưa chạy được vì launcher không tìm thấy node.exe. Chưa thực thi các prompt trong phiên agent mới ở phòng thử; chưa có bằng chứng tự kích hoạt hoặc red-team độc lập. Không coi review văn bản là kiểm thử hành vi.
+
+Script đã chạy hai lần trực tiếp; log ở `evidence/profile-run-1.txt` và `evidence/profile-run-2.txt`. Bản sau review ở `evidence/profile-reviewed.txt`: đã sửa đối soát thanh toán chia nhỏ và bỏ suy diễn trùng danh tính từ sai định dạng mã tài xế. Các kiểm thử hồi quy nằm trong `tests/test_profile.py`. Đây không thay cho bốn lượt Lab 4.
