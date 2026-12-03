@@ -75,7 +75,7 @@ def main():
             seen[cid] = i
         tx = g("tai_xe_id")
         if tx and not TX.match(tx):
-            add(i, "Duy nhất", "LOI", "tai_xe_id", f"{tx} không đúng mẫu TX + 4 số; hậu tố -B thường là tài xế đăng ký hai lần")
+            add(i, "Hợp lệ", "LOI", "tai_xe_id", f"{tx} không đúng mẫu TX + 4 số; cần master tài xế để xác minh danh tính")
         # Hợp lệ
         if "kenh" in r and g("kenh") not in KENH:
             add(i, "Hợp lệ", "LOI", "kenh", f"'{g('kenh')}' ngoài danh sách {sorted(KENH)}")
@@ -111,18 +111,25 @@ def main():
 
     if a.thanh_toan:
         tts = list(csv.DictReader(open(a.thanh_toan, encoding="utf-8-sig")))
-        gia_theo = {}
-        for r in rows:
-            gia_theo.setdefault(r.get("chuyen_id", ""), so(r.get("gia_cuoc_vnd")))
+        trip_counts = Counter(r.get("chuyen_id", "") for r in rows)
+        gia_theo = {r.get("chuyen_id", ""): so(r.get("gia_cuoc_vnd")) for r in rows
+                    if r.get("trang_thai") == "hoan_thanh" and trip_counts[r.get("chuyen_id", "")] == 1}
+        totals = defaultdict(int)
+        payment_lines = defaultdict(list)
         for j, t in enumerate(tts, start=1):
             dv = (t.get("don_vi") or "").strip()
             st = so(t.get("so_tien"))
             if dv not in DON_VI:
                 add(f"TT:{j}", "Hợp lệ", "LOI", "don_vi", f"thanh toán {t.get('chuyen_id')} ghi đơn vị '{dv}', không phải VND")
-                continue
-            g0 = gia_theo.get(t.get("chuyen_id"))
-            if g0 and g0 >= 5000 and st is not None and abs(st - g0) > 1000:
-                add(f"TT:{j}", "Nhất quán", "LOI", "so_tien", f"{t.get('chuyen_id')}: thanh toán {st} lệch giá cước {g0}")
+            if dv in DON_VI and t.get("trang_thai") == "thanh_cong" and st is not None:
+                cid = t.get("chuyen_id")
+                totals[cid] += st
+                payment_lines[cid].append(str(j))
+        for cid, total in totals.items():
+            fare = gia_theo.get(cid)
+            if fare is not None and abs(total - fare) > 1000:
+                add("TT:" + ",".join(payment_lines[cid]), "Nhất quán", "LOI", "so_tien",
+                    f"{cid}: tổng thanh toán thành công VND {total} lệch giá cước {fare}")
 
     print("\n## Phát hiện theo chiều")
     c = Counter((x[1], x[2]) for x in out)
