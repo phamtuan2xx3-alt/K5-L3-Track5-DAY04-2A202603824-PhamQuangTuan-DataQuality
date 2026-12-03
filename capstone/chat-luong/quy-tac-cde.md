@@ -1,96 +1,232 @@
-# Quy tắc chất lượng cho CDE · Nhóm …
+# Thẻ quy tắc · DellFix
 
-> **Cuối buổi (phần capstone 2:25–2:45):** dùng skill `caseco-dq-rule` nháp ít nhất hai quy tắc cho mỗi CDE
-> `chuyen_di.gia_cuoc_vnd`, `chuyen_di.trang_thai`, `chuyen_di.tai_xe_id`. Nhóm quyết ngưỡng và owner.
-> Dòng **Nguồn:** ghi `Nhóm` nếu nhóm tự viết. Nếu dùng AI, ghi tên công cụ thực tế và phần nhóm chỉnh, ví dụ `Codex, nhóm sửa cách đo`. Đây là thói quen minh bạch về đóng góp của AI, dùng lại ở Ngày 13.
->
-> **Trước buổi Ngày 5:** thêm thẻ tới ít nhất 12 quy tắc (DQ-R07 trở đi), phủ đủ sáu chiều, có `chuyen_di.kenh`
-> và `thanh_toan.so_tien`/`thanh_toan.don_vi`, ít nhất một quy tắc đối chiếu hai bảng. Mỗi thẻ có
-> **Hành động khi trượt:** `chặn`, `cảnh báo` hoặc `cách ly`, và một câu SQL cùng mã trong `dq_rules.sql`.
->
-> Owner phải trùng `capstone/skills/caseco-dq-rule/references/owners.md`. Ngưỡng là con số.
-> "Khi trượt" ghi "Mở sự cố mức 1/2/3, báo <ai>". Cách viết theo `capstone/skills/caseco-dq-rule/assets/the-quy-tac.md`.
+Nguồn: Codex tạo bản nháp theo yêu cầu chủ repo. Owner/ngưỡng/SLA là đề xuất, chưa có phê duyệt nghiệp vụ. Chạy hằng ngày lúc 06:00 trước các đầu ra; kiểm lại trước feature job 07:00 thứ Hai.
 
-### DQ-R01 · …
+### DQ-R01 · Giá có mặt
 
 | Trường | Giá trị |
 |---|---|
-| Chiều | … |
-| CDE và phạm vi | `chuyen_di.gia_cuoc_vnd` · … |
-| Ngưỡng | … |
-| Đo bằng | `capstone/chat-luong/dq_rules.sql` DQ-R01 · chạy lúc … |
-| Owner | … |
-| Khi trượt | … |
-| Phục vụ quyết định | … |
+| Chiều | Đầy đủ |
+| CDE và phạm vi | chuyen_di.gia_cuoc_vnd · chuyến hoàn thành |
+| Ngưỡng | 0 dòng vi phạm mỗi lần trích (đề xuất) |
+| Đo bằng | dq_rules.sql DQ-R01, SELECT trả số vi phạm; 06:00 hằng ngày |
+| Owner | Trưởng khối Tài chính |
+| Khi trượt | Mở sự cố mức 2, báo người dùng dashboard và nhóm mô hình; khoanh vùng trong 4 giờ |
+| Phục vụ quyết định | Doanh thu theo kênh, ưu tiên chuyến và thưởng tài xế |
 
-**Nguồn:** … · **Hành động khi trượt:** …
+**Nguồn:** Codex, bản nháp chưa có duyệt nghiệp vụ · **Hành động khi trượt:** cách ly
 
-### DQ-R02 · …
-
-| Trường | Giá trị |
-|---|---|
-| Chiều | … |
-| CDE và phạm vi | `chuyen_di.gia_cuoc_vnd` · … |
-| Ngưỡng | … |
-| Đo bằng | `capstone/chat-luong/dq_rules.sql` DQ-R02 · chạy lúc … |
-| Owner | … |
-| Khi trượt | … |
-| Phục vụ quyết định | … |
-
-**Nguồn:** … · **Hành động khi trượt:** …
-
-### DQ-R03 · …
+### DQ-R02 · Giá nhỏ cần xác minh đơn vị
 
 | Trường | Giá trị |
 |---|---|
-| Chiều | … |
-| CDE và phạm vi | `chuyen_di.trang_thai` · … |
-| Ngưỡng | … |
-| Đo bằng | `capstone/chat-luong/dq_rules.sql` DQ-R03 · chạy lúc … |
-| Owner | … |
-| Khi trượt | … |
-| Phục vụ quyết định | … |
+| Chiều | Chính xác |
+| CDE và phạm vi | chuyen_di.gia_cuoc_vnd · chuyến hoàn thành có giá dương dưới 5000 VND; chỉ là nghi vấn |
+| Ngưỡng | 0 nghi vấn dưới 5000 VND mỗi lần trích; chỉ cảnh báo (đề xuất) |
+| Đo bằng | dq_rules.sql DQ-R02, SELECT trả số vi phạm; 06:00 hằng ngày |
+| Owner | Trưởng khối Tài chính |
+| Khi trượt | Mở sự cố mức 3, báo người dùng dashboard và nhóm mô hình; khoanh vùng trong 24 giờ |
+| Phục vụ quyết định | Doanh thu theo kênh, ưu tiên chuyến và thưởng tài xế |
 
-**Nguồn:** … · **Hành động khi trượt:** …
+**Nguồn:** Codex, bản nháp chưa có duyệt nghiệp vụ · **Hành động khi trượt:** cảnh báo
 
-### DQ-R04 · …
-
-| Trường | Giá trị |
-|---|---|
-| Chiều | … |
-| CDE và phạm vi | `chuyen_di.trang_thai` · … |
-| Ngưỡng | … |
-| Đo bằng | `capstone/chat-luong/dq_rules.sql` DQ-R04 · chạy lúc … |
-| Owner | … |
-| Khi trượt | … |
-| Phục vụ quyết định | … |
-
-**Nguồn:** … · **Hành động khi trượt:** …
-
-### DQ-R05 · …
+### DQ-R03 · Trạng thái có mặt
 
 | Trường | Giá trị |
 |---|---|
-| Chiều | … |
-| CDE và phạm vi | `chuyen_di.tai_xe_id` · … |
-| Ngưỡng | … |
-| Đo bằng | `capstone/chat-luong/dq_rules.sql` DQ-R05 · chạy lúc … |
-| Owner | … |
-| Khi trượt | … |
-| Phục vụ quyết định | … |
+| Chiều | Đầy đủ |
+| CDE và phạm vi | chuyen_di.trang_thai · mọi chuyến |
+| Ngưỡng | 0 dòng vi phạm mỗi lần trích (đề xuất) |
+| Đo bằng | dq_rules.sql DQ-R03, SELECT trả số vi phạm; 06:00 hằng ngày |
+| Owner | Giám đốc Vận hành |
+| Khi trượt | Mở sự cố mức 2, báo người dùng dashboard và nhóm mô hình; khoanh vùng trong 4 giờ |
+| Phục vụ quyết định | Doanh thu theo kênh, ưu tiên chuyến và thưởng tài xế |
 
-**Nguồn:** … · **Hành động khi trượt:** …
+**Nguồn:** Codex, bản nháp chưa có duyệt nghiệp vụ · **Hành động khi trượt:** cách ly
 
-### DQ-R06 · …
+Tuần 48 có thể không vi phạm; giữ quy tắc phòng ngừa và kiểm bằng fixture tổng hợp.
+
+### DQ-R04 · Trạng thái đúng miền
 
 | Trường | Giá trị |
 |---|---|
-| Chiều | … |
-| CDE và phạm vi | `chuyen_di.tai_xe_id` · … |
-| Ngưỡng | … |
-| Đo bằng | `capstone/chat-luong/dq_rules.sql` DQ-R06 · chạy lúc … |
-| Owner | … |
-| Khi trượt | … |
-| Phục vụ quyết định | … |
+| Chiều | Hợp lệ |
+| CDE và phạm vi | chuyen_di.trang_thai · trạng thái không trống |
+| Ngưỡng | 0 dòng vi phạm mỗi lần trích (đề xuất) |
+| Đo bằng | dq_rules.sql DQ-R04, SELECT trả số vi phạm; 06:00 hằng ngày |
+| Owner | Giám đốc Vận hành |
+| Khi trượt | Mở sự cố mức 1, báo người dùng dashboard và nhóm mô hình; khoanh vùng trong 1 giờ |
+| Phục vụ quyết định | Doanh thu theo kênh, ưu tiên chuyến và thưởng tài xế |
 
-**Nguồn:** … · **Hành động khi trượt:** …
+**Nguồn:** Codex, bản nháp chưa có duyệt nghiệp vụ · **Hành động khi trượt:** chặn
+
+### DQ-R05 · Tài xế có mặt
+
+| Trường | Giá trị |
+|---|---|
+| Chiều | Đầy đủ |
+| CDE và phạm vi | chuyen_di.tai_xe_id · chuyến hoàn thành |
+| Ngưỡng | 0 dòng vi phạm mỗi lần trích (đề xuất) |
+| Đo bằng | dq_rules.sql DQ-R05, SELECT trả số vi phạm; 06:00 hằng ngày |
+| Owner | Giám đốc Vận hành |
+| Khi trượt | Mở sự cố mức 2, báo người dùng dashboard và nhóm mô hình; khoanh vùng trong 4 giờ |
+| Phục vụ quyết định | Doanh thu theo kênh, ưu tiên chuyến và thưởng tài xế |
+
+**Nguồn:** Codex, bản nháp chưa có duyệt nghiệp vụ · **Hành động khi trượt:** cách ly
+
+### DQ-R06 · Định dạng tài xế
+
+| Trường | Giá trị |
+|---|---|
+| Chiều | Hợp lệ |
+| CDE và phạm vi | chuyen_di.tai_xe_id · tài xế không trống; không chứng minh trùng danh tính |
+| Ngưỡng | 0 dòng vi phạm mỗi lần trích (đề xuất) |
+| Đo bằng | dq_rules.sql DQ-R06, SELECT trả số vi phạm; 06:00 hằng ngày |
+| Owner | Giám đốc Vận hành |
+| Khi trượt | Mở sự cố mức 2, báo người dùng dashboard và nhóm mô hình; khoanh vùng trong 4 giờ |
+| Phục vụ quyết định | Doanh thu theo kênh, ưu tiên chuyến và thưởng tài xế |
+
+**Nguồn:** Codex, bản nháp chưa có duyệt nghiệp vụ · **Hành động khi trượt:** cách ly
+
+### DQ-R07 · Miền kênh
+
+| Trường | Giá trị |
+|---|---|
+| Chiều | Hợp lệ |
+| CDE và phạm vi | chuyen_di.kenh · mọi chuyến |
+| Ngưỡng | 0 dòng vi phạm mỗi lần trích (đề xuất) |
+| Đo bằng | dq_rules.sql DQ-R07, SELECT trả số vi phạm; 06:00 hằng ngày |
+| Owner | Giám đốc Kinh doanh |
+| Khi trượt | Mở sự cố mức 2, báo người dùng dashboard và nhóm mô hình; khoanh vùng trong 4 giờ |
+| Phục vụ quyết định | Doanh thu theo kênh, ưu tiên chuyến và thưởng tài xế |
+
+**Nguồn:** Codex, bản nháp chưa có duyệt nghiệp vụ · **Hành động khi trượt:** cách ly
+
+### DQ-R08 · Mã chuyến duy nhất
+
+| Trường | Giá trị |
+|---|---|
+| Chiều | Duy nhất |
+| CDE và phạm vi | chuyen_di.chuyen_id · số dòng thừa theo mã, không tự xóa |
+| Ngưỡng | 0 dòng vi phạm mỗi lần trích (đề xuất) |
+| Đo bằng | dq_rules.sql DQ-R08, SELECT trả số vi phạm; 06:00 hằng ngày |
+| Owner | Giám đốc Vận hành |
+| Khi trượt | Mở sự cố mức 1, báo người dùng dashboard và nhóm mô hình; khoanh vùng trong 1 giờ |
+| Phục vụ quyết định | Doanh thu theo kênh, ưu tiên chuyến và thưởng tài xế |
+
+**Nguồn:** Codex, bản nháp chưa có duyệt nghiệp vụ · **Hành động khi trượt:** chặn
+
+### DQ-R09 · Thứ tự thời gian
+
+| Trường | Giá trị |
+|---|---|
+| Chiều | Nhất quán |
+| CDE và phạm vi | chuyen_di.ket_thuc_luc · chuyến có hai thời điểm hợp lệ |
+| Ngưỡng | 0 dòng vi phạm mỗi lần trích (đề xuất) |
+| Đo bằng | dq_rules.sql DQ-R09, SELECT trả số vi phạm; 06:00 hằng ngày |
+| Owner | Giám đốc Vận hành |
+| Khi trượt | Mở sự cố mức 2, báo người dùng dashboard và nhóm mô hình; khoanh vùng trong 4 giờ |
+| Phục vụ quyết định | Doanh thu theo kênh, ưu tiên chuyến và thưởng tài xế |
+
+**Nguồn:** Codex, bản nháp chưa có duyệt nghiệp vụ · **Hành động khi trượt:** cách ly
+
+### DQ-R10 · Kết thúc không tương lai
+
+| Trường | Giá trị |
+|---|---|
+| Chiều | Hợp lệ |
+| CDE và phạm vi | chuyen_di.ket_thuc_luc · chuyến có giờ kết thúc |
+| Ngưỡng | 0 dòng vi phạm mỗi lần trích (đề xuất) |
+| Đo bằng | dq_rules.sql DQ-R10, SELECT trả số vi phạm; 06:00 hằng ngày |
+| Owner | Giám đốc Vận hành |
+| Khi trượt | Mở sự cố mức 2, báo người dùng dashboard và nhóm mô hình; khoanh vùng trong 4 giờ |
+| Phục vụ quyết định | Doanh thu theo kênh, ưu tiên chuyến và thưởng tài xế |
+
+**Nguồn:** Codex, bản nháp chưa có duyệt nghiệp vụ · **Hành động khi trượt:** cách ly
+
+### DQ-R11 · Độ trễ vào kho
+
+| Trường | Giá trị |
+|---|---|
+| Chiều | Kịp thời |
+| CDE và phạm vi | chuyen_di.ghi_nhan_luc · mọi chuyến có ghi nhận; so với kết thúc hoặc đặt |
+| Ngưỡng | 0 dòng vi phạm mỗi lần trích (đề xuất) |
+| Đo bằng | dq_rules.sql DQ-R11, SELECT trả số vi phạm; 06:00 hằng ngày |
+| Owner | Giám đốc Vận hành |
+| Khi trượt | Mở sự cố mức 3, báo người dùng dashboard và nhóm mô hình; khoanh vùng trong 24 giờ |
+| Phục vụ quyết định | Doanh thu theo kênh, ưu tiên chuyến và thưởng tài xế |
+
+**Nguồn:** Codex, bản nháp chưa có duyệt nghiệp vụ · **Hành động khi trượt:** cảnh báo
+
+### DQ-R12 · Đơn vị tiền
+
+| Trường | Giá trị |
+|---|---|
+| Chiều | Hợp lệ |
+| CDE và phạm vi | thanh_toan.don_vi · mọi thanh toán |
+| Ngưỡng | 0 dòng vi phạm mỗi lần trích (đề xuất) |
+| Đo bằng | dq_rules.sql DQ-R12, SELECT trả số vi phạm; 06:00 hằng ngày |
+| Owner | Trưởng khối Tài chính |
+| Khi trượt | Mở sự cố mức 1, báo người dùng dashboard và nhóm mô hình; khoanh vùng trong 1 giờ |
+| Phục vụ quyết định | Doanh thu theo kênh, ưu tiên chuyến và thưởng tài xế |
+
+**Nguồn:** Codex, bản nháp chưa có duyệt nghiệp vụ · **Hành động khi trượt:** chặn
+
+### DQ-R13 · Đối soát thanh toán
+
+| Trường | Giá trị |
+|---|---|
+| Chiều | Nhất quán |
+| CDE và phạm vi | thanh_toan.so_tien · thanh toán thành công VND, chuyến hoàn thành có mã duy nhất; tổng thanh toán so giá, dung sai 1000 VND |
+| Ngưỡng | 0 dòng vi phạm mỗi lần trích (đề xuất) |
+| Đo bằng | dq_rules.sql DQ-R13, SELECT trả số vi phạm; 06:00 hằng ngày |
+| Owner | Trưởng khối Tài chính |
+| Khi trượt | Mở sự cố mức 1, báo người dùng dashboard và nhóm mô hình; khoanh vùng trong 1 giờ |
+| Phục vụ quyết định | Doanh thu theo kênh, ưu tiên chuyến và thưởng tài xế |
+
+**Nguồn:** Codex, bản nháp chưa có duyệt nghiệp vụ · **Hành động khi trượt:** chặn
+
+### DQ-R14 · Giá không âm
+
+| Trường | Giá trị |
+|---|---|
+| Chiều | Hợp lệ |
+| CDE và phạm vi | chuyen_di.gia_cuoc_vnd · mọi chuyến có giá; giá 0 hợp lệ không bị coi là âm |
+| Ngưỡng | 0 dòng vi phạm mỗi lần trích (đề xuất) |
+| Đo bằng | dq_rules.sql DQ-R14, SELECT trả số vi phạm; 06:00 hằng ngày |
+| Owner | Trưởng khối Tài chính |
+| Khi trượt | Mở sự cố mức 2, báo người dùng dashboard và nhóm mô hình; khoanh vùng trong 4 giờ |
+| Phục vụ quyết định | Doanh thu theo kênh, ưu tiên chuyến và thưởng tài xế |
+
+**Nguồn:** Codex, bản nháp chưa có duyệt nghiệp vụ · **Hành động khi trượt:** cách ly
+
+### DQ-R15 · Thanh toán không tương lai
+
+| Trường | Giá trị |
+|---|---|
+| Chiều | Hợp lệ |
+| CDE và phạm vi | thanh_toan.thoi_diem · mọi thanh toán có thời điểm |
+| Ngưỡng | 0 dòng vi phạm mỗi lần trích (đề xuất) |
+| Đo bằng | dq_rules.sql DQ-R15, SELECT trả số vi phạm; 06:00 hằng ngày |
+| Owner | Trưởng khối Tài chính |
+| Khi trượt | Mở sự cố mức 2, báo người dùng dashboard và nhóm mô hình; khoanh vùng trong 4 giờ |
+| Phục vụ quyết định | Doanh thu theo kênh, ưu tiên chuyến và thưởng tài xế |
+
+**Nguồn:** Codex, bản nháp chưa có duyệt nghiệp vụ · **Hành động khi trượt:** cách ly
+
+### DQ-R16 · Giờ kết thúc có mặt
+
+| Trường | Giá trị |
+|---|---|
+| Chiều | Đầy đủ |
+| CDE và phạm vi | chuyen_di.ket_thuc_luc · chuyến hoàn thành |
+| Ngưỡng | 0 dòng vi phạm mỗi lần trích (đề xuất) |
+| Đo bằng | dq_rules.sql DQ-R16, SELECT trả số vi phạm; 06:00 hằng ngày |
+| Owner | Giám đốc Vận hành |
+| Khi trượt | Mở sự cố mức 2, báo người dùng dashboard và nhóm mô hình; khoanh vùng trong 4 giờ |
+| Phục vụ quyết định | Doanh thu theo kênh, ưu tiên chuyến và thưởng tài xế |
+
+**Nguồn:** Codex, bản nháp chưa có duyệt nghiệp vụ · **Hành động khi trượt:** cách ly
+
+Tuần 48 có thể không vi phạm; giữ quy tắc phòng ngừa và kiểm bằng fixture tổng hợp.
+
