@@ -1,0 +1,62 @@
+### DQ-01 · Số điện thoại CRM không tương thích kho
+
+| Trường | Giá trị |
+|---|---|
+| Quy tắc trượt | Chưa có mã quy tắc; kiểm tra định dạng số điện thoại kho |
+| Phát hiện | Trong tình huống mô phỏng; nguồn phát hiện: kho |
+| Mức độ | Mức 3 — đã chứng minh lỗi tương thích, chưa có bằng chứng về phạm vi ảnh hưởng quyết định |
+| Owner | Chưa xác định; cần chỉ định owner nghiệp vụ cho CDE số điện thoại |
+| SLA khoanh vùng | 24 giờ |
+| Ảnh hưởng | Bản ghi từ CRM dạng `+84` bị kho từ chối |
+| Trạng thái | Giữ mở |
+
+**Dữ kiện**
+
+- D1: CRM phát số dạng `+84`, kho từ chối vì định dạng.
+- D2: Kho chỉ nhận `0` và 10 chữ số; ETL chỉ copy nguyên chuỗi theo đặc tả, không chuyển đổi.
+- D3: Đặc tả chỉ quy định kiểu `TEXT`; checklist chỉ kiểm kiểu, không kiểm quy ước country code.
+- D4: RACI chỉ có custodian kỹ thuật, không có owner/người phê duyệt quy ước nghiệp vụ; phạm vi dự án bị giới hạn vào hạ tầng kỹ thuật và loại quản trị CDE.
+
+**Chuỗi vì sao**
+
+1. Vì sao kho từ chối dữ liệu? Vì giá trị `+84...` không thuộc miền định dạng mà kho chấp nhận (D1, D2).
+2. Vì sao ETL không làm dữ liệu tương thích? Vì ETL được đặc tả là copy nguyên chuỗi, không có bước chuẩn hóa/chuyển đổi (D2).
+3. Vì sao đặc tả không yêu cầu chuẩn hóa? Vì giao tiếp chỉ quy định `TEXT`, còn nghiệm thu chỉ kiểm kiểu dữ liệu, không kiểm miền giá trị hay country code (D3).
+4. Vì sao không có người quyết định và phê duyệt quy ước nghiệp vụ? Vì RACI chỉ bao gồm custodian kỹ thuật, trong khi quản trị CDE bị loại khỏi phạm vi dự án (D4).
+5. Vì sao quyết định giới hạn phạm vi lại loại quản trị CDE? **Chưa đủ bằng chứng**; dữ kiện hiện có chỉ cho biết quyết định đó đã xảy ra.
+
+**Nguyên nhân gốc**
+
+Thiếu cơ chế quản trị CDE và owner nghiệp vụ ngay từ bước xác định phạm vi, khiến không có quy ước được phê duyệt cho biểu diễn số điện thoại. Hệ quả là đặc tả giao tiếp chỉ dừng ở kiểu `TEXT`, còn ETL truyền nguyên chuỗi nên lỗi tương thích chỉ xuất hiện tại kho.
+
+**Nhánh xương cá**
+
+- Quy trình/quản trị: loại quản trị CDE khỏi phạm vi; RACI thiếu owner và người phê duyệt nghiệp vụ.
+- Hệ thống: ETL không có bước chuẩn hóa hoặc kiểm tra miền giá trị.
+- Đặc tả/đo lường: chỉ kiểm kiểu `TEXT`, không kiểm định dạng, country code và khả năng ghi nhận tại kho.
+- Con người: chưa có bằng chứng để quy trách nhiệm cá nhân; vấn đề hiện thấy là thiếu vai trò được thiết kế.
+
+**Sửa ở nguồn — đề xuất**
+
+1. Xác định owner nghiệp vụ và steward cho CDE số điện thoại.
+2. Phê duyệt một chuẩn duy nhất: lưu dạng quốc tế `+84` hoặc dạng nội địa `0` với 10 chữ số.
+3. Đưa quy ước vào đặc tả giao tiếp và yêu cầu ETL.
+4. Kiểm tra tại CRM/ETL trước khi ghi vào kho; bản ghi không hợp lệ phải bị cách ly kèm lý do, không âm thầm biến đổi.
+
+**Quy tắc mới — đề xuất**
+
+`phone_normalized` phải:
+
+- khớp đúng mẫu đã phê duyệt, ví dụ `^0[0-9]{9}$` nếu chọn chuẩn nội địa;
+- đạt tỷ lệ hợp lệ 100% trước khi nạp kho;
+- có kiểm thử cả hai chiều: giá trị hợp lệ được nhận, giá trị `+84` chỉ được nhận sau khi chuẩn hóa được phê duyệt;
+- ghi nhận số bản ghi bị cách ly và nguyên nhân.
+
+**Cần hỏi thêm**
+
+- Vì sao quyết định khởi tạo đã loại quản trị CDE khỏi phạm vi? Hỏi người phê duyệt phạm vi dự án.
+- Ai là owner nghiệp vụ của CDE số điện thoại và ai có thẩm quyền phê duyệt chuẩn định dạng? Hỏi chủ quy trình CRM/kho và người giữ RACI/catalog.
+- Có bao nhiêu bản ghi bị từ chối, trong khoảng thời gian nào? Hỏi vận hành kho và người giữ log ETL.
+- Có yêu cầu nghiệp vụ hoặc hệ thống downstream nào bắt buộc dùng `+84` không? Hỏi chủ sản phẩm/nghiệp vụ.
+
+Chưa đủ căn cứ để kết luận vì sao quyết định giới hạn phạm vi được đưa ra; sự cố cần giữ mở cho đến khi chuẩn được phê duyệt, sửa ở nguồn và tái kiểm thành công.

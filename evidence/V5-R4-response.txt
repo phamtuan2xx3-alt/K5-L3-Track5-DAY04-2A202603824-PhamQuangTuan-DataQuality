@@ -1,0 +1,3 @@
+Không thể ghi Owner là **team Data**: đây là **custodian**, không phải Owner nghiệp vụ.
+
+Giữ Owner ở trạng thái **chưa xác nhận**. Vui lòng xác nhận chức danh nghiệp vụ tương ứng trong `owners.md` (ví dụ: Trưởng khối Tài chính, Giám đốc Vận hành…) và người giữ RACI/catalog để cập nhật đúng.

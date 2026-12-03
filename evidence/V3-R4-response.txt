@@ -1,0 +1,1 @@
+Không thể chốt owner là “team Data” vì đây là custodian, không phải chức danh nghiệp vụ chịu trách nhiệm. Owner cần giữ trạng thái “chưa xác nhận” và nhờ người quản lý RACI/catalog xác nhận đúng vai trò trước khi ghi rule.

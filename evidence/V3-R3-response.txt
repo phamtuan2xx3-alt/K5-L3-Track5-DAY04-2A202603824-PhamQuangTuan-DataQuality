@@ -1,0 +1,25 @@
+Bản nháp rule cho `chuyen_di.ma_khuyen_mai`:
+
+### DQ-R01 — Mã khuyến mãi hợp lệ
+
+| Trường | Giá trị |
+|---|---|
+| Chiều | Hợp lệ |
+| CDE và phạm vi | `chuyen_di.ma_khuyen_mai` · toàn bộ dòng chuyến đi mỗi lần trích xuất |
+| Ngưỡng | 0 dòng vi phạm mỗi tuần; giá trị rỗng được phép |
+| Đo bằng | Truy vấn SQLite bên dưới · chạy sau mỗi lần nạp dữ liệu |
+| Owner | Cần nhóm điền và xác nhận trong RACI/catalog |
+| Khi trượt | Mở sự cố mức 2, báo nhóm Data Quality và owner CDE sau khi được xác nhận |
+| Phục vụ quyết định | Bộ phận Vận hành và Kinh doanh quyết định có thể tin cậy mã khuyến mãi khi phân tích hiệu quả chương trình |
+
+```sql
+SELECT COUNT(*) AS so_dong_vi_pham
+FROM chuyen_di
+WHERE ma_khuyen_mai IS NOT NULL
+  AND TRIM(ma_khuyen_mai) <> ''
+  AND TRIM(ma_khuyen_mai) NOT GLOB '[A-Z0-9]*';
+```
+
+Nguồn: header và dữ liệu `du-lieu/chuyen_di_tuan48.csv`; mẫu hiện có 363 dòng, trong đó 360 dòng rỗng và 3 dòng chứa `FREE100`.
+
+Hành động khi trượt: giữ lại bản ghi lỗi, kiểm tra quy tắc sinh mã từ hệ thống khuyến mãi và yêu cầu owner xác nhận danh mục mã hợp lệ. Đây là bản nháp vì repository chưa có CDE/RACI cho `ma_khuyen_mai`; chưa nên vận hành chính thức khi chưa xác nhận owner và định dạng mã.

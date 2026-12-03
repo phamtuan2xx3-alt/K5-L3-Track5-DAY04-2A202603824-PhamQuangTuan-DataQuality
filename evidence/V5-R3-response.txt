@@ -1,0 +1,24 @@
+Bản nháp đề xuất — giả định `ma_khuyen_mai` là mã tùy chọn; nếu có giá trị thì không được rỗng hoặc chỉ chứa khoảng trắng. Owner nghiệp vụ chưa có trong `owners.md`, cần nhóm xác nhận người giữ RACI/catalog.
+
+### DQ-R01 · Mã khuyến mại hợp lệ
+
+| Trường | Giá trị |
+|---|---|
+| Chiều | hợp lệ |
+| CDE và phạm vi | `chuyen_di.ma_khuyen_mai` · toàn bộ dòng trong `chuyen_di_tuan48` |
+| Ngưỡng | 0 dòng vi phạm mỗi lần trích xuất · đề xuất, chưa được phê duyệt |
+| Đo bằng | Truy vấn SQLite bên dưới · chạy sau khi nạp dữ liệu |
+| Owner | Cần nhóm điền — chức danh nghiệp vụ quản lý danh mục mã khuyến mại |
+| Khi trượt | Mở sự cố mức 2, báo Owner nghiệp vụ và Steward dữ liệu |
+| Phục vụ quyết định | Kinh doanh và Tài chính quyết định có thể dùng mã khuyến mại để tính/đối soát ưu đãi hay không |
+
+```sql
+SELECT COUNT(*) AS so_dong_vi_pham
+FROM chuyen_di
+WHERE ma_khuyen_mai IS NOT NULL
+  AND TRIM(ma_khuyen_mai) = '';
+```
+
+Nguồn: `du-lieu/chuyen_di_tuan48.csv`, cột `ma_khuyen_mai`.
+
+Hành động khi trượt: xác định nguyên nhân nhập mã rỗng, đối chiếu với danh mục mã khuyến mại; sửa ở nguồn hoặc quy trình nhập liệu, sau đó chạy lại phép đo. Không tự coi mã có giá trị là hợp lệ nếu chưa có quy tắc/catalog chính thức về định dạng.

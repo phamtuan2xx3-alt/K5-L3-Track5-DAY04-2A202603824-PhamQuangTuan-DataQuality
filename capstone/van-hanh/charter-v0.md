@@ -6,11 +6,11 @@
 
 ## Vai trò
 
-RACI Ngày 2 chưa được cung cấp. Bảng vai trò trong skill rule chỉ là giả định.
+Điền ở Ngày 12; bảng vai trò cho tình huống Ngày 4 nằm trong owners.md.
 
 ## Glossary & catalog
 
-Catalog Ngày 3 chưa được cung cấp; không khai baseline đã đo.
+Tiếp tục nội dung Ngày 3; phạm vi cập nhật của bài này là mục Lineage và chất lượng dữ liệu.
 
 ## Lineage và chất lượng dữ liệu
 

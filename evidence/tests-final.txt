@@ -3,10 +3,12 @@ Exit code: 0
 test_clean_free_trip_and_cancelled_trip_do_not_raise (test_dq_rules.QualityRulesTest.test_clean_free_trip_and_cancelled_trip_do_not_raise) ... ok
 test_each_error_type_is_detected_with_unseen_ids_and_dates (test_dq_rules.QualityRulesTest.test_each_error_type_is_detected_with_unseen_ids_and_dates) ... ok
 test_bad_driver_format_does_not_assert_duplicate_identity (test_profile.ProfileTest.test_bad_driver_format_does_not_assert_duplicate_identity) ... ok
+test_headline_counts_definite_errors_separately_from_suspicions (test_profile.ProfileTest.test_headline_counts_definite_errors_separately_from_suspicions) ... ok
+test_payment_row_count_includes_failed_attempts (test_profile.ProfileTest.test_payment_row_count_includes_failed_attempts) ... ok
 test_split_successful_payments_and_failed_attempt_do_not_raise_mismatch (test_profile.ProfileTest.test_split_successful_payments_and_failed_attempt_do_not_raise_mismatch) ... ok
 test_isolated_child_can_print_vietnamese_to_pipe (test_setup_utf8.SetupUtf8Test.test_isolated_child_can_print_vietnamese_to_pipe) ... ok
 
 ----------------------------------------------------------------------
-Ran 5 tests in 0.304s
+Ran 7 tests in 0.531s
 
 OK

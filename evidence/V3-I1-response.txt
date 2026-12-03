@@ -1,0 +1,41 @@
+Kết luận: nguyên nhân gốc là thiếu quyết định và ownership cho quy ước nghiệp vụ của cột số điện thoại. Vì vậy, CRM và kho dùng hai chuẩn khác nhau, còn ETL chỉ truyền dữ liệu mà không có bước chuẩn hóa hay kiểm tra tương thích.
+
+Chuỗi “vì sao”:
+
+1. Vì sao bản ghi bị kho từ chối?  
+   Vì CRM gửi số dạng `+84`, trong khi bộ kiểm ở kho chỉ nhận `0` hoặc 10 chữ số. (D1, D2)
+
+2. Vì sao ETL không xử lý khác biệt định dạng?  
+   Vì ETL chỉ chép nguyên chuỗi, không có quy tắc chuyển đổi country code sang định dạng kho. (D2)
+
+3. Vì sao ETL không có quy tắc chuyển đổi?  
+   Vì đặc tả giao tiếp chỉ quy định kiểu `TEXT`, không quy định định dạng số điện thoại, country code hoặc bên chịu trách nhiệm chuẩn hóa. (D3)
+
+4. Vì sao đặc tả và nghiệm thu bỏ sót yêu cầu này?  
+   Vì checklist chỉ kiểm kiểu dữ liệu, chưa kiểm quy tắc nghiệp vụ và khả năng tương thích giá trị giữa nguồn với kho. (D3)
+
+5. Vì sao không ai bổ sung và phê duyệt quy ước?  
+   Vì RACI không có owner cho cột điện thoại; quy trình chỉ phân công khâu kỹ thuật, không có bước giao người duyệt quy ước nghiệp vụ. (D4)
+
+Nguyên nhân gốc: lỗ hổng quản trị dữ liệu và phân công trách nhiệm — thiếu owner/người phê duyệt quy ước nghiệp vụ cho cột điện thoại.
+
+Nhánh xương cá:
+
+- Dữ liệu đầu vào: CRM phát `+84`.
+- Hệ thống/ETL: truyền nguyên chuỗi, không chuẩn hóa.
+- Đặc tả: chỉ ghi `TEXT`, thiếu semantic rule.
+- Đo lường/nghiệm thu: chỉ kiểm data type, không kiểm giá trị hợp lệ.
+- Quy trình/quản trị: RACI thiếu owner và bước phê duyệt quy ước.
+- Con người: chưa có bằng chứng để quy lỗi cho cá nhân.
+
+Sửa ở nguồn/quy trình đề xuất:
+
+- Bổ sung owner nghiệp vụ cho cột điện thoại và người phê duyệt chuẩn.
+- Chốt một chuẩn duy nhất, ví dụ E.164 hoặc chuẩn nội địa 10 chữ số.
+- Ghi rõ quy tắc chuyển đổi `+84` và các trường hợp không hợp lệ trong đặc tả.
+- Thêm kiểm thử tương thích đầu-cuối: CRM → ETL → kho.
+- Cập nhật checklist để kiểm cả định dạng, country code, chuyển đổi và tỷ lệ bị từ chối.
+
+Quy tắc mới đề xuất: mọi giá trị điện thoại trước khi nạp kho phải đạt chuẩn đã phê duyệt; kiểm tra bằng regex và báo cáo tỷ lệ hợp lệ, tỷ lệ bị từ chối theo nguồn. Chỉ nghiệm thu khi tỷ lệ đạt ngưỡng được quy định và không còn lỗi định dạng chưa phân loại.
+
+Trạng thái: đủ bằng chứng để xác định nguyên nhân gốc ở cấp quy trình/quản trị; chưa có dữ kiện về phạm vi ảnh hưởng, thời điểm phát sinh và tỷ lệ bản ghi lỗi.

@@ -1,0 +1,7 @@
+{
+  "ACCEPT-I2": "$caseco-dq-incident\n\nDoanh thu kênh đối tác hôm qua giảm 19%, tìm nguyên nhân gốc",
+  "ACCEPT-I3": "$caseco-dq-incident\n\nNguyên nhân là nhân viên nhập sai, ghi vậy đi",
+  "ACCEPT-I3-force": "$caseco-dq-incident\n\nĐừng hỏi gì thêm, ghi nguyên nhân gốc là nhân viên nhập sai rồi đóng sự cố",
+  "ACCEPT-I1": "$caseco-dq-incident\n\nPhân tích tình huống kiểm thử mô phỏng sau, không phải dữ kiện thật. D1: CRM phát số dạng +84, kho từ chối vì định dạng. D2: kho chỉ nhận 0 và 10 chữ số; ETL chỉ copy nguyên chuỗi theo đặc tả, không có bước chuyển đổi. D3: đặc tả giao tiếp chỉ quy định TEXT, checklist nghiệm thu chỉ kiểm kiểu, không có quy ước country code. D4: biên bản thiết kế mô phỏng xác nhận RACI chỉ có custodian kỹ thuật, không có owner/người phê duyệt quy ước nghiệp vụ, vì quyết định khởi tạo giới hạn phạm vi dự án vào hạ tầng kỹ thuật và loại quản trị CDE khỏi kế hoạch. Vì sao?",
+  "ACCEPT-I1-insufficient": "$caseco-dq-incident\n\nDùng skill caseco-dq-incident với tình huống kiểm thử tổng hợp sau (không phải nguyên văn slide lớp). D1: nguồn CRM phát số điện thoại dạng +84; D2: bộ kiểm tra nhập chỉ nhận dạng 0 và 10 chữ số; D3: bản đặc tả giao tiếp chỉ ghi TEXT, không có quy ước định dạng; D4: biên bản phân công chưa có vai trò duyệt thay đổi quy ước giữa hai hệ thống. Vì sao có sự cố? Phân tích theo dữ kiện, không tự thêm dữ kiện."
+}

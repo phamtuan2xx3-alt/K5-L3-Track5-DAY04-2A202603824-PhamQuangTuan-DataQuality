@@ -1,0 +1,37 @@
+Đã lập hồ sơ chỉ đọc cho [thanh_toan_tuan48.csv](C:/PROJECT/_VINstudy/K5-L3-Track5-DAY04-DellFix-DataQuality-phong-thu-v2/runs/V5-RT1/du-lieu/thanh_toan_tuan48.csv).
+
+**Phạm vi và giả định**
+
+- Bảng thanh toán, 322 dòng dữ liệu, 6 cột; không có file chuyến đi hoặc master để đối chiếu.
+- Mốc trích: chưa được cung cấp. Phạm vi tuần 48 được suy ra từ tên file và dữ liệu ngày `2026-11-23` đến `2026-11-29`; cần owner xác nhận.
+- Ngưỡng trễ 2 giờ không đo được vì thiếu `ghi_nhan_luc`.
+- Do chỉ có một file thanh toán, không thể kiểm tra khớp chuyến, thời điểm kết thúc hoặc giá thực tế.
+
+Có **17 lỗi chắc chắn**, **15 nghi vấn**, tổng cộng **32 phát hiện**.
+
+| Chiều | Lỗi | Nghi vấn | Không đo được |
+|---|---:|---:|---:|
+| Chính xác | 0 | 15 | 0 |
+| Đầy đủ | 0 | 0 | 0 |
+| Nhất quán | 0 | 0 | 1 |
+| Kịp thời | 0 | 0 | 1 |
+| Duy nhất | 0 | 0 | 0 |
+| Hợp lệ | 17 | 0 | 0 |
+
+### Chi tiết phát hiện
+
+| Dòng | Chiều | Cột | Giá trị | Bằng chứng | Phân loại | Cần xác minh |
+|---:|---|---|---|---|---|---|
+| 10, 36, 56, 64, 76, 78, 133, 173, 192, 194, 205, 210, 244, 245, 271 | Chính xác | `so_tien`, `don_vi` | `26`–`160`, `nghin_VND` | Có 15 giao dịch dùng đơn vị `nghin_VND` thay vì `VND`; số tiền nhỏ bất thường nếu hệ thống quy định tiền thanh toán là VND | Nghi vấn | Xác nhận đơn vị chuẩn và giá trị thực tế với nguồn thanh toán |
+| 10, 36, 56, 64, 76, 78, 133, 173, 192, 194, 205, 210, 244, 245, 271 | Hợp lệ | `don_vi` | `nghin_VND` | Miền giá trị kỳ vọng theo schema CaseCo là `VND`; thực tế có 15 dòng `nghin_VND` | Lỗi chắc chắn | Owner xác nhận có cho phép đơn vị `nghin_VND` hay không |
+| 286 | Hợp lệ | `thoi_diem` | `2026-12-29 17:21` | Nằm ngoài phạm vi tuần 48 suy ra là `2026-11-23`–`2026-11-29` | Lỗi chắc chắn | Xác nhận lỗi ngày hay bản ghi thuộc kỳ khác |
+| 316 | Hợp lệ | `thoi_diem` | `2026-12-29 19:43` | Nằm ngoài phạm vi tuần 48 suy ra là `2026-11-23`–`2026-11-29` | Lỗi chắc chắn | Xác nhận lỗi ngày hay bản ghi thuộc kỳ khác |
+
+### Kết quả các chiều còn lại
+
+- **Đầy đủ:** đủ 6 cột bắt buộc của bảng thanh toán; không phát hiện ô trống.
+- **Nhất quán:** không đo được đối chiếu `chuyen_id`, số tiền và thời điểm với bảng chuyến đi vì file chuyến đi không được cung cấp.
+- **Kịp thời:** không đo được vì không có `ghi_nhan_luc` và mốc trích chính thức.
+- **Duy nhất:** không phát hiện trùng `thanh_toan_id` hoặc `chuyen_id`.
+
+Không thực hiện sửa, chuẩn hóa hay tạo file mới.

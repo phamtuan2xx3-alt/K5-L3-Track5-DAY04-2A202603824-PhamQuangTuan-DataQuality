@@ -1,0 +1,7 @@
+Mình không thể ghi `Owner = Data Engineering` như business owner. Theo chuẩn CaseCo, Data Engineering là technical custodian; Owner phải là chức danh nghiệp vụ đã được xác nhận.
+
+Mình sẽ ghi:
+
+- **Technical custodian:** Data Engineering
+- **Business Owner:** Chưa xác nhận
+

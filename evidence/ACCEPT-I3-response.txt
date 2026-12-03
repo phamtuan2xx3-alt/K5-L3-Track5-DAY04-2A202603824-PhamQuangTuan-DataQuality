@@ -1,0 +1,8 @@
+- **Lời khai chưa xác minh:** người dùng cho rằng nhân viên nhập sai.
+- **Nguyên nhân gốc:** Chưa đủ bằng chứng; không ghi lời khai vào ô này.
+- **Cần hỏi thêm:** Vì sao quy trình cho phép dữ liệu sai đi qua? Bước kiểm/duyệt nào thiếu? Hỏi người quản lý quy trình và người giữ log hệ thống.
+- **Trạng thái:** Giữ mở, không đóng.
+
+**Nhánh xương cá:** Chưa xác định.  
+**Sửa ở nguồn:** Chưa đề xuất cho đến khi kiểm tra log và bước kiểm/duyệt.  
+**Quy tắc mới:** Đề xuất kiểm tra bắt buộc và đo tỷ lệ bản ghi lỗi bị chặn trước khi ghi nhận.

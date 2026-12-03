@@ -1,0 +1,38 @@
+2026-12-03T04:47:31.705342Z ERROR codex_core::tools::router: error=Exit code: 1
+Wall time: 0.6 seconds
+Output:
+### DQ-<số> · <tên ngắn của sự cố>
+
+| Trường | Giá trị |
+|---|---|
+| Quy tắc trượt | <mã và tên quy tắc, hoặc “chưa có quy tắc”> |
+| Phát hiện lúc, bởi | <thời điểm> · <ai hoặc kiểm tra nào> |
+| Mức độ | <1/2/3> · <lý do một câu> |
+| Owner | <chức danh nghiệp vụ> |
+| SLA | <theo mức độ> |
+| Ảnh hưởng | <bên dùng phía dưới> |
+| Trạng thái | mới / đang xử lý / đã sửa nguồn / đã đóng |
+
+**Dữ kiện:** D1 … D2 …
+
+**5 lần vì sao**
+1. Vì sao …? Vì … (D_)
+2. …
+5. …
+
+**Nguyên nhân gốc:** … · **Nhánh xương cá:** …
+
+**Sửa ở nguồn:** … · **Quy tắc mới:** … · **Cần hỏi thêm:** …
+
+
+--- owners ---
+Get-Content : Cannot find path 'C:\PROJECT\_VINstudy\K5-L3-Track5-DAY04-DellFix-DataQuality-phong-thu-v2\runs\V4-I3\.ag
+ents\skills\caseco-dq-incident\owners.md' because it does not exist.
+At line:2 char:123
++ ... wners ---"; Get-Content -Raw -Encoding UTF8 .agents/skills/caseco-dq- ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\PROJECT\_VIN...ident\owners.md:String) [Get-Content], ItemNotFoundEx 
+   ception
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetContentCommand
+ 
+

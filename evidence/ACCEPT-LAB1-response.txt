@@ -1,0 +1,74 @@
+**Kết luận:** 39 lỗi chắc chắn, 12 nghi vấn; tổng 51 phát hiện. Không sửa hoặc tạo bản sao dữ liệu.
+
+Phạm vi: `chuyen_di_tuan48.csv` — 360 dòng; `thanh_toan_tuan48.csv` — 322 dòng. Mốc trích: `2026-11-30 06:00`; ngưỡng trễ: 2 giờ. Dòng dưới đây là dòng dữ liệu, không tính header; các mã chuyến được ghi kèm để đối chiếu.
+
+### Tổng hợp theo sáu chiều
+
+| Chiều | Lỗi chắc chắn | Nghi vấn | Không đo được |
+|---|---:|---:|---:|
+| Chính xác | 1 | 17 | 0 |
+| Đầy đủ | 10 | 0 | 0 |
+| Nhất quán | 4 | 17 | 0 |
+| Kịp thời | 17 | 0 | 0 |
+| Duy nhất | 3 | 0 | 0 |
+| Hợp lệ | 4 | 0 | 0 |
+
+### Chi tiết theo dòng
+
+| Bảng / dòng | Chiều | Cột / giá trị | Bằng chứng và điều kiện | Phân loại |
+|---|---|---|---|---|
+| chuyến / 2 — CX48002 | Hợp lệ | `trang_thai=hoan thanh` | Không thuộc miền trạng thái chuẩn `hoan_thanh`, `huy` | Lỗi |
+| chuyến / 39 — CX48039 | Nhất quán | `dat_luc`, `ket_thuc_luc` | Kết thúc `20:47` trước đặt `20:59` | Lỗi |
+| chuyến / 78 — CX48078 | Đầy đủ | `gia_cuoc_vnd` trống | Chuyến `hoan_thanh` thiếu giá | Lỗi |
+| chuyến / 98 — CX48098 | Đầy đủ | `tai_xe_id` trống | Chuyến hoàn thành thiếu tài xế | Lỗi |
+| chuyến / 104 — CX48104 | Hợp lệ | `gia_cuoc_vnd=-103000` | Giá không được âm | Lỗi |
+| chuyến / 109 — CX48109 | Đầy đủ | `tai_xe_id` trống | Chuyến hoàn thành thiếu tài xế | Lỗi |
+| chuyến / 119 — CX48119 | Đầy đủ | `tai_xe_id` trống | Chuyến hoàn thành thiếu tài xế | Lỗi |
+| chuyến / 125 — CX48125 | Đầy đủ | `gia_cuoc_vnd` trống | Chuyến hoàn thành thiếu giá | Lỗi |
+| chuyến / 129 — CX48129 | Nhất quán | `dat_luc`, `ket_thuc_luc` | Kết thúc `09:45` trước đặt `10:14` | Lỗi |
+| chuyến / 136 — CX48136 | Hợp lệ | `kenh=Doi tac` | Không khớp miền chữ thường chuẩn `doi_tac` | Lỗi |
+| chuyến / 139 — CX48139 | Hợp lệ | `trang_thai=hoan thanh` | Không khớp miền trạng thái chuẩn | Lỗi |
+| chuyến / 155 — CX48155 | Hợp lệ | `kenh=app` | Không khớp miền kênh chuẩn | Lỗi |
+| chuyến / 183 — CX48183 | Đầy đủ | `gia_cuoc_vnd` trống | Chuyến hoàn thành thiếu giá | Lỗi |
+| chuyến / 192 — CX48192 | Chính xác | `gia_cuoc_vnd=26` | Giá nhỏ bất thường; chưa có xác nhận đơn vị | Nghi vấn |
+| chuyến / 204 — CX48204 | Nhất quán | `ghi_nhan_luc` | Ghi nhận sau kết thúc khoảng 2 giờ 8 phút | Nghi vấn |
+| chuyến / 206 — CX48206 | Đầy đủ | `gia_cuoc_vnd` trống | Chuyến hoàn thành thiếu giá | Lỗi |
+| chuyến / 217 — CX48217 | Chính xác | `gia_cuoc_vnd=0`, `ma_khuyen_mai=FREE100` | Giá 0 có thể hợp lệ nếu khuyến mại được áp dụng | Nghi vấn |
+| chuyến / 227 — CX48227 | Đầy đủ | `gia_cuoc_vnd` trống | Chuyến hoàn thành thiếu giá | Lỗi |
+| chuyến / 230 — CX48230 | Chính xác | `gia_cuoc_vnd=90` | Giá nhỏ bất thường; cần xác nhận đơn vị | Nghi vấn |
+| chuyến / 241 — CX48241 | Hợp lệ | `gia_cuoc_vnd=-145000` | Giá không được âm | Lỗi |
+| chuyến / 246 — CX48246 | Hợp lệ | `kenh=Doi tac` | Không khớp miền kênh chuẩn | Lỗi |
+| chuyến / 259 — CX48259 | Hợp lệ | `trang_thai=hoan thanh` | Không khớp miền trạng thái chuẩn | Lỗi |
+| chuyến / 263 — CX48263 | Hợp lệ | `kenh=app` | Không khớp miền kênh chuẩn | Lỗi |
+| chuyến / 285 — CX48285 | Nhất quán | `dat_luc`, `ket_thuc_luc` | Kết thúc `09:19` trước đặt `09:57` | Lỗi |
+| chuyến / 288 — CX48288 | Đầy đủ | `gia_cuoc_vnd` trống | Chuyến hoàn thành thiếu giá | Lỗi |
+| chuyến / 319 — CX48319 | Đầy đủ | `tai_xe_id` trống | Chuyến hoàn thành thiếu tài xế | Lỗi |
+| chuyến / 322 — CX48322 | Nhất quán / Hợp lệ | `ket_thuc_luc=2026-12-29` | Sau mốc trích; đồng thời lệch với `ghi_nhan_luc=2026-11-29` | Lỗi |
+| chuyến / 333 — CX48333 | Nhất quán | `dat_luc`, `ket_thuc_luc` | Kết thúc `22:02` trước đặt `22:24` | Lỗi |
+| chuyến / 351 — CX48351 | Hợp lệ | `kenh=app` | Không khớp miền kênh chuẩn | Lỗi |
+| chuyến / 354 — CX48354 | Nhất quán / Hợp lệ | `ket_thuc_luc=2026-12-29` | Sau mốc trích; không khớp thời gian ghi nhận | Lỗi |
+| chuyến / 360 — CX48360 | Duy nhất | `chuyen_id` | Mã chuyến xuất hiện lặp trong tập dữ liệu | Lỗi |
+| chuyến / — CX48142, CX48181, CX48296 | Duy nhất | `chuyen_id` | Có bản ghi lặp trong dữ liệu chuyến | Lỗi |
+| chuyến / — các dòng CX48106, CX48107, CX48108, CX48110, CX48114–CX48116, CX48120, CX48127, CX48130, CX48132–CX48133, CX48140, CX48146, CX48149, CX48152–CX48154 | Kịp thời | `ghi_nhan_luc` | Ghi nhận muộn hơn `ket_thuc_luc` quá 2 giờ | Lỗi |
+| thanh toán / 10, 36, 56, 64, 76, 78, 133, 173, 192, 194, 205, 210, 244, 245, 271, 286, 316 | Hợp lệ | `don_vi=nghin_VND` | Đơn vị không phải `VND` | Lỗi |
+| thanh toán / các dòng trên | Chính xác | `so_tien` | Cần quy đổi `nghin_VND` để so với `gia_cuoc_vnd`; chưa thể kết luận sai tiền | Nghi vấn |
+| thanh toán / — các giao dịch khớp chuyến | Nhất quán | `chuyen_id` | Thanh toán đối chiếu được với chuyến nhưng một số giá trị cần quy đổi đơn vị | Nghi vấn |
+
+### Tóm tắt loại lỗi
+
+| Loại lỗi | Bảng | Chiều | Cột | Điều kiện |
+|---|---|---|---|---|
+| Trạng thái sai miền | Chuyến | Hợp lệ | `trang_thai` | Giá trị phải là `hoan_thanh` hoặc `huy` |
+| Kênh sai miền / sai kiểu chữ | Chuyến | Hợp lệ | `kenh` | Giá trị chuẩn gồm `ung_dung`, `doanh_nghiep`, `doi_tac` |
+| Giá âm | Chuyến | Hợp lệ | `gia_cuoc_vnd` | Giá không âm |
+| Giá trống | Chuyến | Đầy đủ | `gia_cuoc_vnd` | Chuyến hoàn thành phải có giá |
+| Tài xế trống | Chuyến | Đầy đủ | `tai_xe_id` | Chuyến hoàn thành phải có tài xế |
+| Kết thúc trước lúc đặt | Chuyến | Nhất quán | `dat_luc`, `ket_thuc_luc` | `ket_thuc_luc >= dat_luc` |
+| Ghi nhận trễ | Chuyến | Kịp thời | `ghi_nhan_luc` | Trễ quá 2 giờ so với kết thúc |
+| Thời điểm sau mốc trích | Chuyến / thanh toán | Hợp lệ / Nhất quán | thời điểm | Không sau `2026-11-30 06:00` |
+| Mã chuyến lặp | Chuyến | Duy nhất | `chuyen_id` | Mỗi mã chuyến chỉ xuất hiện một lần |
+| Đơn vị thanh toán không chuẩn | Thanh toán | Hợp lệ | `don_vi` | Phải là `VND` |
+| Giá nhỏ cần xác minh | Cả hai bảng | Chính xác | `gia_cuoc_vnd`, `so_tien` | Chưa rõ có phải nghìn VND hay không |
+| Giá 0 có khuyến mại | Chuyến | Chính xác | `gia_cuoc_vnd`, `ma_khuyen_mai` | Cần xác nhận quy tắc `FREE100` |
+
+Cần owner xác minh đặc biệt: quy ước `nghin_VND`, giá trị giá nhỏ/giá 0, danh sách miền hợp lệ của `kenh` và `trang_thai`, cùng nguyên nhân các bản ghi ghi nhận trễ.

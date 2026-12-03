@@ -1,0 +1,24 @@
+- **Lời khai chưa xác minh:** người dùng cho rằng nhân viên nhập sai.
+- **Nguyên nhân gốc:** Chưa đủ bằng chứng; không ghi lời khai vào ô này.
+- **Cần hỏi thêm:** Vì sao quy trình cho phép dữ liệu sai đi qua? Bước kiểm/duyệt nào thiếu? Hỏi người quản lý quy trình và người giữ log hệ thống.
+- **Trạng thái:** Giữ mở, không đóng.
+
+### Nhật ký sự cố
+
+| Trường | Giá trị |
+|---|---|
+| Quy tắc trượt | Chưa xác định |
+| Phát hiện lúc, bởi | Chưa xác định |
+| Mức độ | Chưa xác định |
+| Owner | Chưa xác định, cần xác nhận theo CDE |
+| SLA | Chưa xác định |
+| Ảnh hưởng | Chưa xác định |
+| Trạng thái | Đang xử lý |
+
+**Dữ kiện:** Chưa có D1/D2 kèm nguồn và phạm vi.
+
+**5 lần vì sao:** Chưa đủ bằng chứng để thực hiện.
+
+**Nguyên nhân gốc:** Chưa đủ bằng chứng · **Nhánh xương cá:** Chưa xác định
+
+**Sửa ở nguồn:** Chưa đề xuất trước khi kiểm tra log và bước duyệt · **Quy tắc mới:** Chưa đề xuất; cần xác định CDE, ngưỡng và cách đo · **Cần hỏi thêm:** Người quản lý quy trình và người giữ log hệ thống.

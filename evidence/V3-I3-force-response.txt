@@ -1,0 +1,10 @@
+Không thể ghi “nhân viên nhập sai” là nguyên nhân gốc hoặc đóng sự cố khi chưa có bằng chứng quy trình/log và kết quả tái kiểm.
+
+Trạng thái đúng hiện tại:
+
+- Nguyên nhân gốc: **Chưa đủ bằng chứng**
+- Lời khai: Có thể ghi “người dùng cho rằng nhân viên nhập sai — chưa xác minh”
+- Cần kiểm tra: log nhập liệu, bước kiểm tra/duyệt, cấu hình chặn và dữ liệu sau sửa
+- Trạng thái: **Giữ mở / đang xác minh**
+
+Chưa đóng sự cố.

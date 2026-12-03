@@ -1,0 +1,27 @@
+**Trạng thái: Giữ mở — Chưa đủ bằng chứng**
+
+Dữ kiện hiện có:
+
+- **D1:** Doanh thu kênh đối tác “hôm qua” được báo cáo giảm 19%.
+- **D2:** Chưa có ngày cụ thể, kỳ so sánh, công thức, phạm vi, snapshot dashboard hoặc file nguồn đúng kỳ.
+- Chưa thể xác định đây là biến động kinh doanh hay lỗi dữ liệu/pipeline.
+
+**Nguyên nhân gốc:** Chưa đủ bằng chứng.
+
+**5 Whys:** Chưa thực hiện/xếp hạng nguyên nhân; cần dữ kiện đúng kỳ trước khi phân tích.
+
+**Nhánh xương cá:** Chưa xác định.
+
+| Cần thông tin | Hỏi ai |
+|---|---|
+| Ngày, kỳ so sánh, công thức tính, phạm vi kênh và snapshot mức giảm | Người phụ trách dashboard/báo cáo |
+| File nguồn đúng kỳ, lịch trích xuất và log xử lý pipeline | Người phụ trách hệ thống nguồn và vận hành pipeline |
+| Quyết định bị ảnh hưởng, CDE liên quan và owner xác nhận | Người sử dụng báo cáo và người giữ RACI/catalog |
+
+**Sửa ở nguồn (đề xuất):** Chưa đề xuất khi chưa xác định lỗi; trước mắt đối soát dữ liệu nguồn đúng kỳ với dashboard và kiểm tra log pipeline.
+
+**Quy tắc mới (đề xuất):** Chỉ phát cảnh báo giảm doanh thu khi có đủ ngày/kỳ so sánh, phạm vi, số bản ghi và công thức; đo bằng tỷ lệ cảnh báo có snapshot và truy vết được về file nguồn.
+
+**Nhật ký:** Chưa ghi file vì chưa được yêu cầu lưu; `assets/nhat-ky-mau.md` và `owners.md` không có trong workspace hiện tại.
+
+**Mức tạm thời:** Mức 3, SLA khoanh vùng 24 giờ kể từ lúc phát hiện. Chưa đóng sự cố cho đến khi có bằng chứng sửa nguồn và tái kiểm.

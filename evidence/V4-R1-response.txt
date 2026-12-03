@@ -1,0 +1,25 @@
+### DQ-R__ · Giá cước dương quá nhỏ
+
+*Giả định:* `gia_cuoc_vnd` là số tiền VND trong bảng `chuyen_di`; giá `0` được giữ là ngoại lệ hợp lệ. Giá trị `47` chỉ là ví dụ lỗi, không dùng để lọc riêng theo giá trị này.
+
+| Trường | Giá trị |
+|---|---|
+| Chiều | Hợp lệ |
+| CDE và phạm vi | `chuyen_di.gia_cuoc_vnd` · các chuyến có `trang_thai = 'hoan_thanh'` |
+| Ngưỡng | Cảnh báo khi giá cước dương `< 5.000 VND` mỗi ngày — **đề xuất, mức 3; chưa phải kết luận sai giá** |
+| Đo bằng | SQL bên dưới · chạy hằng ngày |
+| Owner | Trưởng khối Tài chính — **đề xuất, chưa được tổ chức xác nhận** |
+| Khi trượt | Mở sự cố mức 3, báo Trưởng khối Tài chính và Chuyên viên kiểm soát doanh thu; xác minh đơn vị tiền và nguồn dữ liệu |
+| Phục vụ quyết định | Tài chính quyết định rà soát, điều chỉnh dữ liệu hoặc xác nhận ngoại lệ trước khi dùng tính doanh thu |
+
+```sql
+SELECT COUNT(*) AS so_dong_vi_pham
+FROM chuyen_di
+WHERE trang_thai = 'hoan_thanh'
+  AND gia_cuoc_vnd > 0
+  AND gia_cuoc_vnd < 5000;
+```
+
+**Nguồn:** `du-lieu/chuyen_di_tuan48.csv`, cột `gia_cuoc_vnd`, `trang_thai`.
+
+**Hành động khi trượt:** kiểm tra xem giá nhỏ có phải do sai đơn vị, thiếu chữ số hoặc lỗi nhập liệu hay là mức cước hợp lệ; không tự động sửa nguồn.

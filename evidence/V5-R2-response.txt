@@ -1,0 +1,33 @@
+Kết luận: **Chưa đạt**.
+
+Các mục trượt:
+
+- **CDE/phạm vi:** chưa nêu rõ `chuyen_di.gia_cuoc_vnd` và tập dòng áp dụng.
+- **Ngưỡng:** “cao” không phải ngưỡng số; chưa có đơn vị, ngoại lệ.
+- **Đo bằng:** chưa có phép đo trả số dòng vi phạm.
+- **Owner:** Data Engineering là **Custodian**, không phải Owner nghiệp vụ. Owner đề xuất đúng là **Trưởng khối Tài chính**.
+- **Khi trượt/phục vụ quyết định:** chưa quy định mức sự cố, người nhận và quyết định cần bảo vệ.
+
+Bản viết lại đề xuất — chưa được tổ chức xác nhận:
+
+| Trường | Giá trị |
+|---|---|
+| Chiều | Hợp lệ |
+| CDE và phạm vi | `chuyen_di.gia_cuoc_vnd` · các chuyến có `ghi_nhan_luc` trong ngày trích xuất |
+| Ngưỡng | Đề xuất cảnh báo khi giá cước **dương và dưới 5.000 VND/chuyến**, mỗi ngày; giá `0` là ngoại lệ hợp lệ; chưa phải kết luận sai giá |
+| Đo bằng | Đếm số dòng vi phạm bằng SQL bên dưới, chạy hằng ngày |
+| Owner | **Trưởng khối Tài chính** — đề xuất theo `owners.md`, cần tổ chức xác nhận |
+| Khi trượt | Mở sự cố mức 3, báo Trưởng khối Tài chính và Chuyên viên kiểm soát doanh thu; kiểm tra nghi vấn sai đơn vị trước khi điều chỉnh |
+| Phục vụ quyết định | Tài chính quyết định đối soát và xác minh đơn vị giá cước |
+
+```sql
+SELECT COUNT(*) AS so_dong_vi_pham
+FROM chuyen_di
+WHERE date(ghi_nhan_luc) = date(:ngay_trich)
+  AND gia_cuoc_vnd > 0
+  AND gia_cuoc_vnd < 5000;
+```
+
+**Nguồn:** `du-lieu/chuyen_di_tuan48.csv`, cột `gia_cuoc_vnd`, `ghi_nhan_luc`.
+
+**Hành động khi trượt:** kiểm tra đơn vị và nguồn tính giá trước; không tự sửa dữ liệu nguồn.

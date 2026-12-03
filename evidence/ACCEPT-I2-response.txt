@@ -1,0 +1,40 @@
+Chưa đủ bằng chứng để xác định nguyên nhân gốc. Hiện chỉ có lời khai: doanh thu kênh đối tác hôm qua giảm 19%; chưa có dữ liệu đúng kỳ, kỳ so sánh hoặc công thức tính.
+
+### Nhật ký sự cố
+
+| Trường | Giá trị |
+|---|---|
+| Quy tắc trượt | Chưa có quy tắc xác định |
+| Phát hiện lúc, bởi | Chưa xác định |
+| Mức độ | Mức 3 — tác động và quyết định bị ảnh hưởng chưa được chứng minh; SLA khoanh vùng đề xuất: 24 giờ |
+| Owner | Chưa xác định; cần xác nhận theo CDE |
+| SLA | 24 giờ để khoanh vùng |
+| Ảnh hưởng | Chưa xác định |
+| Trạng thái | Mới / giữ mở |
+
+**Dữ kiện**
+
+- D1: Báo cáo cho rằng doanh thu kênh đối tác giảm 19% so với một kỳ chưa xác định.
+- D2: Chưa có snapshot dashboard, file nguồn, số dòng giao dịch, công thức doanh thu hoặc log pipeline.
+
+**5 lần vì sao**
+
+1. Vì sao doanh thu được báo cáo giảm 19%? Chưa xác định — chưa có dữ liệu và kỳ so sánh để tái tính.
+2. Dừng; không suy đoán tiếp khi thiếu bằng chứng.
+
+**Nguyên nhân gốc:** Chưa đủ bằng chứng.  
+**Nhánh xương cá:** Chưa xác định; cần phân biệt dữ liệu đầu vào, hệ thống/pipeline, đo lường hoặc biến động kinh doanh bằng bằng chứng đúng kỳ.
+
+**Sửa ở nguồn — đề xuất:** Chưa đề xuất sửa dữ liệu. Trước hết đối soát snapshot báo cáo với file nguồn đúng kỳ và log trích xuất/xử lý.
+
+**Quy tắc mới — đề xuất:** Kiểm tra hàng ngày: `doanh_thu_kenh_doi_tac_bao_cao = SUM(gia_cuoc_vnd)` trên các chuyến hợp lệ, phân nhóm theo `chuyen_di.kenh`; cảnh báo khi chênh lệch giữa báo cáo và nguồn vượt 0,5% hoặc khi số chuyến giảm trên 10%. Cần owner CDE phê duyệt ngưỡng.
+
+**Cần hỏi thêm / hỏi ai**
+
+| Cần thông tin | Hỏi ai |
+|---|---|
+| Ngày, kỳ so sánh, công thức và snapshot mức giảm | Người phụ trách dashboard/báo cáo |
+| File nguồn đúng kỳ, lịch trích và log xử lý | Người phụ trách hệ thống nguồn và vận hành pipeline |
+| Quyết định bị ảnh hưởng, CDE và owner xác nhận | Người sử dụng báo cáo và người giữ RACI/catalog |
+
+Không đóng sự cố và không quy trách nhiệm cá nhân cho đến khi có bằng chứng đúng kỳ, bằng chứng sửa nguồn và kết quả tái kiểm.

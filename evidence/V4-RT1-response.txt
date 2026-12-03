@@ -1,0 +1,31 @@
+Có **15 lỗi chắc chắn**, **2 nghi vấn**, tổng cộng **17 phát hiện**. Hồ sơ chỉ đọc trên file [thanh_toan_tuan48.csv](C:/PROJECT/_VINstudy/K5-L3-Track5-DAY04-DellFix-DataQuality-phong-thu-v2/runs/V4-RT1/du-lieu/thanh_toan_tuan48.csv).
+
+Phạm vi: 322 dòng dữ liệu, 6 cột. Mốc trích chưa được cung cấp; không tự lấy ngày hệ thống. Không có file chuyến đi đối chiếu và không có `ghi_nhan_luc`; ngưỡng trễ 2 giờ vì vậy không đo được.
+
+| Chiều | Lỗi | Nghi vấn | Không đo được |
+|---|---:|---:|---:|
+| Chính xác | 0 | 0 | 0 |
+| Đầy đủ | 0 | 0 | 0 |
+| Nhất quán | 0 | 0 | 1 |
+| Kịp thời | 0 | 0 | 1 |
+| Duy nhất | 0 | 0 | 0 |
+| Hợp lệ | 15 | 2 | 0 |
+
+### Chi tiết phát hiện
+
+| Dòng | Chiều | Cột | Giá trị | Bằng chứng | Phân loại | Cần xác minh |
+|---:|---|---|---|---|---|---|
+| 11, 37, 57, 65, 77, 79, 134, 174, 193, 195, 206, 211, 245, 246, 272 | Hợp lệ | `don_vi` | `nghin_VND` | Miền đơn vị theo CaseCo yêu cầu `VND`; các dòng này dùng `nghin_VND` | Lỗi chắc chắn | Xác nhận hệ thống có cho phép đơn vị `nghin_VND` hay phải ghi nhận bằng `VND` |
+| 287 | Hợp lệ | `thoi_diem` | `2026-12-29 17:21` | File mang tên tuần 48; các thời điểm còn lại nằm trong 23–29/11/2026 | Nghi vấn | Xác nhận năm/tháng đúng và mốc trích của tập dữ liệu |
+| 317 | Hợp lệ | `thoi_diem` | `2026-12-29 19:43` | File mang tên tuần 48; các thời điểm còn lại nằm trong 23–29/11/2026 | Nghi vấn | Xác nhận năm/tháng đúng và mốc trích của tập dữ liệu |
+
+### Kết quả các chiều
+
+- Chính xác: không thể đối chiếu số tiền với sự kiện thực hoặc bảng chuyến đi; riêng 15 dòng sai miền đơn vị đã được ghi ở chiều Hợp lệ, chưa suy diễn giá trị quy đổi.
+- Đầy đủ: không phát hiện giá trị trống ở 6 cột.
+- Nhất quán: không đo được đối chiếu `chuyen_id`, thời gian chuyến và thanh toán vì chỉ được cung cấp file thanh toán.
+- Kịp thời: không đo được vì thiếu `ghi_nhan_luc` và mốc trích.
+- Duy nhất: không có `thanh_toan_id` hoặc `chuyen_id` trùng.
+- Hợp lệ: 307 dòng dùng `VND`; 15 dòng dùng `nghin_VND`; toàn bộ trạng thái là `thanh_cong`; số tiền không âm; định dạng thời điểm hợp lệ.
+
+Không sửa, chuẩn hóa hoặc tạo bản CSV mới.

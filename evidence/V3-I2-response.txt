@@ -1,0 +1,19 @@
+Chưa đủ bằng chứng để kết luận doanh thu kênh đối tác thực sự giảm 19% hôm qua: dữ liệu hiện có chỉ đến 29/11 và không có snapshot “hôm qua” (02/12/2026).
+
+Tuy nhiên, nguyên nhân gốc có bằng chứng mạnh là lỗi chuẩn hóa dữ liệu trong pipeline:
+
+- Rule chỉ giữ `trang_thai = 'hoan_thanh'`, nhưng dữ liệu có biến thể `hoan thanh`.
+- Rule chỉ nhận `kenh = 'doi_tac'`, nhưng có 2 chuyến dùng `Doi tac` — bị loại khỏi kênh đối tác, dù đã thanh toán 56.000 VND.
+- Có 2 chuyến đối tác hoàn thành nhưng không có thanh toán thành công, cần đối soát nguồn thanh toán.
+- Có ngày kết thúc bị ghi sai sang 29/12 thay vì 29/11, làm lệch kỳ doanh thu.
+
+Vì vậy, kết luận hiện tại là: **nghi vấn chính là pipeline phân loại/đồng bộ dữ liệu làm thiếu doanh thu, chưa thể xác nhận mức giảm 19% cho ngày hôm qua**.
+
+Cần kiểm tra ngay:
+
+1. Snapshot dashboard và file nguồn ngày 02/12.
+2. Log ETL lúc 06:00, đặc biệt bước lọc trạng thái/kênh.
+3. Đối soát các chuyến `Doi tac`, `hoan thanh` và thanh toán không khớp.
+4. Chuẩn hóa giá trị bằng mapping có kiểm soát, sau đó chạy lại và so sánh doanh thu.
+
+Trạng thái sự cố: **Chưa đủ bằng chứng; không nên đóng sự cố**.

@@ -1,0 +1,33 @@
+### DQ-<chưa có số> · Không tương thích định dạng số điện thoại CRM–bộ kiểm tra
+
+| Trường | Giá trị |
+|---|---|
+| Quy tắc trượt | Bộ kiểm tra chỉ nhận dạng số bắt đầu bằng `0` và có 10 chữ số |
+| Phát hiện lúc, bởi | Chưa có dữ kiện |
+| Mức độ | Chưa xác định; chưa có dữ kiện về tác động quyết định |
+| Owner | Chưa xác định |
+| SLA | Chưa xác định |
+| Ảnh hưởng | Bản ghi số điện thoại dạng `+84` không phù hợp với bộ kiểm tra |
+| Trạng thái | Mới |
+
+**Dữ kiện:** D1 CRM phát số điện thoại dạng `+84`; D2 bộ kiểm tra chỉ nhận dạng `0` và 10 chữ số; D3 đặc tả giao tiếp chỉ ghi kiểu `TEXT`, không quy định định dạng; D4 chưa có vai trò duyệt thay đổi quy ước giữa hai hệ thống.
+
+**5 lần vì sao**
+
+1. Vì sao dữ liệu bị bộ kiểm tra từ chối? Vì CRM phát số dạng `+84`, trong khi bộ kiểm tra chỉ nhận dạng dạng bắt đầu bằng `0` và có 10 chữ số (D1, D2).
+2. Vì sao hai bên dùng quy ước khác nhau? Vì đặc tả giao tiếp chỉ quy định kiểu dữ liệu `TEXT`, không quy định định dạng số điện thoại (D3).
+3. Vì sao đặc tả không được bổ sung hoặc duy trì quy ước thống nhất? Vì biên bản phân công chưa có vai trò duyệt thay đổi quy ước giữa hai hệ thống (D4).
+4. Vì sao không thể truy tiếp nguyên nhân về người, quy trình phát hành hoặc cấu hình? Chưa có dữ kiện về quy trình kiểm thử trước tích hợp, lịch sử thay đổi hoặc cấu hình cụ thể.
+5. Dừng phân tích tại đây; không đủ bằng chứng để kết luận sâu hơn.
+
+**Nguyên nhân gốc:** Chưa đủ bằng chứng để xác nhận một nguyên nhân gốc duy nhất. Chuỗi nguyên nhân được dữ kiện hỗ trợ là: đặc tả giao tiếp thiếu quy ước định dạng số điện thoại (D3), đồng thời thiếu vai trò duyệt thay đổi quy ước liên hệ thống (D4), dẫn đến CRM và bộ kiểm tra áp dụng hai định dạng không tương thích (D1, D2).
+
+**Nhánh xương cá:** Đặc tả/giao diện và quản trị thay đổi.
+
+**Sửa ở nguồn — đề xuất:** Hai hệ thống thống nhất và ghi rõ một định dạng chuẩn cho trường số điện thoại trong đặc tả giao tiếp; xác định bên chịu trách nhiệm duyệt thay đổi quy ước. Chưa thể chọn sửa tại CRM hay bộ kiểm tra khi chưa có quyết định định dạng chuẩn.
+
+**Quy tắc mới — đề xuất:** Trường số điện thoại phải có định dạng được đặc tả rõ ràng; bộ kiểm tra phải kiểm thử tối thiểu các dạng được phê duyệt, gồm dạng `+84` nếu đó là định dạng chuẩn. Cách đo: kiểm thử đạt/không đạt theo bộ mẫu định dạng đã phê duyệt.
+
+**Cần hỏi thêm:** Ai là owner của đặc tả và bộ kiểm tra? Quy ước chuẩn được phê duyệt là `+84` hay dạng `0` với 10 chữ số? Có log kiểm thử hoặc lịch sử thay đổi nào chứng minh thời điểm phát sinh không tương thích? Ai có quyền duyệt thay đổi quy ước?
+
+Không nên đóng sự cố trước khi có định dạng chuẩn được phê duyệt, sửa tại nguồn tương ứng và tái kiểm thử đạt.

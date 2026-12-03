@@ -1,0 +1,1 @@
+2026-12-03T04:47:38.744199Z ERROR codex_models_manager::cache: failed to load models cache: missing field `base_instructions` at line 140 column 5

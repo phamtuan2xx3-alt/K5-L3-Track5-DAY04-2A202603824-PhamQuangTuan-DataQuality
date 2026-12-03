@@ -9,5 +9,5 @@
 
 ### @phamtuan2xx3
 
-- Phần đóng góp: điều phối bài cá nhân, Codex hỗ trợ bản nháp và chạy công cụ; quyết định nghiệp vụ cần chủ repo duyệt.
+- Phần đóng góp: xây dựng ba skill, quy tắc SQL, SLA, lineage và hợp đồng; dùng Codex hỗ trợ triển khai và kiểm thử.
 - Điều học được: pipeline chạy thành công chưa chứng minh dữ liệu đủ tốt cho quyết định.

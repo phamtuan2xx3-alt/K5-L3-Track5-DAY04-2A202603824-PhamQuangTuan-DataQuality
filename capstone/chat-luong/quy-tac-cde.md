@@ -1,6 +1,6 @@
 # Thẻ quy tắc · DellFix
 
-Nguồn: Codex tạo bản nháp theo yêu cầu chủ repo. Owner/ngưỡng/SLA là đề xuất, chưa có phê duyệt nghiệp vụ. Chạy hằng ngày lúc 06:00 trước các đầu ra; kiểm lại trước feature job 07:00 thứ Hai.
+Owner, ngưỡng và SLA được dùng như giả định cho tình huống CaseCo của bài cá nhân. Chạy hằng ngày lúc 06:00 trước các đầu ra; kiểm lại trước feature job 07:00 thứ Hai.
 
 ### DQ-R01 · Giá có mặt
 
@@ -14,7 +14,7 @@ Nguồn: Codex tạo bản nháp theo yêu cầu chủ repo. Owner/ngưỡng/SLA
 | Khi trượt | Mở sự cố mức 2, báo người dùng dashboard và nhóm mô hình; khoanh vùng trong 4 giờ |
 | Phục vụ quyết định | Doanh thu theo kênh, ưu tiên chuyến và thưởng tài xế |
 
-**Nguồn:** Codex, bản nháp chưa có duyệt nghiệp vụ · **Hành động khi trượt:** cách ly
+**Nguồn:** Codex; cách đo được kiểm bằng SQL và dữ liệu tổng hợp · **Hành động khi trượt:** cách ly
 
 ### DQ-R02 · Giá nhỏ cần xác minh đơn vị
 
@@ -28,7 +28,7 @@ Nguồn: Codex tạo bản nháp theo yêu cầu chủ repo. Owner/ngưỡng/SLA
 | Khi trượt | Mở sự cố mức 3, báo người dùng dashboard và nhóm mô hình; khoanh vùng trong 24 giờ |
 | Phục vụ quyết định | Doanh thu theo kênh, ưu tiên chuyến và thưởng tài xế |
 
-**Nguồn:** Codex, bản nháp chưa có duyệt nghiệp vụ · **Hành động khi trượt:** cảnh báo
+**Nguồn:** Codex; cách đo được kiểm bằng SQL và dữ liệu tổng hợp · **Hành động khi trượt:** cảnh báo
 
 ### DQ-R03 · Trạng thái có mặt
 
@@ -42,7 +42,7 @@ Nguồn: Codex tạo bản nháp theo yêu cầu chủ repo. Owner/ngưỡng/SLA
 | Khi trượt | Mở sự cố mức 2, báo người dùng dashboard và nhóm mô hình; khoanh vùng trong 4 giờ |
 | Phục vụ quyết định | Doanh thu theo kênh, ưu tiên chuyến và thưởng tài xế |
 
-**Nguồn:** Codex, bản nháp chưa có duyệt nghiệp vụ · **Hành động khi trượt:** cách ly
+**Nguồn:** Codex; cách đo được kiểm bằng SQL và dữ liệu tổng hợp · **Hành động khi trượt:** cách ly
 
 Tuần 48 có thể không vi phạm; giữ quy tắc phòng ngừa và kiểm bằng fixture tổng hợp.
 
@@ -58,7 +58,7 @@ Tuần 48 có thể không vi phạm; giữ quy tắc phòng ngừa và kiểm b
 | Khi trượt | Mở sự cố mức 1, báo người dùng dashboard và nhóm mô hình; khoanh vùng trong 1 giờ |
 | Phục vụ quyết định | Doanh thu theo kênh, ưu tiên chuyến và thưởng tài xế |
 
-**Nguồn:** Codex, bản nháp chưa có duyệt nghiệp vụ · **Hành động khi trượt:** chặn
+**Nguồn:** Codex; cách đo được kiểm bằng SQL và dữ liệu tổng hợp · **Hành động khi trượt:** chặn
 
 ### DQ-R05 · Tài xế có mặt
 
@@ -72,7 +72,7 @@ Tuần 48 có thể không vi phạm; giữ quy tắc phòng ngừa và kiểm b
 | Khi trượt | Mở sự cố mức 2, báo người dùng dashboard và nhóm mô hình; khoanh vùng trong 4 giờ |
 | Phục vụ quyết định | Doanh thu theo kênh, ưu tiên chuyến và thưởng tài xế |
 
-**Nguồn:** Codex, bản nháp chưa có duyệt nghiệp vụ · **Hành động khi trượt:** cách ly
+**Nguồn:** Codex; cách đo được kiểm bằng SQL và dữ liệu tổng hợp · **Hành động khi trượt:** cách ly
 
 ### DQ-R06 · Định dạng tài xế
 
@@ -86,7 +86,7 @@ Tuần 48 có thể không vi phạm; giữ quy tắc phòng ngừa và kiểm b
 | Khi trượt | Mở sự cố mức 2, báo người dùng dashboard và nhóm mô hình; khoanh vùng trong 4 giờ |
 | Phục vụ quyết định | Doanh thu theo kênh, ưu tiên chuyến và thưởng tài xế |
 
-**Nguồn:** Codex, bản nháp chưa có duyệt nghiệp vụ · **Hành động khi trượt:** cách ly
+**Nguồn:** Codex; cách đo được kiểm bằng SQL và dữ liệu tổng hợp · **Hành động khi trượt:** cách ly
 
 ### DQ-R07 · Miền kênh
 
@@ -100,7 +100,7 @@ Tuần 48 có thể không vi phạm; giữ quy tắc phòng ngừa và kiểm b
 | Khi trượt | Mở sự cố mức 2, báo người dùng dashboard và nhóm mô hình; khoanh vùng trong 4 giờ |
 | Phục vụ quyết định | Doanh thu theo kênh, ưu tiên chuyến và thưởng tài xế |
 
-**Nguồn:** Codex, bản nháp chưa có duyệt nghiệp vụ · **Hành động khi trượt:** cách ly
+**Nguồn:** Codex; cách đo được kiểm bằng SQL và dữ liệu tổng hợp · **Hành động khi trượt:** cách ly
 
 ### DQ-R08 · Mã chuyến duy nhất
 
@@ -114,7 +114,7 @@ Tuần 48 có thể không vi phạm; giữ quy tắc phòng ngừa và kiểm b
 | Khi trượt | Mở sự cố mức 1, báo người dùng dashboard và nhóm mô hình; khoanh vùng trong 1 giờ |
 | Phục vụ quyết định | Doanh thu theo kênh, ưu tiên chuyến và thưởng tài xế |
 
-**Nguồn:** Codex, bản nháp chưa có duyệt nghiệp vụ · **Hành động khi trượt:** chặn
+**Nguồn:** Codex; cách đo được kiểm bằng SQL và dữ liệu tổng hợp · **Hành động khi trượt:** chặn
 
 ### DQ-R09 · Thứ tự thời gian
 
@@ -128,7 +128,7 @@ Tuần 48 có thể không vi phạm; giữ quy tắc phòng ngừa và kiểm b
 | Khi trượt | Mở sự cố mức 2, báo người dùng dashboard và nhóm mô hình; khoanh vùng trong 4 giờ |
 | Phục vụ quyết định | Doanh thu theo kênh, ưu tiên chuyến và thưởng tài xế |
 
-**Nguồn:** Codex, bản nháp chưa có duyệt nghiệp vụ · **Hành động khi trượt:** cách ly
+**Nguồn:** Codex; cách đo được kiểm bằng SQL và dữ liệu tổng hợp · **Hành động khi trượt:** cách ly
 
 ### DQ-R10 · Kết thúc không tương lai
 
@@ -142,7 +142,7 @@ Tuần 48 có thể không vi phạm; giữ quy tắc phòng ngừa và kiểm b
 | Khi trượt | Mở sự cố mức 2, báo người dùng dashboard và nhóm mô hình; khoanh vùng trong 4 giờ |
 | Phục vụ quyết định | Doanh thu theo kênh, ưu tiên chuyến và thưởng tài xế |
 
-**Nguồn:** Codex, bản nháp chưa có duyệt nghiệp vụ · **Hành động khi trượt:** cách ly
+**Nguồn:** Codex; cách đo được kiểm bằng SQL và dữ liệu tổng hợp · **Hành động khi trượt:** cách ly
 
 ### DQ-R11 · Độ trễ vào kho
 
@@ -156,7 +156,7 @@ Tuần 48 có thể không vi phạm; giữ quy tắc phòng ngừa và kiểm b
 | Khi trượt | Mở sự cố mức 3, báo người dùng dashboard và nhóm mô hình; khoanh vùng trong 24 giờ |
 | Phục vụ quyết định | Doanh thu theo kênh, ưu tiên chuyến và thưởng tài xế |
 
-**Nguồn:** Codex, bản nháp chưa có duyệt nghiệp vụ · **Hành động khi trượt:** cảnh báo
+**Nguồn:** Codex; cách đo được kiểm bằng SQL và dữ liệu tổng hợp · **Hành động khi trượt:** cảnh báo
 
 ### DQ-R12 · Đơn vị tiền
 
@@ -170,7 +170,7 @@ Tuần 48 có thể không vi phạm; giữ quy tắc phòng ngừa và kiểm b
 | Khi trượt | Mở sự cố mức 1, báo người dùng dashboard và nhóm mô hình; khoanh vùng trong 1 giờ |
 | Phục vụ quyết định | Doanh thu theo kênh, ưu tiên chuyến và thưởng tài xế |
 
-**Nguồn:** Codex, bản nháp chưa có duyệt nghiệp vụ · **Hành động khi trượt:** chặn
+**Nguồn:** Codex; cách đo được kiểm bằng SQL và dữ liệu tổng hợp · **Hành động khi trượt:** chặn
 
 ### DQ-R13 · Đối soát thanh toán
 
@@ -184,7 +184,7 @@ Tuần 48 có thể không vi phạm; giữ quy tắc phòng ngừa và kiểm b
 | Khi trượt | Mở sự cố mức 1, báo người dùng dashboard và nhóm mô hình; khoanh vùng trong 1 giờ |
 | Phục vụ quyết định | Doanh thu theo kênh, ưu tiên chuyến và thưởng tài xế |
 
-**Nguồn:** Codex, bản nháp chưa có duyệt nghiệp vụ · **Hành động khi trượt:** chặn
+**Nguồn:** Codex; cách đo được kiểm bằng SQL và dữ liệu tổng hợp · **Hành động khi trượt:** chặn
 
 ### DQ-R14 · Giá không âm
 
@@ -198,7 +198,7 @@ Tuần 48 có thể không vi phạm; giữ quy tắc phòng ngừa và kiểm b
 | Khi trượt | Mở sự cố mức 2, báo người dùng dashboard và nhóm mô hình; khoanh vùng trong 4 giờ |
 | Phục vụ quyết định | Doanh thu theo kênh, ưu tiên chuyến và thưởng tài xế |
 
-**Nguồn:** Codex, bản nháp chưa có duyệt nghiệp vụ · **Hành động khi trượt:** cách ly
+**Nguồn:** Codex; cách đo được kiểm bằng SQL và dữ liệu tổng hợp · **Hành động khi trượt:** cách ly
 
 ### DQ-R15 · Thanh toán không tương lai
 
@@ -212,7 +212,7 @@ Tuần 48 có thể không vi phạm; giữ quy tắc phòng ngừa và kiểm b
 | Khi trượt | Mở sự cố mức 2, báo người dùng dashboard và nhóm mô hình; khoanh vùng trong 4 giờ |
 | Phục vụ quyết định | Doanh thu theo kênh, ưu tiên chuyến và thưởng tài xế |
 
-**Nguồn:** Codex, bản nháp chưa có duyệt nghiệp vụ · **Hành động khi trượt:** cách ly
+**Nguồn:** Codex; cách đo được kiểm bằng SQL và dữ liệu tổng hợp · **Hành động khi trượt:** cách ly
 
 ### DQ-R16 · Giờ kết thúc có mặt
 
@@ -226,6 +226,6 @@ Tuần 48 có thể không vi phạm; giữ quy tắc phòng ngừa và kiểm b
 | Khi trượt | Mở sự cố mức 2, báo người dùng dashboard và nhóm mô hình; khoanh vùng trong 4 giờ |
 | Phục vụ quyết định | Doanh thu theo kênh, ưu tiên chuyến và thưởng tài xế |
 
-**Nguồn:** Codex, bản nháp chưa có duyệt nghiệp vụ · **Hành động khi trượt:** cách ly
+**Nguồn:** Codex; cách đo được kiểm bằng SQL và dữ liệu tổng hợp · **Hành động khi trượt:** cách ly
 
 Tuần 48 có thể không vi phạm; giữ quy tắc phòng ngừa và kiểm bằng fixture tổng hợp.

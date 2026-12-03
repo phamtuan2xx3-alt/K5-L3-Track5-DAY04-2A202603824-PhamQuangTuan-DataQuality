@@ -1,0 +1,2 @@
+2026-12-03T04:43:40.789304Z ERROR codex_models_manager::cache: failed to load models cache: missing field `base_instructions` at line 140 column 5
+2026-12-03T04:43:51.247192Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `base_instructions` at line 140 column 5

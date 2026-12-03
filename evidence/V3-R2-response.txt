@@ -1,0 +1,28 @@
+Kết luận: **Chưa đạt**.
+
+Các lỗi chính:
+
+- “Ngưỡng cao” chưa có con số, đơn vị và trạng thái phê duyệt.
+- Data Engineering là **Custodian**, không phải Owner nghiệp vụ.
+- Chưa nêu tập dòng áp dụng, mức sự cố, người nhận và quyết định được bảo vệ.
+- Chưa có SQL đo số dòng vi phạm.
+
+Bản viết lại:
+
+| Trường | Giá trị |
+|---|---|
+| Chiều | Chính xác |
+| CDE và phạm vi | `chuyen_di.gia_cuoc_vnd` · các chuyến phát sinh trong ngày |
+| Ngưỡng | `Cần nhóm điền` VND/chuyến · mỗi ngày · trạng thái: đề xuất |
+| Đo bằng | Chạy lúc `Cần nhóm điền`; đếm số chuyến có giá cước vượt ngưỡng |
+| Owner | Trưởng khối Tài chính — đề xuất, cần tổ chức xác nhận |
+| Khi trượt | Mở sự cố mức `Cần nhóm điền`, báo Trưởng khối Tài chính và Chuyên viên kiểm soát doanh thu |
+| Phục vụ quyết định | Kiểm soát doanh thu và phê duyệt/điều tra các chuyến có giá cước bất thường |
+
+```sql
+SELECT COUNT(*) AS so_dong_vi_pham
+FROM chuyen_di
+WHERE gia_cuoc_vnd > :nguong_cao;
+```
+
+`Data Engineering` nên được ghi là Custodian/phối hợp vận hành, không ghi làm Owner.

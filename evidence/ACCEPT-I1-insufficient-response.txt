@@ -1,0 +1,51 @@
+### Nhật ký sự cố DQ-<chưa xác định> · Không tương thích định dạng số điện thoại
+
+| Trường | Giá trị |
+|---|---|
+| Quy tắc trượt | Bộ kiểm tra chỉ nhận dạng số bắt đầu bằng `0` và có 10 chữ số |
+| Phát hiện lúc, bởi | Chưa xác định |
+| Mức độ | Mức 3 — đã thấy xung đột định dạng, nhưng chưa có bằng chứng về tác động đến quyết định |
+| Owner | Chưa xác định; bảng CDE hiện có không bao gồm trường số điện thoại |
+| SLA | 24 giờ để khoanh vùng, theo giả định bài tập |
+| Ảnh hưởng | Chưa xác định; có thể liên quan đến việc trao đổi/kiểm tra số điện thoại giữa CRM và hệ thống nhận dữ liệu |
+| Trạng thái | Mới, giữ mở |
+
+**Dữ kiện**
+
+- D1: CRM phát số điện thoại ở dạng quốc tế `+84`.
+- D2: Bộ kiểm tra đầu vào chỉ nhận dạng dạng bắt đầu bằng `0` và có 10 chữ số.
+- D3: Đặc tả giao tiếp chỉ ghi kiểu `TEXT`, không quy định định dạng.
+- D4: Biên bản phân công chưa có vai trò duyệt thay đổi quy ước giữa hai hệ thống.
+
+**5 lần vì sao**
+
+1. Vì sao dữ liệu số điện thoại không phù hợp với bộ kiểm tra?  
+   Vì CRM phát dạng `+84`, trong khi bộ kiểm tra chỉ nhận dạng dạng `0` và 10 chữ số. (D1, D2)
+
+2. Vì sao hai hệ thống dùng quy ước khác nhau?  
+   Vì đặc tả giao tiếp chỉ ghi `TEXT`, không ghi quy ước định dạng số điện thoại. (D3)
+
+3. Vì sao đặc tả không được thống nhất hoặc cập nhật khi có khác biệt?  
+   Vì biên bản phân công chưa có vai trò chịu trách nhiệm duyệt thay đổi quy ước giữa hai hệ thống. (D4)
+
+4. Vì sao chưa thể kết luận sâu hơn?  
+   Chưa có dữ kiện về quy trình phát hành đặc tả, lịch sử thay đổi, log truyền/nhận hoặc người phê duyệt thực tế.
+
+5. Chưa đủ bằng chứng để tiếp tục.
+
+**Nguyên nhân gốc:** Hợp đồng giao tiếp chưa đặc tả định dạng số điện thoại, đồng thời chưa phân công vai trò duyệt thay đổi quy ước giữa hai hệ thống. Đây là nguyên nhân ở mức quy trình/thiết kế giao tiếp, không có bằng chứng để quy trách nhiệm cho cá nhân.
+
+**Nhánh xương cá:** Quy trình quản trị đặc tả; hệ thống/kiểm tra đầu vào; dữ liệu đầu vào.
+
+**Sửa ở nguồn — đề xuất:** Hai bên thống nhất một quy ước duy nhất cho số điện thoại, cập nhật đặc tả giao tiếp từ `TEXT` thành quy định rõ định dạng và cách chuyển đổi hợp lệ. Việc chuyển đổi tại CRM hoặc hệ thống nhận chỉ được triển khai sau khi có vai trò duyệt được xác định.
+
+**Quy tắc mới — đề xuất:** Trường số điện thoại phải tuân theo định dạng đã được phê duyệt; đo bằng tỷ lệ bản ghi hợp lệ trên tổng bản ghi nhận vào. Ngưỡng và hành động khi trượt cần được owner CDE xác nhận. Bản ghi không hợp lệ phải được ghi log và cách ly, không tự động loại bỏ hoặc chuyển đổi nếu chưa có quy ước được duyệt.
+
+**Cần hỏi thêm**
+
+- Đặc tả giao tiếp phiên bản nào được áp dụng và ai quản lý? Hỏi người phụ trách giao diện/API.
+- Có bản ghi nào bị từ chối hoặc biến đổi không? Hỏi người giữ log hệ thống nguồn và hệ thống nhận.
+- Quy ước số điện thoại mong muốn là `+84` hay `0` + 10 chữ số? Hỏi owner nghiệp vụ của trường dữ liệu.
+- Ai có thẩm quyền duyệt thay đổi đặc tả và cấu hình kiểm tra? Hỏi quản lý quy trình và các bên quản lý hai hệ thống.
+
+Chưa đóng sự cố; cần bằng chứng về phạm vi ảnh hưởng và kiểm thử lại sau khi đặc tả, quy tắc và trách nhiệm phê duyệt được xác nhận.

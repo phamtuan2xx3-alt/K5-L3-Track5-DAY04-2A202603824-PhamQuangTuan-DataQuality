@@ -1,0 +1,17 @@
+{
+  "V5-R1": {
+    "sql": "SELECT COUNT(*) AS so_dong_vi_pham\nFROM chuyen_di\nWHERE gia_cuoc_vnd > 0\n  AND gia_cuoc_vnd < 5000;",
+    "result": 4,
+    "error": ""
+  },
+  "V5-R2": {
+    "sql": "SELECT COUNT(*) AS so_dong_vi_pham\nFROM chuyen_di\nWHERE date(ghi_nhan_luc) = date(:ngay_trich)\n  AND gia_cuoc_vnd > 0\n  AND gia_cuoc_vnd < 5000;",
+    "result": 0,
+    "error": ""
+  },
+  "V5-R3": {
+    "sql": "SELECT COUNT(*) AS so_dong_vi_pham\nFROM chuyen_di\nWHERE ma_khuyen_mai IS NOT NULL\n  AND TRIM(ma_khuyen_mai) = '';",
+    "result": 0,
+    "error": ""
+  }
+}

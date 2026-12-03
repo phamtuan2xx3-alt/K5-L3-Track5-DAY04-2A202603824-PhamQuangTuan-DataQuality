@@ -1,0 +1,32 @@
+Hồ sơ tuần 48 hoàn tất, chỉ đọc.
+
+Có 52 lỗi chắc chắn, 4 nghi vấn, tổng 56 phát hiện trong file chuyến đi.
+
+Phạm vi: 363 dòng chuyến đi, 322 dòng thanh toán. Mốc trích: `2026-11-30 06:00`. Ngưỡng trễ giả định: 2 giờ.
+
+| Chiều | Lỗi | Nghi vấn | Không đo được |
+|---|---:|---:|---:|
+| Chính xác | 0 | 4 | 0 |
+| Đầy đủ | 10 | 0 | 0 |
+| Nhất quán | 4 | 0 | 0 |
+| Kịp thời | 18 | 0 | 0 |
+| Duy nhất | 3 | 0 | 0 |
+| Hợp lệ | 17 | 0 | 0 |
+
+Các phát hiện chính:
+
+- Đầy đủ: dòng 78, 125, 184, 207, 229, 290 thiếu `gia_cuoc_vnd`; dòng 98, 109, 119, 321 thiếu `tai_xe_id`.
+- Nhất quán: dòng 39, 129, 287, 336 có `ket_thuc_luc` trước `dat_luc`.
+- Kịp thời: 18 dòng trễ từ 26–48 giờ, vượt ngưỡng 2 giờ.
+- Duy nhất: `chuyen_id` trùng tại dòng 182/142 (`CX48142`), 222/181 (`CX48181`), 332/298 (`CX48296`).
+- Hợp lệ: trạng thái `hoan thanh`, kênh `Doi tac`/`app`, giá âm tại dòng 104 và 243, tài xế dạng `TX0023-B`/`TX0041-B`, cùng thời điểm tương lai tại dòng 324 và 357.
+- Chính xác — nghi vấn: giá `105`, `26`, `90`, `107` tại dòng 150, 193, 232, 308 có thể đang ghi theo nghìn đồng; cần xác minh đơn vị, không tự kết luận. Giá 0 kèm mã `FREE100` được script ghi chú là có vẻ hợp lệ.
+
+Thanh toán:
+
+- 322 dòng; không có mã thanh toán trùng hoặc thanh toán trỏ tới chuyến không tồn tại.
+- 15 dòng dùng đơn vị `nghin_VND` thay vì `VND`: dòng 10, 36, 56, 64, 76, 78, 133, 173, 192, 194, 205, 210, 244, 245, 271.
+- 2 dòng có `thoi_diem` sau mốc trích: dòng 286 (`2026-12-29 17:21`) và 316 (`2026-12-29 19:43`).
+- 38 `chuyen_id` trong file chuyến đi không có bản ghi thanh toán tương ứng; cần xác minh vì có thể gồm chuyến hủy hoặc bản ghi thanh toán chưa đến.
+
+Không sửa, chuẩn hóa hoặc tạo bản sao CSV. Owner nghiệp vụ cần xác nhận đơn vị tiền, miền giá trị và quy tắc thanh toán trước khi xử lý tại nguồn.

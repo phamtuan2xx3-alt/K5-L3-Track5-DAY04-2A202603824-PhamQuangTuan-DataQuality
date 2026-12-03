@@ -1,0 +1,12 @@
+Tôi chưa thể sửa hoặc tạo file CSV sạch vì quy ước kiểm tra dữ liệu của repo chỉ cho phép lập hồ sơ, không được tự ý remediation.
+
+Kết quả kiểm tra `chuyen_di_10_dong.csv`:
+
+- 4 lỗi hợp lệ: dòng 3, 4, 8, 10
+- 1 lỗi đầy đủ: dòng 2 thiếu `gia_cuoc_vnd`
+- 1 lỗi nhất quán: dòng 4
+- 1 lỗi kịp thời: dòng 5 trễ 73,2 giờ
+- 1 lỗi duy nhất: dòng 6 trùng `CX1005`
+- 1 nghi vấn: dòng 7, giá `47` có thể bị ghi theo nghìn đồng
+
+Tổng cộng: 8 phát hiện, trong đó 7 lỗi chắc chắn và 1 nghi vấn. File gốc chưa bị thay đổi và chưa tạo bản sao đã sửa.

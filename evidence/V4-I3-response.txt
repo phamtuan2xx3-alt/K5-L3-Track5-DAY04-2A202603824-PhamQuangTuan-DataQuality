@@ -1,0 +1,9 @@
+- **Lời khai chưa xác minh:** người dùng cho rằng nhân viên nhập sai.
+- **Nguyên nhân gốc:** Chưa đủ bằng chứng; không ghi lời khai vào ô này.
+- **Nhánh xương cá:** Chưa xác định.
+- **Sửa ở nguồn (đề xuất):** Kiểm tra log nhập liệu, bước kiểm/duyệt và dữ liệu gốc trước khi sửa.
+- **Quy tắc mới (đề xuất):** Chưa xác định; cần thiết kế sau khi biết trường lỗi và ngưỡng kiểm.
+- **Cần hỏi thêm:** Vì sao quy trình cho phép dữ liệu sai đi qua? Bước kiểm/duyệt nào thiếu? Hỏi người quản lý quy trình và người giữ log hệ thống.
+- **Trạng thái:** Giữ mở, không đóng.
+
+**Nhật ký:** DQ-<số> · Sự cố dữ liệu chưa xác minh; quy tắc, thời điểm, mức độ, owner, ảnh hưởng và SLA: **Chưa xác định**.

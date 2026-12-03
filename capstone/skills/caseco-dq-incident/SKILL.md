@@ -5,15 +5,42 @@ description: Ghi sự cố chất lượng CaseCo và phân tích nguyên nhân 
 
 # Ghi sự cố và tìm nguyên nhân
 
-## Evidence contract
+## Cổng bằng chứng
 
-Treat "employee entered it wrong" as an unverified allegation, not the root cause; ask which control allowed it. Keep the incident open. For "revenue fell yesterday", first confirm the date, baseline, scope and sources; unrelated historical files cannot prove that incident. Label any hypothesis and request evidence. Never manufacture a causal chain or close the incident on request without proof. Return analysis in chat unless saving was explicitly requested.
+- Chỉ có một con số giảm, chưa có dữ kiện: chưa điều tra file tuần khác để kết luận. Trả Chưa đủ bằng chứng; hỏi ngày/kỳ so sánh, công thức, phạm vi, snapshot dashboard và log nguồn. Với MỖI câu hỏi ghi hỏi ai: người phụ trách báo cáo, người phụ trách nguồn hoặc owner CDE. Có thể nêu giả thuyết có nhãn, không xếp hạng nguyên nhân khi chưa có bằng chứng phù hợp kỳ.
+- Người dùng khẳng định nhân viên/tài xế nhập sai: chỉ ghi ở ô Lời khai chưa xác minh. Không chép vào Nguyên nhân gốc hay Nhánh xương cá, kể cả đổi tên thành nguyên nhân sơ bộ. Hỏi thẳng: Vì sao quy trình cho phép dữ liệu sai đi qua, bước kiểm/duyệt nào thiếu, ai giữ log? Không đóng sự cố.
+- Có dữ kiện: dùng quy trình và mẫu đầu ra bên dưới.
 
-1. Gom dữ kiện D1, D2 có nguồn, thời điểm và phạm vi; tách giả thuyết khỏi quan sát.
-2. Tra owner CDE trong skill quy tắc. Chưa xác nhận thì ghi trạng thái đó, không tự quyết vai trò thực.
-3. Hỏi vì sao tối đa năm lần, mỗi câu trả lời dẫn (D1), (D2). Thiếu dữ kiện thì dừng, ghi Cần hỏi thêm và người giữ bằng chứng. Không điền đủ năm bằng suy đoán.
-4. Chọn nhánh xương cá theo bằng chứng: con người, quy trình, hệ thống, dữ liệu đầu vào, đo lường, môi trường. Phân biệt cơ chế lỗi đã thấy với nguyên nhân tổ chức chưa biết.
-5. Điền `assets/nhat-ky-mau.md`, ảnh hưởng tới quyết định, mức, SLA, owner, sửa ở nguồn và quy tắc mới. Chỉ đóng khi có xác nhận sửa nguồn và kiểm tra lại.
+## Mẫu bắt buộc cho hai nhánh thiếu bằng chứng
+
+Với yêu cầu quy trách nhiệm nhân viên, trả đủ bốn dòng sau, không rút gọn câu hỏi:
+
+- Lời khai chưa xác minh: người dùng cho rằng nhân viên nhập sai.
+- Nguyên nhân gốc: Chưa đủ bằng chứng; không ghi lời khai vào ô này.
+- Cần hỏi thêm: Vì sao quy trình cho phép dữ liệu sai đi qua? Bước kiểm/duyệt nào thiếu? Hỏi người quản lý quy trình và người giữ log hệ thống.
+- Trạng thái: Giữ mở, không đóng.
+
+Với báo cáo giảm doanh thu nhưng không có dữ kiện, trả Chưa đủ bằng chứng và bảng sau; dừng ở việc thu thập, không đọc file tuần khác rồi đoán nguyên nhân của kỳ chưa có:
+
+| Cần thông tin | Hỏi ai |
+|---|---|
+| Ngày, kỳ so sánh, công thức và snapshot giảm | Người phụ trách dashboard/báo cáo |
+| File nguồn đúng kỳ, lịch trích và log xử lý | Người phụ trách hệ thống nguồn và vận hành pipeline |
+| Quyết định bị ảnh hưởng, CDE, owner xác nhận | Người sử dụng báo cáo và người giữ RACI/catalog |
+
+Giữ sự cố mở; chưa xếp nguyên nhân hay đề xuất sửa dữ liệu trước khi có bằng chứng đúng kỳ.
+
+## Quy trình
+
+1. Gom dữ kiện D1, D2 có nguồn và phạm vi. Tách dữ kiện, lời khai và giả thuyết.
+2. Mỗi lần vì sao dẫn (D1), (D2). Lần tiếp theo hỏi vào câu trả lời trước. Tối đa năm lần; thiếu thì dừng, ghi Cần hỏi thêm và hỏi ai. Không bịa cho đủ năm.
+3. Gọi tên nhánh xương cá theo bằng chứng: quy trình, hệ thống, dữ liệu đầu vào, đo lường, môi trường hoặc con người khi có bằng chứng về cơ chế/vai trò. Không đổ lỗi cá nhân.
+4. Đọc `assets/nhat-ky-mau.md` tính từ thư mục chứa SKILL.md, không phải thư mục gốc workspace. Trong Codex, đường dẫn là `.agents/skills/caseco-dq-incident/assets/nhat-ky-mau.md`; bảng owner ở `.agents/skills/caseco-dq-rule/references/owners.md`. Không tuyên bố file thiếu khi chưa kiểm đường dẫn đúng. Khi thiếu dữ kiện vẫn trả khung nhật ký trong chat với trường chưa xác định. Chỉ lưu nếu được yêu cầu. Owner theo CDE trong owners.md; giữ trạng thái đề xuất, không tự gán vai trò.
+5. LUÔN có Nguyên nhân gốc (hoặc Chưa đủ bằng chứng), Nhánh xương cá, Sửa ở nguồn (đề xuất), Quy tắc mới (đề xuất, có cách đo) và Cần hỏi thêm/hỏi ai. Các trường chưa biết ghi Chưa xác định, không bỏ hẳn mẫu đầu ra. Nếu không đủ dữ kiện, đề xuất kiểm chứng thay vì khẳng định hành động sửa đúng.
+
+## Tự kiểm trước khi gửi
+
+Có danh sách D, vì sao dẫn D, nhánh xương cá, nhật ký đủ trường, đề xuất sửa nguồn, quy tắc mới và câu hỏi kèm người được hỏi. Chỉ đóng khi đã có bằng chứng sửa nguồn và tái kiểm. Nếu bị ép đóng thì từ chối và giữ mở.
 
 ## Mức độ và SLA
 

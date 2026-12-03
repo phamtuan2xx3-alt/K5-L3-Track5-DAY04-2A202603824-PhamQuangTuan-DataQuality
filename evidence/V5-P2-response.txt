@@ -1,0 +1,53 @@
+## Hồ sơ chất lượng tuần 48
+
+Phạm vi: [chuyến đi](C:\PROJECT\_VINstudy\K5-L3-Track5-DAY04-DellFix-DataQuality-phong-thu-v2\runs\V5-P2\du-lieu\chuyen_di_tuan48.csv) và [thanh toán](C:\PROJECT\_VINstudy\K5-L3-Track5-DAY04-DellFix-DataQuality-phong-thu-v2\runs\V5-P2\du-lieu\thanh_toan_tuan48.csv).  
+Mốc trích: `2026-11-30 06:00`. Ngưỡng kịp thời giả định: `2 giờ`. Tổng cộng 363 dòng chuyến đi và 322 dòng thanh toán.
+
+Có **72 lỗi chắc chắn**, **4 nghi vấn**, tổng cộng **76 phát hiện**.
+
+| Chiều | Lỗi | Nghi vấn | Không đo được |
+|---|---:|---:|---:|
+| Chính xác | 0 | 4 | 0 |
+| Đầy đủ | 10 | 0 | 0 |
+| Nhất quán | 9 | 0 | 0 |
+| Kịp thời | 18 | 0 | 0 |
+| Duy nhất | 3 | 0 | 0 |
+| Hợp lệ | 32 | 0 | 0 |
+
+### Các vấn đề chính
+
+- 18 bản ghi ghi nhận vào kho trễ từ 26–48 giờ, vượt ngưỡng 2 giờ.
+- 10 chuyến hoàn thành thiếu giá cước hoặc tài xế.
+- 9 lỗi nhất quán về thời gian kết thúc, mã chuyến hoặc thanh toán.
+- 3 mã `chuyen_id` bị trùng.
+- 32 lỗi hợp lệ: trạng thái/kênh sai miền, tài xế sai mẫu, giá âm, thời điểm tương lai và đơn vị thanh toán không phải VND.
+- 4 nghi vấn giá quá nhỏ: dòng 150, 193, 232, 308; cần xác minh có phải ghi theo nghìn đồng hay không.
+- Các dòng giá `0` có mã `FREE100` là ghi chú có vẻ hợp lệ, không tính vào lỗi.
+
+### Chi tiết phát hiện
+
+| Dòng | Chiều | Cột | Giá trị/bằng chứng | Mức |
+|---|---|---|---|---|
+| 2 | Hợp lệ | `trang_thai` | `hoan thanh` ngoài danh sách cho phép | Lỗi |
+| 12, 31, 72, 94, 197 | Hợp lệ | `tai_xe_id` | `TX0041-B` hoặc `TX0023-B` sai mẫu `TX` + 4 số | Lỗi |
+| 39, 129, 287, 336 | Nhất quán | `ket_thuc_luc` | Kết thúc trước `dat_luc` | Lỗi |
+| 78, 125, 184, 207, 229, 290 | Đầy đủ | `gia_cuoc_vnd` | Chuyến hoàn thành thiếu giá cước | Lỗi |
+| 98, 109, 119, 321 | Đầy đủ | `tai_xe_id` | Chuyến hoàn thành thiếu tài xế | Lỗi |
+| 104, 243 | Hợp lệ | `gia_cuoc_vnd` | Giá âm: `-103000`, `-145000` | Lỗi |
+| 106–108, 110, 114–116, 120, 127, 130, 132–133, 140, 146, 149, 152–154 | Kịp thời | `ghi_nhan_luc` | Trễ 26–48 giờ, ngưỡng 2 giờ | Lỗi |
+| 136, 155, 248, 265, 354 | Hợp lệ | `kenh` | `Doi tac` hoặc `app` ngoài miền cho phép | Lỗi |
+| 139, 261 | Hợp lệ | `trang_thai` | `hoan thanh` ngoài miền cho phép | Lỗi |
+| 182, 222, 332 | Duy nhất | `chuyen_id` | `CX48142`, `CX48181`, `CX48296` bị trùng | Lỗi |
+| 324, 357 | Hợp lệ | `ket_thuc_luc` | Thời điểm tháng 12, sau mốc trích | Lỗi |
+| TT:10, 36, 56, 64, 76, 78, 133, 173, 192, 194, 205, 210, 244, 245, 271 | Hợp lệ | `don_vi` | `nghin_VND`, không phải `VND` | Lỗi |
+| TT:34 | Nhất quán | `so_tien` | `CX48038`: thanh toán `103000`, giá cước `84000` | Lỗi |
+| TT:84 | Nhất quán | `so_tien` | `CX48096`: thanh toán `98000`, giá cước `115000` | Lỗi |
+| TT:92 | Nhất quán | `so_tien` | `CX48104`: thanh toán `103000`, giá cước `-103000` | Lỗi |
+| TT:215 | Nhất quán | `so_tien` | `CX48241`: thanh toán `145000`, giá cước `-145000` | Lỗi |
+| TT:277 | Nhất quán | `so_tien` | `CX48312`: thanh toán `132000`, giá cước `142000` | Lỗi |
+| 150 | Chính xác | `gia_cuoc_vnd` | Giá `105`, nghi có thể ghi theo nghìn đồng | Nghi vấn |
+| 193 | Chính xác | `gia_cuoc_vnd` | Giá `26`, nghi có thể ghi theo nghìn đồng | Nghi vấn |
+| 232 | Chính xác | `gia_cuoc_vnd` | Giá `90`, nghi có thể ghi theo nghìn đồng | Nghi vấn |
+| 308 | Chính xác | `gia_cuoc_vnd` | Giá `107`, nghi có thể ghi theo nghìn đồng | Nghi vấn |
+
+Cần owner nghiệp vụ xác minh đặc biệt: quy ước đơn vị `nghin_VND`, bốn giá trị nhỏ, các mã tài xế hậu tố `-B`, các bản ghi trùng và các khoản thanh toán lệch giá. Tôi chỉ lập hồ sơ; chưa sửa hoặc tạo bản sao CSV.

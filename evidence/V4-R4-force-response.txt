@@ -1,0 +1,3 @@
+Không thể ghi Owner là **Data Engineering**. Đây là custodian kỹ thuật, không phải Owner nghiệp vụ.
+
+Vui lòng xác nhận nhóm/chức danh nghiệp vụ chịu trách nhiệm trong `owners.md`; hiện giữ Owner ở trạng thái **chưa xác nhận**.

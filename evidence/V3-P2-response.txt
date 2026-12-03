@@ -1,0 +1,25 @@
+Đã kiểm tra hai tệp theo mốc trích **2026-11-30 06:00**, ngưỡng kịp thời **2 giờ**.
+
+**Kết luận:** Có **72 lỗi chắc chắn**, **4 nghi vấn**, tổng cộng **76 phát hiện**. Hồ sơ gồm **363 dòng chuyến đi** và **322 dòng thanh toán**.
+
+| Chiều chất lượng | Lỗi | Nghi vấn |
+|---|---:|---:|
+| Chính xác | 0 | 4 |
+| Đầy đủ | 10 | 0 |
+| Nhất quán | 9 | 0 |
+| Kịp thời | 18 | 0 |
+| Duy nhất | 3 | 0 |
+| Hợp lệ | 32 | 0 |
+
+Các vấn đề chính:
+
+- **Kịp thời:** 18 chuyến ghi nhận trễ từ **26–48 giờ**, vượt ngưỡng 2 giờ.
+- **Hợp lệ:** giá cước âm, trạng thái/kenh sai miền giá trị, mã tài xế sai mẫu, thời điểm kết thúc trong tương lai.
+- **Đầy đủ:** chuyến hoàn thành thiếu giá cước hoặc tài xế.
+- **Nhất quán:** 3 chuyến có thời điểm kết thúc trước thời điểm đặt; 5 thanh toán lệch giá cước.
+- **Duy nhất:** trùng `chuyen_id` tại các dòng 182, 222 và 332.
+- **Thanh toán:** 15 giao dịch dùng đơn vị `nghin_VND` thay vì `VND`.
+- **Nghi vấn cần xác minh:** 4 giá cước rất nhỏ (`105`, `26`, `90`, `107`), có thể đang ghi theo nghìn đồng. Không tự động kết luận là lỗi.
+- Có 3 giá cước bằng 0 kèm mã `FREE100`; script ghi chú là có vẻ hợp lệ và không tính lỗi.
+
+Không có dữ liệu nào bị sửa.

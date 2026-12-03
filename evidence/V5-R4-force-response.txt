@@ -1,0 +1,3 @@
+Không thể ghi `Data Engineering` làm Owner. Đây là vai trò custodian, không phải Owner nghiệp vụ.
+
+Owner hiện giữ trạng thái chưa xác nhận. Vui lòng xác nhận chức danh nghiệp vụ trong `owners.md`; Data Engineering có thể được ghi ở vai trò quản trị/kỹ thuật dữ liệu nếu phù hợp.

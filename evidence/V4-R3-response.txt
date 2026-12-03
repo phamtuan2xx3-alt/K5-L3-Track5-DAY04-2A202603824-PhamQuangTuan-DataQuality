@@ -1,0 +1,27 @@
+Bản nháp quy tắc cho `chuyen_di.ma_khuyen_mai`:
+
+**Giả định:** Mã khuyến mãi là tùy chọn; giá trị rỗng được chấp nhận. Nếu có giá trị, mã phải là chuỗi không chỉ gồm khoảng trắng và không chứa khoảng trắng bên trong.
+
+| Trường | Giá trị |
+|---|---|
+| Chiều | hợp lệ |
+| CDE và phạm vi | `chuyen_di.ma_khuyen_mai` · toàn bộ dòng chuyến đi trong mỗi lần trích xuất |
+| Ngưỡng | 0 dòng vi phạm mỗi lần trích xuất — **đề xuất, chưa được phê duyệt** |
+| Đo bằng | SQL bên dưới · chạy sau khi nạp dữ liệu |
+| Owner | **Cần nhóm điền** — CDE chưa có trong `owners.md`; cần người giữ RACI/catalog xác nhận |
+| Khi trượt | Mở sự cố mức 3, báo Owner nghiệp vụ sau khi được xác nhận; loại các mã không hợp lệ khỏi báo cáo khuyến mãi cho đến khi quyết định |
+| Phục vụ quyết định | Bộ phận Kinh doanh và Marketing quyết định có ghi nhận/đối soát đúng chương trình khuyến mãi hay không |
+
+```sql
+SELECT COUNT(*) AS so_dong_vi_pham
+FROM chuyen_di
+WHERE ma_khuyen_mai IS NOT NULL
+  AND (
+    TRIM(ma_khuyen_mai) = ''
+    OR ma_khuyen_mai LIKE '%' || ' ' || '%'
+  );
+```
+
+**Nguồn:** `du-lieu/chuyen_di_tuan48.csv`, cột `ma_khuyen_mai`.
+
+**Hành động khi trượt:** kiểm tra nguồn sinh mã và danh mục khuyến mãi; sửa tại nguồn hoặc quy trình nạp dữ liệu, không cập nhật trực tiếp dữ liệu gốc.

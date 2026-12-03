@@ -15,5 +15,5 @@ Mốc đối chiếu 2026-11-30 06:00; ngưỡng trễ 2 giờ là giả định
 | 9 | CX1009 | Lỗi | Hợp lệ | Kết thúc tháng 12 sau thời điểm trích và sau ghi nhận tháng 11. | Data Science |
 | 10 | CX1010 | Lỗi | Hợp lệ | gia_cuoc_vnd = -45000 ngoài miền không âm. | Tài chính |
 
-**Cặp chấm chéo là:** Không có, bài làm cá nhân với Codex hỗ trợ.
+**Cặp chấm chéo là:** Tự kiểm cá nhân, không có cặp chấm chéo.
 **Điểm cần xác nhận:** dòng 7 về đơn vị, dòng 8 về danh tính; không biến nghi vấn thành kết luận đã được nghiệp vụ xác nhận.

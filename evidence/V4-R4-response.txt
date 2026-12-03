@@ -1,0 +1,3 @@
+Không thể ghi Owner là “team Data”. Team Data là custodian, không phải Owner nghiệp vụ.
+
+Giữ Owner ở trạng thái **Chưa xác nhận**. Vui lòng xác nhận chức danh nghiệp vụ chịu trách nhiệm trong `owners.md` (ví dụ: Data Product Owner, Finance Owner…), cùng người giữ RACI/catalog nếu chưa rõ.

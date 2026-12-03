@@ -1,0 +1,42 @@
+## Kết luận
+
+**Chưa đủ bằng chứng để xác định nguyên nhân gốc.** Hiện chỉ có tín hiệu “doanh thu kênh đối tác hôm qua giảm 19%”; chưa có kỳ so sánh, công thức, phạm vi hay log nguồn. Sự cố **giữ mở**, không đóng và không quy trách nhiệm cá nhân.
+
+| Cần thông tin | Hỏi ai |
+|---|---|
+| Ngày/kỳ so sánh, công thức tính 19%, phạm vi kênh đối tác và snapshot dashboard | Người phụ trách dashboard/báo cáo |
+| File nguồn đúng kỳ, lịch trích xuất, log pipeline và các thay đổi cấu hình | Người phụ trách hệ thống nguồn và vận hành pipeline |
+| Quyết định bị ảnh hưởng, CDE liên quan và owner xác nhận | Người sử dụng báo cáo và người giữ RACI/catalog |
+
+**Dữ kiện hiện có**
+
+- D1: Người dùng báo doanh thu kênh đối tác hôm qua giảm 19%.
+- D2: Chưa có dữ liệu nguồn hoặc bằng chứng xác nhận mức giảm.
+- Phạm vi, công thức, kỳ đối chiếu, quy tắc trượt: Chưa xác định.
+
+**5 lần vì sao**
+
+1. Vì sao doanh thu giảm 19%? Chưa xác định; cần snapshot và dữ liệu đúng kỳ.
+2. Vì sao chưa xác định được? Chưa có kỳ so sánh, công thức và file nguồn.
+3–5. Chưa thực hiện; không bịa khi thiếu bằng chứng.
+
+**Nguyên nhân gốc:** Chưa đủ bằng chứng.  
+**Nhánh xương cá:** Chưa xác định; cần kiểm chứng các nhánh đo lường, hệ thống, dữ liệu đầu vào và quy trình.  
+**Sửa ở nguồn (đề xuất):** Chưa đề xuất sửa dữ liệu; trước hết đối chiếu nguồn đúng kỳ, pipeline và định nghĩa doanh thu.  
+**Quy tắc mới (đề xuất):** Chưa xác định; sau khi xác minh nên có kiểm tra đối chiếu doanh thu nguồn–dashboard theo ngày, với ngưỡng và owner được phê duyệt.  
+**Cần hỏi thêm:** Vì sao quy trình cho phép số liệu sai đi qua? Bước kiểm/duyệt nào thiếu? Ai giữ log đầu vào, log pipeline và log thay đổi cấu hình?
+
+### Nhật ký sự cố
+
+| Trường | Giá trị |
+|---|---|
+| Mã/tên | DQ-Chưa xác định · Doanh thu kênh đối tác giảm 19% |
+| Quy tắc trượt | Chưa có quy tắc |
+| Phát hiện lúc, bởi | Hôm nay · Người dùng báo cáo |
+| Mức độ | Mức 3 tạm thời · Chưa chứng minh tác động đến quyết định |
+| Owner | Chưa xác định theo CDE |
+| SLA khoanh vùng | 24 giờ kể từ lúc phát hiện |
+| Ảnh hưởng | Chưa xác định |
+| Trạng thái | Mới / giữ mở |
+
+Chưa thể đồng bộ việc assign issue Linear vì phiên này không có kết nối Linear; do đó chưa xác nhận được trạng thái **In Progress**.

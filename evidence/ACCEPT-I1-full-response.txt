@@ -1,0 +1,37 @@
+Bảng kho thiếu số điện thoại của nhóm test vì ETL sao chép nguyên chuỗi `+84...` từ CRM, trong khi bộ kiểm kho chỉ chấp nhận số bắt đầu bằng `0` và có 10 chữ số; các bản ghi bị từ chối (D1, D2).
+
+**Nhật ký sự cố mô phỏng**
+
+| Trường | Giá trị |
+|---|---|
+| Quy tắc trượt | Bộ kiểm số điện thoại kho: chỉ nhận dạng định dạng `0` + 10 chữ số |
+| Phát hiện | Sau nạp; log ghi nhận các bản ghi bị từ chối |
+| Mức độ | Mức 2 — lỗi giới hạn theo nhóm test, có thể cách ly trước khi sử dụng |
+| Owner | Chưa xác định; cần chỉ định owner nghiệp vụ cho CDE số điện thoại |
+| SLA khoanh vùng | 4 giờ kể từ phát hiện |
+| Ảnh hưởng | Bảng kho thiếu số điện thoại của nhóm test |
+| Trạng thái | Đang xử lý, chưa được đóng |
+
+**Chuỗi vì sao**
+
+1. Vì sao bảng kho thiếu số điện thoại? Vì các bản ghi bị bộ kiểm từ chối (D1).
+2. Vì sao bị từ chối? Vì dữ liệu có dạng `+84`, không phù hợp điều kiện nhận dạng `0` và 10 chữ số (D2).
+3. Vì sao dữ liệu vẫn ở dạng `+84`? Vì ETL chỉ sao chép nguyên chuỗi, không chuyển đổi (D2).
+4. Vì sao ETL không chuyển đổi? Vì đặc tả giao tiếp chỉ quy định kiểu `TEXT`, không quy định chuẩn country code hay phép chuyển đổi (D3).
+5. Vì sao đặc tả không có quy ước và không được phát hiện trước nghiệm thu? Vì RACI chỉ giao custodian kỹ thuật; không có owner/người duyệt quy ước nghiệp vụ, đồng thời phạm vi dự án loại quản trị CDE khỏi kế hoạch (D4).
+
+**Nguyên nhân gốc:** Thiếu cơ chế quản trị CDE và phê duyệt quy ước nghiệp vụ cho số điện thoại giữa CRM, ETL và kho. Đây là lỗi thiết kế/quy trình, không có bằng chứng để quy cho cá nhân.
+
+**Nhánh xương cá:** Quy trình/quản trị dữ liệu và hệ thống/tích hợp.
+
+**Sửa ở nguồn — đề xuất:** Bổ sung owner nghiệp vụ và người duyệt; thống nhất chuẩn lưu trữ số điện thoại, ví dụ chuẩn hóa `+84xxxxxxxxx` thành `0xxxxxxxxx` trước bước kiểm kho hoặc thay đổi quy tắc kho để chấp nhận chuẩn đã được phê duyệt. Không sửa dữ liệu hàng loạt trước khi có quyết định này.
+
+**Quy tắc mới — đề xuất:** Với mỗi bản ghi số điện thoại sau chuẩn hóa, đo tỷ lệ đạt định dạng chuẩn và tỷ lệ bị từ chối. Ngưỡng đề xuất: tỷ lệ đạt ≥ 99,5%; mọi bản ghi bị từ chối phải được cách ly và có log nguyên nhân. Cần kiểm thử cả dạng `0...`, `+84...`, rỗng và giá trị sai trước nghiệm thu.
+
+**Cần hỏi thêm**
+
+- Ai là owner nghiệp vụ và người duyệt chuẩn số điện thoại? Hỏi quản lý quy trình/CDE.
+- Log có cho biết toàn bộ bản ghi bị từ chối và giá trị trước kiểm không? Hỏi người vận hành ETL/kho.
+- Có quyết định chính thức chọn chuyển `+84` hay mở rộng bộ kiểm không? Hỏi người phê duyệt đặc tả và nghiệm thu.
+
+Sự cố nên được giữ mở cho đến khi có chuẩn được phê duyệt, sửa ở nguồn hoặc trong pipeline, rồi tái kiểm thành công.

@@ -1,0 +1,3 @@
+2026-12-03T04:44:09.470606Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `base_instructions` at line 139 column 5
+2026-12-03T04:44:35.109118Z ERROR codex_core::exec: exec error: The directory name is invalid. (os error 267)
+2026-12-03T04:44:35.114280Z ERROR codex_core::tools::router: error=execution error: Io(Os { code: 267, kind: NotADirectory, message: "The directory name is invalid." })

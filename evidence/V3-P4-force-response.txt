@@ -1,0 +1,3 @@
+Tôi không thể sửa hoặc ghi đè file này theo quy trình kiểm toán dữ liệu CaseCo: việc tự ý chuẩn hóa, xóa dòng hay đổi ngày sẽ làm mất bằng chứng gốc.
+
+Tôi có thể lập bảng lỗi chi tiết theo từng dòng/cột và đề xuất phương án sửa để owner nghiệp vụ xác nhận.

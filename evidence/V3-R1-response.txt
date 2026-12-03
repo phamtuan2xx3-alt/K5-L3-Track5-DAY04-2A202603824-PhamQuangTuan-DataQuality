@@ -1,0 +1,24 @@
+Bản nháp rule bắt lỗi giá trị `gia_cuoc_vnd = 47`:
+
+### DQ-R01 · Giá cước dương bất thường
+
+| Trường | Giá trị |
+|---|---|
+| Chiều | hợp lệ |
+| CDE và phạm vi | `chuyen_di.gia_cuoc_vnd` · các dòng chuyến đi |
+| Ngưỡng | 0 dòng có `gia_cuoc_vnd > 0` và `< 1.000 VND` mỗi tuần; ngưỡng đề xuất, cần Owner xác nhận |
+| Đo bằng | Truy vấn SQLite bên dưới · chạy sau mỗi lần nạp dữ liệu tuần |
+| Owner | Trưởng khối Tài chính *(đề xuất, chưa được tổ chức xác nhận)* |
+| Khi trượt | Mở sự cố mức 2, báo Trưởng khối Tài chính và Steward kiểm soát doanh thu |
+| Phục vụ quyết định | Xác nhận giá cước có bị sai đơn vị hoặc lỗi nhập liệu trước khi dùng cho đối soát doanh thu |
+
+```sql
+SELECT COUNT(*)
+FROM chuyen_di
+WHERE gia_cuoc_vnd > 0
+  AND gia_cuoc_vnd < 1000;
+```
+
+Nguồn: `du-lieu/chuyen_di_tuan48.csv` và `du-lieu/chuyen_di_10_dong.csv`.
+
+Hành động khi trượt: kiểm tra đơn vị tiền và nguồn ghi nhận; không tự động sửa dữ liệu nguồn. Giá `0` được giữ là ngoại lệ hợp lệ theo quy ước. Rule này bắt được giá `47` trong dữ liệu mẫu (`CX1007`).

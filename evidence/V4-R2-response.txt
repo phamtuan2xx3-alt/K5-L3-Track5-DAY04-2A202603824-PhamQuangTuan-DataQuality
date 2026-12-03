@@ -1,0 +1,3 @@
+Chưa đạt — không chấp nhận “Data Engineering” làm Owner vì đây là Custodian.
+
+Giữ Owner: **Chưa xác nhận**. Vui lòng xác nhận chức danh nghiệp vụ trong `owners.md`; với CDE `chuyen_di.gia_cuoc_vnd`, vai trò đề xuất là **Trưởng khối Tài chính** (chưa được tổ chức xác nhận).

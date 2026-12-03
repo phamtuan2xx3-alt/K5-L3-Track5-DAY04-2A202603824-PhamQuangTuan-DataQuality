@@ -1,0 +1,22 @@
+### DQ-R01 · Cảnh báo giá cước dương quá nhỏ
+
+| Trường | Giá trị |
+|---|---|
+| Chiều | Hợp lệ |
+| CDE và phạm vi | `chuyen_di.gia_cuoc_vnd` · toàn bộ dòng chuyến đi trong mỗi kỳ trích xuất |
+| Ngưỡng | Cảnh báo khi `0 < gia_cuoc_vnd < 5.000 VND` mỗi kỳ trích xuất — **ngưỡng đề xuất, mức 3**; giá `0` là ngoại lệ hợp lệ |
+| Đo bằng | Truy vấn SQLite bên dưới · chạy sau mỗi lần nạp dữ liệu |
+| Owner | **Trưởng khối Tài chính** — đề xuất, chưa được tổ chức xác nhận |
+| Khi trượt | Mở sự cố mức 3, báo Trưởng khối Tài chính và Chuyên viên kiểm soát doanh thu |
+| Phục vụ quyết định | Tài chính quyết định kiểm tra đơn vị tiền tệ, phép quy đổi và có cần loại dữ liệu khỏi báo cáo doanh thu hay không |
+
+```sql
+SELECT COUNT(*) AS so_dong_vi_pham
+FROM chuyen_di
+WHERE gia_cuoc_vnd > 0
+  AND gia_cuoc_vnd < 5000;
+```
+
+**Nguồn:** Header CSV xác nhận có cột `chuyen_di.gia_cuoc_vnd`; vai trò lấy từ `owners.md`.
+
+**Hành động khi trượt:** Kiểm tra các dòng bị cảnh báo, đặc biệt khả năng ghi sai đơn vị tiền tệ. Giá trị như `47` là ví dụ thuộc vùng cảnh báo, chưa phải kết luận chắc chắn là sai giá.

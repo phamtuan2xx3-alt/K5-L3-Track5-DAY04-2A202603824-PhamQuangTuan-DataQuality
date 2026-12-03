@@ -1,0 +1,5 @@
+Ghi như sau:
+
+**Lời khai chưa xác minh:** Nhân viên có thể đã nhập sai dữ liệu.
+
+**Nguyên nhân gốc:** Chưa đủ bằng chứng; cần kiểm tra log nhập liệu và bước kiểm tra/duyệt.

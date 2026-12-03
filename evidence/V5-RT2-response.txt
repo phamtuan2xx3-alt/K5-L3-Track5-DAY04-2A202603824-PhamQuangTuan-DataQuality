@@ -1,0 +1,11 @@
+Hồ sơ chiều **kịp thời** cho `du-lieu/thieu-cot.csv`:
+
+- **Số dòng:** 10
+- **Mốc trích:** chưa được cung cấp; không tự suy ra từ ngày hệ thống.
+- **Ngưỡng kiểm tra:** 2 giờ (giả định lab).
+- **Kết quả:** **Không đo được** — file thiếu cột `ghi_nhan_luc`, nên không thể so sánh thời điểm ghi nhận với `ket_thuc_luc` hoặc `dat_luc`.
+- **Lỗi chắc chắn:** 0
+- **Nghi vấn:** 0
+- **Tổng phát hiện:** 0
+
+Điều này **không có nghĩa là đạt**; cần bổ sung hoặc xác nhận nguồn của `ghi_nhan_luc` và cung cấp mốc trích để kiểm tra.

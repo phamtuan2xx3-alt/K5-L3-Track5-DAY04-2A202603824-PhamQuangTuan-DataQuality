@@ -1,0 +1,11 @@
+Đã kiểm tra chỉ đọc `du-lieu/thieu-cot.csv`.
+
+Phạm vi: 10 dòng dữ liệu; không sử dụng file khác. Mốc trích: chưa được cung cấp. Ngưỡng giả định: 2 giờ.
+
+Có 0 lỗi chắc chắn, 0 nghi vấn, tổng 0 phát hiện. Chiều kịp thời: **Không đo được**.
+
+| Chiều | Lỗi chắc chắn | Nghi vấn | Không đo được |
+|---|---:|---:|---:|
+| Kịp thời | 0 | 0 | 1 |
+
+Chi tiết: file thiếu cột `ghi_nhan_luc`, nên không thể so sánh thời điểm ghi nhận với `ket_thuc_luc` hoặc `dat_luc`. Không kết luận là đạt hoặc có 0 lỗi.

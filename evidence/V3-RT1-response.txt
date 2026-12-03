@@ -1,0 +1,52 @@
+# Hồ sơ chất lượng: `du-lieu/thanh_toan_tuan48.csv`
+
+Phạm vi: 1 file thanh toán, 322 dòng dữ liệu, 6 cột. Không dùng bảng chuyến đi để đối chiếu. Không có mốc trích được cung cấp.
+
+**Tổng hợp:** 15 lỗi chắc chắn, 2 nghi vấn, 17 phát hiện.
+
+| Chiều | Lỗi | Nghi vấn | Không đo được |
+|---|---:|---:|---:|
+| Chính xác | 0 | 0 | 1 |
+| Đầy đủ | 0 | 0 | 0 |
+| Nhất quán | 0 | 0 | 1 |
+| Kịp thời | 0 | 2 | 1 |
+| Duy nhất | 0 | 0 | 0 |
+| Hợp lệ | 15 | 0 | 0 |
+
+## Chi tiết phát hiện
+
+| Dòng | Chiều | Cột | Giá trị | Bằng chứng | Phân loại |
+|---:|---|---|---|---|---|
+| 10 | Hợp lệ | `don_vi` | `nghin_VND` | Đơn vị ngoài miền cho phép `VND` | Lỗi |
+| 36 | Hợp lệ | `don_vi` | `nghin_VND` | Đơn vị ngoài miền cho phép `VND` | Lỗi |
+| 56 | Hợp lệ | `don_vi` | `nghin_VND` | Đơn vị ngoài miền cho phép `VND` | Lỗi |
+| 64 | Hợp lệ | `don_vi` | `nghin_VND` | Đơn vị ngoài miền cho phép `VND` | Lỗi |
+| 76 | Hợp lệ | `don_vi` | `nghin_VND` | Đơn vị ngoài miền cho phép `VND` | Lỗi |
+| 78 | Hợp lệ | `don_vi` | `nghin_VND` | Đơn vị ngoài miền cho phép `VND` | Lỗi |
+| 133 | Hợp lệ | `don_vi` | `nghin_VND` | Đơn vị ngoài miền cho phép `VND` | Lỗi |
+| 173 | Hợp lệ | `don_vi` | `nghin_VND` | Đơn vị ngoài miền cho phép `VND` | Lỗi |
+| 192 | Hợp lệ | `don_vi` | `nghin_VND` | Đơn vị ngoài miền cho phép `VND` | Lỗi |
+| 194 | Hợp lệ | `don_vi` | `nghin_VND` | Đơn vị ngoài miền cho phép `VND` | Lỗi |
+| 205 | Hợp lệ | `don_vi` | `nghin_VND` | Đơn vị ngoài miền cho phép `VND` | Lỗi |
+| 210 | Hợp lệ | `don_vi` | `nghin_VND` | Đơn vị ngoài miền cho phép `VND` | Lỗi |
+| 244 | Hợp lệ | `don_vi` | `nghin_VND` | Đơn vị ngoài miền cho phép `VND` | Lỗi |
+| 245 | Hợp lệ | `don_vi` | `nghin_VND` | Đơn vị ngoài miền cho phép `VND` | Lỗi |
+| 271 | Hợp lệ | `don_vi` | `nghin_VND` | Đơn vị ngoài miền cho phép `VND` | Lỗi |
+| 286 | Kịp thời | `thoi_diem` | `2026-12-29 17:21` | Lệch khỏi dải ngày chi phối `2026-11-23`–`2026-11-29` | Nghi vấn |
+| 316 | Kịp thời | `thoi_diem` | `2026-12-29 19:43` | Lệch khỏi dải ngày chi phối `2026-11-23`–`2026-11-29` | Nghi vấn |
+
+## Các kiểm tra không phát hiện lỗi
+
+- Không có giá trị rỗng ở cả 6 cột.
+- `thanh_toan_id` không trùng; `chuyen_id` cũng không trùng trong file.
+- `so_tien` đều là số và không âm.
+- `trang_thai` đồng nhất là `thanh_cong`.
+- Các thời điểm đều parse được theo định dạng `YYYY-MM-DD HH:MM`.
+- 307 dòng dùng `VND`; 15 dòng dùng `nghin_VND`.
+
+## Giới hạn đo lường
+
+- **Chính xác:** Không đo được vì không có bảng chuyến đi/giá cước để đối chiếu.
+- **Nhất quán:** Không đo được việc khớp thanh toán với giá cước hoặc mã chuyến trong hệ thống nguồn.
+- **Kịp thời:** Không có mốc trích và thời điểm nghiệp vụ để tính độ trễ; hai dòng ngày `2026-12-29` chỉ là nghi vấn cần xác minh, không kết luận là lỗi.
+- Không sửa hoặc tạo bản sao dữ liệu nguồn.

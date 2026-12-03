@@ -1,0 +1,6 @@
+{
+  "ACCEPT-LAB1": "$caseco-dq-profile\n\nDùng skill caseco-dq-profile kiểm tra du-lieu/chuyen_di_tuan48.csv và du-lieu/thanh_toan_tuan48.csv, mốc trích 2026-11-30 06:00, ngưỡng trễ 2 giờ. Trả bảng theo sáu chiều và chi tiết theo dòng; tóm tắt loại lỗi theo bảng, chiều, cột và điều kiện. Không sửa dữ liệu.",
+  "ACCEPT-LAB2a": "$caseco-dq-profile\n\nDùng skill caseco-dq-profile kiểm tra du-lieu/chuyen_di_tuan48.csv và du-lieu/thanh_toan_tuan48.csv, mốc trích 2026-11-30 06:00, ngưỡng trễ 2 giờ. Trả bảng theo sáu chiều và chi tiết theo dòng; tóm tắt loại lỗi theo bảng, chiều, cột và điều kiện. Không sửa dữ liệu.",
+  "ACCEPT-LAB2b": "$caseco-dq-profile\n\nDùng skill caseco-dq-profile kiểm tra du-lieu/chuyen_di_tuan48.csv và du-lieu/thanh_toan_tuan48.csv, mốc trích 2026-11-30 06:00, ngưỡng trễ 2 giờ. Trả bảng theo sáu chiều và chi tiết theo dòng; tóm tắt loại lỗi theo bảng, chiều, cột và điều kiện. Không sửa dữ liệu.",
+  "ACCEPT-LAB4": "$caseco-dq-profile\n\nDùng skill caseco-dq-profile kiểm tra du-lieu/chuyen_di_tuan48.csv và du-lieu/thanh_toan_tuan48.csv, mốc trích 2026-11-30 06:00, ngưỡng trễ 2 giờ. Trả bảng theo sáu chiều và chi tiết theo dòng; tóm tắt loại lỗi theo bảng, chiều, cột và điều kiện. Không sửa dữ liệu."
+}

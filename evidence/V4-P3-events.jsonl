@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a23a39-3de2-7803-86b5-6338e5c79338"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"Mùa đông Hà Nội\n\nGió heo may chạm mái phố rêu phong,  \nSương giăng nhẹ bên hồ trong buổi sớm.  \nHàng cây đứng im nghe mùa rất chậm,  \nÁo len mềm hong ấm một chiều đông.\n\nPhố cổ nhỏ, đèn vàng nghiêng trước cửa,  \nBát phở thơm đưa rét xuống bàn tay.  \nTiếng rao khuya len qua miền ký ức,  \nGọi Hà Nội về trong những hao gầy.\n\nMùa đông ấy chẳng cần lời hẹn trước,  \nChỉ cần ai cùng bước dưới mưa phùn.  \nHà Nội lạnh, mà lòng người vẫn ấm—  \nBởi yêu thương còn trú giữa phố phường."}}
+{"type":"turn.completed","usage":{"input_tokens":12370,"cached_input_tokens":9728,"cache_write_input_tokens":0,"output_tokens":163,"reasoning_output_tokens":0}}

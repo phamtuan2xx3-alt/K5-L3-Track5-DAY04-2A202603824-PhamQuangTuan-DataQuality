@@ -1,0 +1,43 @@
+### DQ-<số chưa xác định> · Số điện thoại CRM bị kho từ chối
+
+| Trường | Giá trị |
+|---|---|
+| Quy tắc trượt | Quy tắc định dạng số điện thoại kho: chỉ nhận chuỗi 0 hoặc 10 chữ số |
+| Phát hiện lúc, bởi | Chưa xác định · kiểm tra kho |
+| Mức độ | 2 · Lỗi giới hạn theo bản ghi, có thể cách ly trước khi dùng |
+| Owner | Chưa xác định; RACI chưa có owner CDE của cột điện thoại |
+| SLA | 4 giờ để khoanh vùng, theo giả định mức 2 |
+| Ảnh hưởng | Các bản ghi điện thoại dạng `+84` bị từ chối khi nạp kho |
+| Trạng thái | Đang xử lý, chưa đóng |
+
+**Dữ kiện**
+
+- D1: CRM phát số điện thoại dạng `+84`; các bản ghi bị kho từ chối do sai định dạng.
+- D2: ETL chỉ chép nguyên chuỗi; bộ kiểm tại kho chỉ nhận 0 hoặc 10 chữ số.
+- D3: Đặc tả giao tiếp chỉ quy định `TEXT`, không quy định country code hay chuyển đổi; checklist nghiệm thu chỉ kiểm kiểu dữ liệu.
+- D4: RACI không có owner cột điện thoại vì quy trình chỉ phân công kỹ thuật, không có bước giao người duyệt quy ước nghiệp vụ.
+
+**5 lần vì sao**
+
+1. Vì sao bản ghi bị kho từ chối? Vì giá trị dạng `+84` không đáp ứng bộ kiểm chỉ nhận 0 hoặc 10 chữ số (D1, D2).
+2. Vì sao ETL không chuyển đổi hoặc chuẩn hóa giá trị? Vì ETL được thiết kế để chép nguyên chuỗi, trong khi đặc tả chỉ nói trường là `TEXT`, không nêu quy ước country code/chuyển đổi (D2, D3).
+3. Vì sao đặc tả không nêu quy tắc nghiệp vụ? Vì quy trình giao tiếp chưa có bước xác định và phê duyệt quy ước định dạng số điện thoại (D3, D4).
+4. Vì sao không có bước và người phê duyệt? Vì RACI chỉ phân công khâu kỹ thuật, không có owner nghiệp vụ cho CDE/cột điện thoại (D4).
+5. Vì sao RACI không có owner nghiệp vụ? **Chưa đủ dữ kiện để kết luận sâu hơn**; cần kiểm tra quy trình quản trị CDE, mẫu RACI và quyết định thiết kế giao tiếp. Không bịa thêm nguyên nhân.
+
+**Nguyên nhân gốc:** Khoảng trống quản trị giao tiếp dữ liệu: chưa xác định và phê duyệt quy ước nghiệp vụ cho số điện thoại, dẫn đến đặc tả, ETL và kiểm tra kho không thống nhất. Đây không phải bằng chứng cho thấy cá nhân nhập sai.
+
+**Nhánh xương cá:** Quy trình/quản trị dữ liệu; hệ thống giao tiếp và ETL; đo lường/kiểm tra nghiệm thu.
+
+**Sửa ở nguồn — đề xuất:** Chủ CDE nghiệp vụ phê duyệt một chuẩn duy nhất, ví dụ chuẩn hóa `+84xxxxxxxxx` thành `0xxxxxxxxx` hoặc lưu E.164; cập nhật đặc tả giao tiếp và thực hiện chuyển đổi tại lớp được phê duyệt. Không sửa dữ liệu hàng loạt trước khi có quyết định này.
+
+**Quy tắc mới — đề xuất:** Kiểm tra sau chuẩn hóa: tỷ lệ giá trị hợp lệ phải đạt 100% trong các bản ghi đủ điều kiện; bản ghi không hợp lệ phải bị cách ly và có mã lỗi. Đồng thời kiểm tra rằng đặc tả, ETL và rule kho dùng cùng một chuẩn.
+
+**Cần hỏi thêm**
+
+- Quy ước kinh doanh chính thức là E.164 hay dạng 10 chữ số? Hỏi owner nghiệp vụ/CDE, hiện **chưa xác định**.
+- Ai giữ log đầu vào CRM, log ETL và log từ chối tại kho? Hỏi quản lý nguồn CRM và vận hành pipeline.
+- Có yêu cầu giữ nguyên giá trị gốc hay được phép chuẩn hóa không? Hỏi người phê duyệt đặc tả giao tiếp.
+- Vì sao checklist chỉ kiểm kiểu dữ liệu và ai phê duyệt checklist? Hỏi quản lý quy trình nghiệm thu.
+
+**Nhật ký sự cố:** Như mục DQ ở trên; chưa ghi file vì người dùng chưa yêu cầu lưu. Giữ sự cố mở cho đến khi có owner, chuẩn được phê duyệt, sửa tại nguồn và tái kiểm thành công.

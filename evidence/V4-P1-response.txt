@@ -1,0 +1,26 @@
+Có. Tệp có **8 phát hiện**: **7 lỗi chắc chắn và 1 nghi vấn**.
+
+Mốc trích script suy ra: `2026-11-25 10:15`. Không có tệp thanh toán nên chưa đối chiếu được giá với thanh toán.
+
+| Chiều | Lỗi | Nghi vấn |
+|---|---:|---:|
+| Chính xác | 0 | 1 |
+| Đầy đủ | 1 | 0 |
+| Nhất quán | 1 | 0 |
+| Kịp thời | 1 | 0 |
+| Duy nhất | 1 | 0 |
+| Hợp lệ | 4 | 0 |
+
+Chi tiết:
+
+- Dòng 2: thiếu `gia_cuoc_vnd`.
+- Dòng 3: `kenh = Doi tac` ngoài danh sách hợp lệ.
+- Dòng 4: `ket_thuc_luc` sớm hơn `dat_luc`.
+- Dòng 5: ghi nhận trễ **73,2 giờ**, vượt ngưỡng 2 giờ.
+- Dòng 6: trùng `chuyen_id = CX1005` với dòng 5.
+- Dòng 7: `gia_cuoc_vnd = 47` quá nhỏ, nghi ghi theo nghìn đồng.
+- Dòng 8: `tai_xe_id = TX0023-B` sai mẫu `TX + 4 số`; cần đối chiếu master tài xế.
+- Dòng 9: `ket_thuc_luc = 2026-12-22 09:05` nằm sau mốc trích.
+- Dòng 10: `gia_cuoc_vnd = -45000`, là giá trị âm.
+
+Tệp có 10 dòng dữ liệu nhưng chỉ 9 `chuyen_id` khác nhau.

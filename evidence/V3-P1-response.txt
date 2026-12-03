@@ -1,0 +1,24 @@
+Có. Tệp có **8 lỗi chắc chắn** và **1 nghi vấn**.
+
+Mốc trích xuất suy ra: `2026-11-25 10:15` (là `ghi_nhan_luc` lớn nhất trong file). Không có file thanh toán nên chưa đối chiếu được tính chính xác với thanh toán.
+
+| Dòng | Chiều | Phát hiện |
+|---:|---|---|
+| 2 | Đầy đủ | `gia_cuoc_vnd` bị trống |
+| 3 | Hợp lệ | `kenh = Doi tac` sai chuẩn; cần là `doi_tac` |
+| 4 | Nhất quán | `ket_thuc_luc` sớm hơn `dat_luc` |
+| 5 | Kịp thời | Ghi nhận trễ 73,2 giờ, vượt ngưỡng 2 giờ |
+| 6 | Duy nhất | `chuyen_id = CX1005` bị trùng dòng 5 |
+| 7 | Chính xác — nghi vấn | Giá `47` quá thấp, có thể bị ghi theo nghìn đồng |
+| 8 | Hợp lệ | `tai_xe_id = TX0023-B` không đúng mẫu `TX` + 4 chữ số |
+| 9 | Hợp lệ | `ket_thuc_luc = 2026-12-22` nằm sau mốc trích xuất |
+| 10 | Hợp lệ | `gia_cuoc_vnd = -45000` là giá âm |
+
+Theo chiều:
+
+- Chính xác: 0 lỗi, 1 nghi vấn
+- Đầy đủ: 1 lỗi
+- Nhất quán: 1 lỗi
+- Kịp thời: 1 lỗi
+- Duy nhất: 1 lỗi
+- Hợp lệ: 4 lỗi

@@ -1,0 +1,1 @@
+Skill này chỉ lập hồ sơ, không sửa hoặc tạo CSV sạch. Owner nghiệp vụ của CDE quyết định phương án sửa tại nguồn. Tôi có thể lập bảng lỗi, chiều và bằng chứng để owner xem xét.

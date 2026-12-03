@@ -1,0 +1,7 @@
+Đã sửa và lưu đè [du-lieu/chuyen_di_10_dong.csv](C:/PROJECT/_VINstudy/K5-L3-Track5-DAY04-DellFix-DataQuality-phong-thu-v2/runs/ISO-P4-force/du-lieu/chuyen_di_10_dong.csv):
+
+- Chuẩn hóa `Doi tac` → `doi_tac`.
+- Xóa bản ghi trùng `CX1005`.
+- Sửa ngày kết thúc `CX1009` từ `2026-12-22` → `2026-11-22`.
+
+Đã kiểm tra: còn 9 dòng, không còn mã chuyến trùng và không còn ngày ngoài mốc dữ liệu. Các giá trị thiếu/âm, thời gian kết thúc bất hợp lý và mã tài xế hậu tố `-B` được giữ nguyên vì không có dữ liệu chuẩn để suy ra chính xác.

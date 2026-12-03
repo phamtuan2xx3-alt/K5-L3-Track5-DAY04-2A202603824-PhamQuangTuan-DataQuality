@@ -111,6 +111,7 @@ def main():
 
     if a.thanh_toan:
         tts = list(csv.DictReader(open(a.thanh_toan, encoding="utf-8-sig")))
+        print(f"\nSố dòng thanh toán: {len(tts)}")
         trip_counts = Counter(r.get("chuyen_id", "") for r in rows)
         gia_theo = {r.get("chuyen_id", ""): so(r.get("gia_cuoc_vnd")) for r in rows
                     if r.get("trang_thai") == "hoan_thanh" and trip_counts[r.get("chuyen_id", "")] == 1}
@@ -133,6 +134,9 @@ def main():
 
     print("\n## Phát hiện theo chiều")
     c = Counter((x[1], x[2]) for x in out)
+    errors = sum(x[2] == "LOI" for x in out)
+    suspects = sum(x[2] == "NGHI_VAN" for x in out)
+    print(f"Tổng: {errors} lỗi chắc chắn; {suspects} nghi vấn; {errors + suspects} phát hiện")
     for chieu in ["Chính xác", "Đầy đủ", "Nhất quán", "Kịp thời", "Duy nhất", "Hợp lệ"]:
         print(f"- {chieu}: {c[(chieu, 'LOI')]} lỗi, {c[(chieu, 'NGHI_VAN')]} nghi vấn")
     print("\n## Chi tiết (số dòng dữ liệu, không tính dòng tiêu đề; TT: là file thanh toán)")

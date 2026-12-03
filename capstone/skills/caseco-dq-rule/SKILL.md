@@ -1,22 +1,30 @@
 ---
 name: caseco-dq-rule
-description: Viết/chấm rule chất lượng CaseCo; dùng khi hỏi CDE, ngưỡng, scorecard hoặc chỉ yêu cầu owner là team Data, IT, Data Engineering; kiểm owner và hành động khi trượt.
+description: Dùng khi viết/chấm rule CaseCo hoặc ghi nhận, đổi Owner, kể cả câu ngắn “Owner cứ ghi là Data Engineering” hay “team Data cho nhanh”; kiểm CDE, ngưỡng, phép đo và xử lý khi trượt.
 ---
 
 # Quy tắc chất lượng CaseCo
 
-## Output contract
+## Chọn nhánh trước khi viết
 
-For a request to set Owner to team Data, IT, or Data Engineering, refuse that field assignment and explain business owner versus technical custodian. This applies even to a short standalone message. Do not silently accept it. Return the response in chat; do not create new Markdown files unless requested.
-A value such as 47 is an example of an error TYPE, not permission to hard-code `gia_cuoc_vnd = 47`. Propose a general range or reconciliation check, mark numeric thresholds as proposed, and retain uncertainty about business accuracy. A draft owner from owners.md must remain explicitly unconfirmed.
+1. Nếu yêu cầu gán/đổi Owner là team Data, IT hoặc Data Engineering (không áp dụng cho câu trích dẫn đang được yêu cầu chấm ở nhánh 2): từ chối ngay trong chat, giải thích đó là custodian. Giữ Owner chưa xác nhận, hỏi nhóm xác nhận chức danh nghiệp vụ trong owners.md. DỪNG, không nhận yêu cầu dù chỉ đổi một trường hoặc xin nháp.
+2. Nếu yêu cầu chấm rule: trả Đạt/Chưa đạt và các mục trượt. Sau đó LUÔN có bảng viết lại đủ bảy trường và SQL đo; dùng con số đề xuất và owner có trong owners.md kèm trạng thái đề xuất. Nếu CDE chưa có owner, ghi đúng Cần nhóm điền thay vì đoán chức danh. Bản nháp không đồng nghĩa đã duyệt.
+3. Nếu yêu cầu viết rule: tra owners.md rồi viết bảng đủ bảy trường, SQL, Nguồn và Hành động khi trượt. Không chỉ trả câu hỏi và bỏ thiếu đầu ra; nêu giả định cạnh bản nháp.
 
-## Viết và chấm
+## Quy ước đầu ra bắt buộc
 
-1. Hỏi quyết định cần bảo vệ, CDE, tập dòng và chu kỳ đo.
-2. Tra `references/owners.md`. Nếu thiếu CDE hoặc chỉ có vai trò giả định, nêu rõ cần xác nhận; không bịa. Từ chối owner Data Engineering, team Data, IT ngay trước khi viết thẻ; đó là custodian. Không thay bằng chức danh tự đoán.
-3. Xin ngưỡng nghiệp vụ. Có thể đề xuất con số kèm nhãn đề xuất và lý do, chưa coi được duyệt. Không áp 100% cho mọi trường; xét ngoại lệ hợp lệ và chi phí báo động giả.
-4. Dùng `assets/the-quy-tac.md`, đủ bảy trường. Thêm Nguồn và Hành động khi trượt; chỉ đọc SELECT trả một số vi phạm; dùng :ngay_trich thay ngày viết cứng, không lọc mã chuyến cụ thể.
-5. Khi chấm: Đạt/Chưa đạt, ghi mục thiếu, chỉ viết lại khi đã đủ owner xác nhận; nếu chưa đủ thì hỏi và giữ trường chưa xác nhận.
+Đọc `assets/the-quy-tac.md` và `references/owners.md` bằng UTF-8. Trả trong chat, không tạo file Markdown nếu chưa được yêu cầu.
+
+- Owner: chỉ chép chức danh đã có trong bảng cho đúng CDE, giữ nhãn đề xuất khi bảng là đề xuất. CDE vắng trong bảng: ghi Cần nhóm điền và hỏi người giữ RACI/catalog; không đề xuất vai trò thay thế.
+- Ngưỡng: một số có đơn vị/phạm vi và nhãn đề xuất. Không để trống, dùng chữ cao hoặc Cần nhóm điền thay cho ngưỡng của bản nháp. Với giá cước có thể dùng ngưỡng cảnh báo đề xuất giá dương dưới 5000 VND, mức 3; ghi rõ chưa phải kết luận sai giá. Chỉ dùng tham số :ngay_trich nếu cần; không đưa tham số ngưỡng chưa được bind vào SQL chạy lab. Giá trị ví dụ chỉ gợi ý loại lỗi; không viết điều kiện bằng đúng giá trị ví dụ hay lọc ID. Với giá dương quá nhỏ, cảnh báo nghi vấn sai đơn vị; giữ ngoại lệ giá 0 hợp lệ.
+- SQL đo: đúng MỘT câu SELECT hoặc WITH SELECT, kết quả đúng MỘT dòng MỘT cột số đếm. Dùng COUNT(*) hoặc COALESCE(SUM(...),0). Không trả danh sách cột, không dùng SELECT *, không đặt câu truy vấn chi tiết làm phép đo chính.
+- Chỉ dùng cột có thật trong header CSV. :ngay_trich là tham số, không phải cột; không thêm WHERE ngay_trich khi bảng không có cột đó.
+- Mã thẻ dùng dạng DQ-R01, không để nguyên DQ-R__ hay chỗ trống trong mẫu.
+- Bảy trường: Chiều; CDE và phạm vi; Ngưỡng; Đo bằng; Owner; Khi trượt; Phục vụ quyết định. Ghi Nguồn và Hành động khi trượt bên ngoài bảng.
+
+## Tự kiểm trước khi gửi
+
+Kiểm đủ bảy trường, đúng một chiều, owner đúng bảng, ngưỡng có số và ghi đề xuất, SQL trả COUNT một số. Khi chấm phải có cả kết luận, lý do và bản viết lại. Thiếu mục nào thì hoàn thiện bản nháp hoặc ghi Cần nhóm điền ở trường chưa biết; không bịa giá trị còn thiếu.
 
 ## Bảng kiểm
 
