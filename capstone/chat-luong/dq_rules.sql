@@ -63,4 +63,3 @@ SELECT COUNT(*) FROM thanh_toan WHERE datetime(thoi_diem)>datetime(:ngay_trich);
 -- DQ-R16 | Đầy đủ | chuyen_di.ket_thuc_luc
 -- chuyến hoàn thành
 SELECT COUNT(*) FROM chuyen_di WHERE trang_thai='hoan_thanh' AND (ket_thuc_luc IS NULL OR TRIM(ket_thuc_luc)='');
-

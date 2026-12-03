@@ -229,4 +229,3 @@ Tuần 48 có thể không vi phạm; giữ quy tắc phòng ngừa và kiểm b
 **Nguồn:** Codex, bản nháp chưa có duyệt nghiệp vụ · **Hành động khi trượt:** cách ly
 
 Tuần 48 có thể không vi phạm; giữ quy tắc phòng ngừa và kiểm bằng fixture tổng hợp.
-
