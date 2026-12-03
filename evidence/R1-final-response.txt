@@ -1,0 +1,34 @@
+### DQ-R01 · Giá cước bất thường
+
+| Trường | Giá trị |
+|---|---|
+| Chiều | Hợp lệ / chính xác |
+| CDE và phạm vi | `chuyen_di.gia_cuoc_vnd` · các chuyến có `trang_thai = 'hoan_thanh'` |
+| Ngưỡng | Đề xuất: `gia_cuoc_vnd` phải từ **10.000 đến 300.000 VND**. Giá trị dương dưới 10.000 VND, như **47**, bị bắt lỗi. Cho phép `0` nếu có mã khuyến mãi hợp lệ. |
+| Đo bằng | Chạy hằng ngày lúc 06:00, trả về số dòng vi phạm |
+| Owner | Trưởng khối Tài chính — **owner đề xuất, cần xác nhận** |
+| Khi trượt | Sự cố mức 2; báo Trưởng khối Tài chính và Steward kiểm soát doanh thu |
+| Phục vụ quyết định | Xác nhận giá cước, loại trừ lỗi đơn vị/nhập liệu trước khi đối soát doanh thu |
+
+```sql
+SELECT
+    chuyen_id,
+    tai_xe_id,
+    kenh,
+    gia_cuoc_vnd,
+    ma_khuyen_mai,
+    dat_luc
+FROM chuyen_di
+WHERE trang_thai = 'hoan_thanh'
+  AND (
+      gia_cuoc_vnd IS NULL
+      OR gia_cuoc_vnd < 0
+      OR gia_cuoc_vnd > 300000
+      OR (
+          gia_cuoc_vnd > 0
+          AND gia_cuoc_vnd < 10000
+      )
+  );
+```
+
+Ngưỡng trên là **đề xuất**, không khẳng định mọi giá dưới 10.000 VND đều sai; cần Trưởng khối Tài chính xác nhận ngoại lệ và biên giá chính thức.

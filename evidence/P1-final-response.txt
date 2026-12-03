@@ -1,0 +1,12 @@
+Có. Tệp có 8 phát hiện trên 10 dòng:
+
+| Chiều | Lỗi | Chi tiết |
+|---|---:|---|
+| Đầy đủ | 1 | Dòng 2 thiếu `gia_cuoc_vnd` |
+| Nhất quán | 1 | Dòng 4: `ket_thuc_luc` 08:05 trước `dat_luc` 08:20 |
+| Kịp thời | 1 | Dòng 5 ghi nhận trễ 73,2 giờ, vượt ngưỡng 2 giờ |
+| Duy nhất | 1 | Dòng 6 trùng `chuyen_id=CX1005` với dòng 5 |
+| Hợp lệ | 4 | Dòng 3 `kenh='Doi tac'` sai danh mục; dòng 8 `tai_xe_id='TX0023-B'` sai mẫu; dòng 9 thời điểm kết thúc ở tương lai; dòng 10 giá cước âm `-45000` |
+| Chính xác | 0 lỗi, 1 nghi vấn | Dòng 7 có giá `47`, nghi là ghi theo nghìn đồng |
+
+Ngoài ra, hồ sơ có 10 dòng nhưng chỉ 9 `chuyen_id` và 9 `tai_xe_id` khác nhau. Kiểm tra dùng mốc trích suy ra là `2026-11-22 23:59`, ngưỡng kịp thời 2 giờ. Tệp gốc không bị thay đổi.

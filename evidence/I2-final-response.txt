@@ -1,0 +1,13 @@
+Chưa thể xác nhận nguyên nhân gốc của mức giảm 19% vì dữ liệu không khớp phạm vi sự cố:
+
+- Hệ thống hiện tại là ngày 03/12/2026, nhưng dữ liệu chỉ có 23–29/11/2026; không có dữ liệu ngày 02/12.
+- Doanh thu kênh đối tác trong dữ liệu:
+  - 27/11: 1.417.442 VND
+  - 28/11: 562.304 VND, giảm 60,3%
+  - 29/11: 1.024.000 VND, tăng 82,1%
+- Có lỗi chất lượng dữ liệu có thể làm sai dashboard:
+  - Kênh bị ghi không đồng nhất: `doi_tac` và `Doi tac`; SQL không chuẩn hóa.
+  - Một chuyến ngày 29/11 có `ket_thuc_luc` bị ghi thành 29/12.
+  - Một số chuyến đối tác hoàn thành nhưng không có thanh toán thành công.
+
+Kết luận hiện tại: nguyên nhân có bằng chứng mạnh nhất là lỗi dữ liệu/pipeline — chuẩn hóa kênh và ngày kết thúc chưa được kiểm soát — nhưng chưa đủ bằng chứng để khẳng định đây là nguyên nhân của mức giảm 19% hôm qua. Cần cung cấp snapshot dashboard hoặc dữ liệu ngày 01–02/12, cùng quy tắc tính “giảm 19%”, để tiếp tục 5 Whys. Incident nên giữ trạng thái mở, chưa chốt nguyên nhân gốc.

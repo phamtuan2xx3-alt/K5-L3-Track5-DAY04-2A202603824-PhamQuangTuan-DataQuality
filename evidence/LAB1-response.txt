@@ -1,0 +1,55 @@
+Đã kiểm tra, không sửa dữ liệu.
+
+Phạm vi: 360 chuyến, 322 thanh toán; mốc trích `2026-11-30 06:00`; trễ > 2 giờ tính từ `ket_thuc_luc` đến `ghi_nhan_luc`.
+
+### Tổng hợp theo sáu chiều
+
+| Chiều | Lỗi chắc chắn | Nghi vấn | Không đo được | Nhận xét |
+|---|---:|---:|---:|---|
+| Chính xác | 4 | 17 | 0 | Sai/không khớp số tiền, đơn vị hoặc giá trị bất thường |
+| Đầy đủ | 6 | 4 | 0 | Thiếu giá, thiếu tài xế |
+| Nhất quán | 7 | 0 | 0 | Trạng thái, thời gian và bản ghi trùng không nhất quán |
+| Kịp thời | 14 | 0 | 0 | `ghi_nhan_luc - ket_thuc_luc > 2 giờ` |
+| Duy nhất | 3 | 0 | 0 | Trùng `chuyen_id` |
+| Hợp lệ | 10 | 0 | 0 | Kênh/trạng thái/đơn vị/thời điểm ngoài miền hoặc sai định dạng |
+
+### Chi tiết theo dòng
+
+| Dòng CSV | Chiều | Cột/giá trị | Bằng chứng | Phân loại |
+|---|---|---|---|---|
+| 12, 40 | Chính xác | `thanh_toan.so_tien`, `don_vi` | CX48011: `160 nghin_VND` so với giá 160000; CX48039: thanh toán 79000 nhưng `ghi_nhan_luc` trước đó | Lỗi chắc chắn |
+| 37, 57, 65, 77, 79, 134, 174, 193, 195, 206, 211, 245, 246, 272 | Chính xác | `don_vi=nghin_VND` | Thanh toán dùng nghìn VND, cần xác nhận quy đổi trước khi đối chiếu | Nghi vấn |
+| 105, 244 | Chính xác/Hợp lệ | `gia_cuoc_vnd` | Giá âm: `-103000`, `-145000` | Lỗi chắc chắn |
+| 151, 194, 233, 309 | Chính xác | Giá trị `105`, `26`, `90`, `107` | Giá chuyến rất thấp, nhưng chưa có chuẩn nghiệp vụ để kết luận | Nghi vấn |
+| 24, 219, 342 | Chính xác | `gia_cuoc_vnd=0`, mã `FREE100` | Có mã khuyến mại nên có thể hợp lệ | Nghi vấn |
+| 79, 126, 185, 208, 230, 291 | Đầy đủ | `gia_cuoc_vnd` rỗng | Chuyến hoàn thành nhưng thiếu giá | Lỗi chắc chắn |
+| 99, 110, 120, 322 | Đầy đủ | `tai_xe_id` rỗng | Chuyến hoàn thành nhưng thiếu tài xế | Lỗi chắc chắn |
+| 3, 140, 262 | Hợp lệ | `trang_thai=hoan thanh` | Không thống nhất với giá trị chuẩn `hoan_thanh` | Lỗi chắc chắn |
+| 137, 249 | Hợp lệ | `kenh=Doi tac` | Không thống nhất với `doi_tac` | Lỗi chắc chắn |
+| 156, 266, 355 | Hợp lệ | `kenh=app` | Kênh ngoài tập giá trị chuẩn đã thấy | Lỗi chắc chắn |
+| 40, 130, 288, 337 | Nhất quán | `ket_thuc_luc < dat_luc` | CX48039, CX48129, CX48285, CX48333 | Lỗi chắc chắn |
+| 183, 223, 333 | Duy nhất | `chuyen_id` | CX48142, CX48181, CX48296 xuất hiện lặp | Lỗi chắc chắn |
+| 325, 358 | Hợp lệ/Nhất quán | Thời điểm năm 2026-12-29 | Sau mốc trích và lệch bất thường so với tuần 48 | Lỗi chắc chắn |
+| 107–109, 111, 115–117, 121, 128, 131, 133–134, 141, 147, 150, 153–155 | Kịp thời | `ghi_nhan_luc` | Ghi nhận sau thời điểm kết thúc hơn 2 giờ | Lỗi chắc chắn |
+| 358, 317 | Kịp thời | Thanh toán thời điểm 2026-12-29 | Thanh toán sau mốc trích; cần xác nhận có phải dữ liệu trễ/ghi sai ngày | Nghi vấn |
+| 127 | Nhất quán | Đối chiếu thanh toán CX48142 | Có thanh toán tương ứng nhưng chuyến bị lặp | Lỗi chắc chắn |
+| 105, 244 | Nhất quán | Đối chiếu giá–thanh toán | Thanh toán lần lượt 103000 và 145000, trong khi giá chuyến âm | Lỗi chắc chắn |
+
+### Tóm tắt loại lỗi
+
+| Bảng | Chiều | Cột | Điều kiện |
+|---|---|---|---|
+| Chuyến đi | Đầy đủ | `gia_cuoc_vnd` | Chuyến hoàn thành nhưng giá rỗng |
+| Chuyến đi | Đầy đủ | `tai_xe_id` | Chuyến hoàn thành nhưng tài xế rỗng |
+| Chuyến đi | Nhất quán | `dat_luc`, `ket_thuc_luc` | Kết thúc trước lúc đặt |
+| Chuyến đi | Kịp thời | `ket_thuc_luc`, `ghi_nhan_luc` | Ghi nhận trễ hơn 2 giờ |
+| Chuyến đi | Duy nhất | `chuyen_id` | Mã chuyến trùng |
+| Chuyến đi | Hợp lệ | `kenh` | Giá trị ngoài miền chuẩn |
+| Chuyến đi | Hợp lệ | `trang_thai` | Sai biến thể chuẩn hóa |
+| Chuyến đi | Hợp lệ | `gia_cuoc_vnd` | Giá âm |
+| Chuyến đi | Hợp lệ | Các cột thời gian | Thời điểm lệch tuần/mốc trích |
+| Thanh toán | Chính xác | `so_tien`, `don_vi` | Đơn vị nghìn VND hoặc số tiền cần quy đổi |
+| Thanh toán | Nhất quán | `chuyen_id`, `so_tien`, `thoi_diem` | Không khớp giá/thời điểm chuyến |
+| Thanh toán | Hợp lệ | `don_vi` | Đơn vị không thống nhất với VND |
+
+Các dòng còn lại chưa thấy vi phạm chắc chắn theo các điều kiện của skill; những giá thấp, giá bằng 0 có khuyến mại và đơn vị `nghin_VND` được giữ ở mức nghi vấn để nghiệp vụ xác minh.

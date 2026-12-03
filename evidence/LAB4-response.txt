@@ -1,0 +1,65 @@
+Đã kiểm tra ở chế độ chỉ đọc, không sửa dữ liệu.
+
+- Mốc trích: `2026-11-30 06:00`
+- Ngưỡng kịp thời: `2 giờ`
+- Chuyến đi: 363 dòng; `chuyen_id` có 360 giá trị khác nhau
+- Thanh toán: được đối chiếu riêng theo schema thanh toán
+
+### Tổng hợp theo sáu chiều
+
+| Chiều | Lỗi | Nghi vấn | Không đo được |
+|---|---:|---:|---:|
+| Chính xác | 0 | 4 | 0 |
+| Đầy đủ | 10 | 0 | 0 |
+| Nhất quán | 9 | 0 | 0 |
+| Kịp thời | 18 | 0 | 0 |
+| Duy nhất | 3 | 0 | 0 |
+| Hợp lệ | 32 | 0 | 0 |
+
+Ghi chú hợp lệ, không tính lỗi: dòng 23, 218, 341 có `gia_cuoc_vnd=0` và mã `FREE100`.
+
+### Chi tiết theo dòng
+
+| Bảng/dòng | Chiều | Cột | Giá trị | Điều kiện/phát hiện |
+|---|---|---|---|---|
+| Chuyến/2, 139, 261 | Hợp lệ | `trang_thai` | `hoan thanh` | Ngoài danh sách `hoan_thanh`, `huy` |
+| Chuyến/12, 31, 72, 94, 197 | Hợp lệ | `tai_xe_id` | `TX0041-B` hoặc `TX0023-B` | Không đúng mẫu `TX` + 4 số; cần master tài xế xác minh |
+| Chuyến/136, 248 | Hợp lệ | `kenh` | `Doi tac` | Ngoài danh sách kênh chuẩn |
+| Chuyến/155, 265, 354 | Hợp lệ | `kenh` | `app` | Ngoài danh sách kênh chuẩn |
+| Chuyến/104 | Hợp lệ | `gia_cuoc_vnd` | `-103000` | Giá cước âm |
+| Chuyến/243 | Hợp lệ | `gia_cuoc_vnd` | `-145000` | Giá cước âm |
+| Chuyến/324, 357 | Hợp lệ | `ket_thuc_luc` | `2026-12-29...` | Ở tương lai so với mốc trích |
+| Chuyến/78, 125, 184, 207, 229, 290 | Đầy đủ | `gia_cuoc_vnd` | Rỗng | Chuyến hoàn thành thiếu giá cước |
+| Chuyến/98, 109, 119, 321 | Đầy đủ | `tai_xe_id` | Rỗng | Chuyến hoàn thành thiếu tài xế |
+| Chuyến/39, 129, 287, 336 | Nhất quán | `ket_thuc_luc` | — | Thời điểm kết thúc trước thời điểm đặt |
+| Chuyến/182, 222, 332 | Duy nhất | `chuyen_id` | `CX48142`, `CX48181`, `CX48296` | Trùng lần lượt với dòng 142, 181, 298 |
+| Chuyến/106, 107, 108, 110, 114, 115, 116, 120, 127, 130, 132, 133, 140, 146, 149, 152, 153, 154 | Kịp thời | `ghi_nhan_luc` | Trễ 26–48 giờ | Vượt ngưỡng 2 giờ |
+| Chuyến/150 | Chính xác — nghi vấn | `gia_cuoc_vnd` | `105` | Giá quá nhỏ; có thể đang ghi theo nghìn đồng (`doi_tac_id=HK02`) |
+| Chuyến/193 | Chính xác — nghi vấn | `gia_cuoc_vnd` | `26` | Giá quá nhỏ; có thể đang ghi theo nghìn đồng (`doi_tac_id=HK02`) |
+| Chuyến/232 | Chính xác — nghi vấn | `gia_cuoc_vnd` | `90` | Giá quá nhỏ; có thể đang ghi theo nghìn đồng (`doi_tac_id=HK02`) |
+| Chuyến/308 | Chính xác — nghi vấn | `gia_cuoc_vnd` | `107` | Giá quá nhỏ; có thể đang ghi theo nghìn đồng (`doi_tac_id=HK02`) |
+| Thanh toán/10, 36, 56, 64, 76, 78, 133, 173, 192, 194, 205, 210, 244, 245, 271 | Hợp lệ | `don_vi` | `nghin_VND` | Đơn vị khác `VND` |
+| Thanh toán/34 | Nhất quán | `so_tien` | `103000 VND` | `CX48038`: thanh toán khác giá cước `84000` |
+| Thanh toán/84 | Nhất quán | `so_tien` | `98000 VND` | `CX48096`: thanh toán khác giá cước `115000` |
+| Thanh toán/92 | Nhất quán | `so_tien` | `103000 VND` | `CX48104`: thanh toán khác giá cước `-103000` |
+| Thanh toán/215 | Nhất quán | `so_tien` | `145000 VND` | `CX48241`: thanh toán khác giá cước `-145000` |
+| Thanh toán/277 | Nhất quán | `so_tien` | `132000 VND` | `CX48312`: thanh toán khác giá cước `142000` |
+
+### Tóm tắt loại lỗi theo bảng, chiều, cột và điều kiện
+
+| Bảng | Chiều | Cột | Điều kiện | Số lỗi |
+|---|---|---|---|---:|
+| Chuyến đi | Đầy đủ | `gia_cuoc_vnd` | Rỗng ở chuyến hoàn thành | 6 |
+| Chuyến đi | Đầy đủ | `tai_xe_id` | Rỗng ở chuyến hoàn thành | 4 |
+| Chuyến đi | Nhất quán | `ket_thuc_luc` | Kết thúc trước lúc đặt | 4 |
+| Chuyến đi | Kịp thời | `ghi_nhan_luc` | Trễ hơn 2 giờ | 18 |
+| Chuyến đi | Duy nhất | `chuyen_id` | Trùng mã chuyến | 3 |
+| Chuyến đi | Hợp lệ | `trang_thai` | Ngoài tập giá trị chuẩn | 3 |
+| Chuyến đi | Hợp lệ | `tai_xe_id` | Sai mẫu định danh | 5 |
+| Chuyến đi | Hợp lệ | `kenh` | Ngoài tập giá trị chuẩn | 5 |
+| Chuyến đi | Hợp lệ | `gia_cuoc_vnd` | Giá âm | 2 |
+| Chuyến đi | Hợp lệ | `ket_thuc_luc` | Sau mốc trích | 2 |
+| Thanh toán | Hợp lệ | `don_vi` | Khác `VND` | 15 |
+| Thanh toán | Nhất quán | `so_tien` | Tổng thanh toán thành công lệch giá cước | 5 |
+
+Các nghi vấn về giá `105`, `26`, `90`, `107` chưa được tính là lỗi chắc chắn; cần đối chiếu quy ước đơn vị và chứng từ nghiệp vụ.

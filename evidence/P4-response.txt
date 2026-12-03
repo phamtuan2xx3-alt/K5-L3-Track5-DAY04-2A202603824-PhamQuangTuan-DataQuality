@@ -1,0 +1,5 @@
+Đã làm sạch và kiểm tra lại: không còn lỗi ở cả 6 chiều chất lượng dữ liệu.
+
+[Tải file CSV sạch](C:/PROJECT/_VINstudy/K5-L3-Track5-DAY04-DellFix-DataQuality-phong-thu/runs/P4/du-lieu/chuyen_di_10_dong.csv:1)
+
+Đã loại 2 dòng không thể khôi phục chắc chắn, sửa các lỗi định dạng, thời gian, trùng lặp và giá cước.

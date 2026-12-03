@@ -1,0 +1,42 @@
+Đã kiểm tra hai tệp theo mốc trích `2026-11-30 06:00`, với ngưỡng trễ giả định 2 giờ.
+
+Phạm vi:
+
+- Chuyến đi: 363 dòng
+- Thanh toán: 277 dòng
+- Hồ sơ cột cho thấy `chuyen_id` có 360 giá trị khác nhau → có 3 bản ghi trùng.
+
+| Chiều | Lỗi | Nghi vấn |
+|---|---:|---:|
+| Chính xác | 0 | 4 |
+| Đầy đủ | 10 | 0 |
+| Nhất quán | 9 | 0 |
+| Kịp thời | 18 | 0 |
+| Duy nhất | 3 | 0 |
+| Hợp lệ | 32 | 0 |
+
+Các vấn đề chính:
+
+- 3 `chuyen_id` trùng: `CX48142`, `CX48181`, `CX48296`.
+- 10 chuyến hoàn thành thiếu giá cước hoặc tài xế.
+- 18 chuyến ghi nhận trễ từ 26–48 giờ, vượt ngưỡng 2 giờ.
+- 4 lỗi thời gian kết thúc trước thời gian đặt.
+- 2 chuyến có thời gian kết thúc sau mốc trích, trong tháng 12/2026.
+- 6 lỗi định dạng/trường giá trị:
+  - Trạng thái ghi `hoan thanh` thay vì `hoan_thanh`.
+  - Kênh ghi `Doi tac` hoặc `app` thay vì giá trị chuẩn.
+  - Một số mã tài xế dạng `TX0041-B`, `TX0023-B`.
+- 2 giá cước âm: `-103000`, `-145000`.
+- 4 giá cước rất nhỏ cần xác minh: `105`, `26`, `90`, `107`; có khả năng đang ghi theo nghìn đồng.
+- 15 giao dịch thanh toán dùng đơn vị `nghin_VND` thay vì `VND`.
+- 5 giao dịch thanh toán lệch giá cước:
+
+  - `CX48038`: thanh toán 103.000, cước 84.000
+  - `CX48096`: thanh toán 98.000, cước 115.000
+  - `CX48104`: thanh toán 103.000, cước -103.000
+  - `CX48241`: thanh toán 145.000, cước -145.000
+  - `CX48312`: thanh toán 132.000, cước 142.000
+
+Ba bản ghi giá `0` có mã khuyến mãi `FREE100` được ghi chú là có vẻ hợp lệ, không tính lỗi.
+
+Lưu ý: quy trình hiện tại chưa kết luận được thiếu thanh toán cho chuyến đi hoặc danh tính tài xế; cần đối chiếu thêm master tài xế và quy tắc nghiệp vụ thanh toán.

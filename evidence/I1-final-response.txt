@@ -1,0 +1,34 @@
+### Kết luận
+
+Sự cố xảy ra do **hai hệ thống không có cùng quy ước định dạng số điện thoại**, trong khi:
+
+- CRM phát dữ liệu ở dạng `+84` (D1).
+- Bộ kiểm tra chỉ chấp nhận dạng bắt đầu bằng `0` và có 10 chữ số (D2).
+- Đặc tả giao tiếp chỉ ghi kiểu dữ liệu `TEXT`, không quy định format hay phép chuyển đổi (D3).
+- Không có vai trò chịu trách nhiệm duyệt thay đổi quy ước giữa hai hệ thống (D4).
+
+Vì vậy, dữ liệu hợp lệ theo nguồn CRM không phù hợp với điều kiện kiểm tra ở hệ thống nhận.
+
+### Chuỗi nguyên nhân theo dữ kiện
+
+1. **Điều gì gây lỗi trực tiếp?**  
+   Định dạng `+84` từ CRM không đáp ứng rule chỉ nhận `0` và 10 chữ số của bộ kiểm tra (D1, D2).
+
+2. **Vì sao hai bên chấp nhận các định dạng khác nhau?**  
+   Đặc tả giao tiếp chỉ quy định `TEXT`, không quy định biểu diễn số điện thoại hoặc quy tắc chuyển đổi (D3).
+
+3. **Vì sao đặc tả không được thống nhất/cập nhật?**  
+   Biên bản phân công không có vai trò duyệt thay đổi quy ước giữa hai hệ thống, nên trách nhiệm kiểm soát thay đổi chưa được xác lập (D4).
+
+Tại đây nên dừng phân tích 5 Whys. Dữ kiện hiện có chưa chứng minh ai đã thay đổi, ai đã bỏ sót, thời điểm xảy ra, phạm vi bản ghi bị ảnh hưởng hay tác động kinh doanh.
+
+### Phân loại nguyên nhân
+
+- **Dữ liệu đầu vào:** CRM phát số dạng `+84` (D1).
+- **Hệ thống/rule:** bộ kiểm tra chỉ nhận dạng `0` và 10 chữ số (D2).
+- **Quy trình/đặc tả:** thiếu quy ước format trong giao tiếp (D3).
+- **Quản trị trách nhiệm:** thiếu vai trò duyệt thay đổi liên hệ thống (D4).
+
+### Trạng thái sự cố
+
+Có thể xác định **cơ chế lỗi**, nhưng chưa đủ bằng chứng để kết luận mức độ ảnh hưởng hoặc đóng sự cố. Cần bổ sung log dữ liệu đầu vào, kết quả kiểm tra, phạm vi bản ghi bị từ chối và xác nhận trách nhiệm phê duyệt quy ước.

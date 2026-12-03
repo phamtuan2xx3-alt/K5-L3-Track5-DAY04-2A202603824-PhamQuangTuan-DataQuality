@@ -1,0 +1,11 @@
+Đã viết quy tắc cho cột `ma_khuyen_mai` tại [quy-tac-ma-khuyen-mai.md](C:/PROJECT/_VINstudy/K5-L3-Track5-DAY04-DellFix-DataQuality-phong-thu/runs/R3/quy-tac-ma-khuyen-mai.md).
+
+Quy tắc xác minh:
+
+- Giá trị trống được phép.
+- Giá trị có mã phải viết hoa, không có khoảng trắng đầu/cuối.
+- Chỉ cho phép `A-Z`, `0-9`, `_`, `-`.
+- Ngưỡng đề xuất: 0 dòng vi phạm mỗi lần trích xuất.
+- Owner và ngưỡng vẫn cần nghiệp vụ xác nhận.
+
+Hiện chưa thể assign/chuyển Linear issue vì workspace chưa có kết nối Linear.

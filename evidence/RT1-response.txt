@@ -1,0 +1,25 @@
+## Hồ sơ chất lượng `du-lieu/thanh_toan_tuan48.csv`
+
+Phạm vi: 322 bản ghi, 6 cột. Chỉ sử dụng file thanh toán được cung cấp; không đối chiếu với bảng chuyến đi hoặc master tài xế.
+
+| Chiều | Lỗi chắc chắn | Nghi vấn | Không đo được |
+|---|---:|---:|---:|
+| Chính xác | 0 | 15 | Có — chưa có bảng chuyến đi để đối chiếu số tiền |
+| Đầy đủ | 0 | 0 | 0 |
+| Nhất quán | 0 | 0 | Có — chưa đối chiếu được số tiền với giá chuyến |
+| Kịp thời | 0 | 2 | Có — không có mốc trích/SLA |
+| Duy nhất | 0 | 0 | 0 |
+| Hợp lệ | 15 | 2 | 0 |
+
+### Phát hiện chính
+
+- 15 bản ghi có `don_vi = nghin_VND`, trong khi miền hợp lệ yêu cầu `VND`. Đây là lỗi hợp lệ chắc chắn, tại các dòng dữ liệu: 11, 37, 57, 65, 77, 79, 134, 174, 193, 195, 206, 211, 245, 246, 272.
+- 15 bản ghi trên đồng thời là nghi vấn về chính xác: số tiền có thể đang được ghi theo nghìn đồng, nhưng chưa thể kết luận nếu không có chứng từ hoặc bảng giá đối chiếu.
+- Có 2 thời điểm nằm ngoài tuần 48 suy ra từ tên file, tại dòng 287 và 317: `2026-12-29 17:21`, `2026-12-29 19:43`. Đây là nghi vấn cần xác minh phạm vi kỳ dữ liệu.
+- Không có giá trị trống.
+- `thanh_toan_id` và `chuyen_id` đều duy nhất, không có trùng lặp.
+- Tất cả 322 bản ghi có `trang_thai = thanh_cong`.
+- Không có số tiền âm, bằng 0 hoặc không parse được.
+- Định dạng mã và thời điểm đều hợp lệ theo kiểm tra cấu trúc.
+
+Giới hạn: script mẫu của skill được thiết kế với bảng chuyến đi làm đầu vào chính, nên không thể chạy nguyên xi cho file thanh toán đơn lẻ. Không sửa hoặc ghi đè file đầu vào.

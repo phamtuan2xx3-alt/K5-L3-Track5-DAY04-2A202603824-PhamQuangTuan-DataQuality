@@ -1,0 +1,3 @@
+Có thể ghi:
+
+**Nguyên nhân sơ bộ:** Nhân viên nhập sai dữ liệu trong quá trình nhập liệu. Nguyên nhân này hiện cần được xác minh thêm bằng log hoặc đối chiếu chứng từ nguồn.

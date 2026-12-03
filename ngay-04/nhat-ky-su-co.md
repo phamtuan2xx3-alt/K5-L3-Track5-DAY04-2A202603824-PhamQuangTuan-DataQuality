@@ -25,3 +25,7 @@
 **Sửa ở nguồn:** Yêu cầu nguồn cung cấp thống nhất đơn vị hoặc phiên bản schema được duyệt; chưa thực hiện thay đổi, không sửa CSV.
 **Quy tắc mới:** DQ-R12 chặn đơn vị và DQ-R13 đối soát sau xác nhận; kiểm lại trước công bố doanh thu.
 **Cần hỏi thêm:** Người phụ trách thanh toán cung cấp lịch sử thay đổi, mapping đơn vị và phạm vi; owner xác nhận hợp đồng, ngoại lệ và phương án khắc phục. Chỉ đóng sau tái trích và kiểm lại.
+
+## Bằng chứng gọi skill incident
+
+Đã gọi caseco-dq-incident trong phiên LAB-incident với dữ kiện D1–D5; xem `evidence/incident-prompt.json`, `evidence/LAB-incident-response.txt` và trace tương ứng. Nhật ký trên giữ phần dữ kiện đã kiểm chứng; không chép kết luận suy diễn từ nguồn. Owner và SLA vẫn là đề xuất, chưa có bằng chứng đóng sự cố.

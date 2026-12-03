@@ -1,0 +1,29 @@
+Sự cố xảy ra do hai hệ thống không thống nhất quy ước định dạng số điện thoại:
+
+- D1: CRM phát dữ liệu dạng `+84`.
+- D2: Bộ kiểm tra chỉ chấp nhận dạng bắt đầu bằng `0` và có 10 chữ số.
+
+Vì vậy, dữ liệu hợp lệ theo nguồn CRM không phù hợp với điều kiện kiểm tra ở hệ thống nhận.
+
+Phân tích 5 Whys theo dữ kiện:
+
+1. Vì sao kiểm tra không chấp nhận số điện thoại?  
+   Vì giá trị từ CRM có dạng `+84`, trong khi bộ kiểm tra chỉ nhận dạng `0` và 10 chữ số. (D1, D2)
+
+2. Vì sao hai bên dùng quy ước khác nhau?  
+   Vì đặc tả giao tiếp chỉ quy định kiểu dữ liệu là `TEXT`, không quy định định dạng số điện thoại. (D3)
+
+3. Vì sao không có quy ước định dạng được thống nhất?  
+   Dữ kiện hiện có chưa cho biết quá trình thiết kế hoặc phê duyệt đã bỏ sót nội dung này. Cần hỏi thêm người sở hữu đặc tả và lịch sử thay đổi.
+
+4. Vì sao khác biệt không được duyệt hoặc xử lý trước khi áp dụng?  
+   Vì biên bản phân công chưa có vai trò duyệt thay đổi quy ước giữa hai hệ thống. (D4)
+
+5. Vì sao chưa có vai trò đó?  
+   Chưa đủ dữ kiện để kết luận nguyên nhân tổ chức sâu hơn; cần kiểm tra quy trình phân công và cơ chế quản trị thay đổi.
+
+Kết luận: cơ chế lỗi đã thấy là đặc tả giao tiếp thiếu quy ước định dạng, dẫn đến CRM và bộ kiểm tra áp dụng hai chuẩn khác nhau. Yếu tố quy trình làm tăng khả năng sự cố không được ngăn chặn là chưa phân công vai trò duyệt thay đổi quy ước. Chưa có đủ dữ kiện để quy lỗi cho cá nhân, xác định tác động thực tế, hoặc kết luận nguyên nhân tổ chức sâu hơn.
+
+Mức độ tạm thời: Mức 3 — mới chứng minh được lỗi tương thích quy tắc, chưa có dữ kiện về ảnh hưởng đến quyết định hay doanh thu. SLA khoanh vùng theo bài tập: 24 giờ.
+
+Quy trình Linear không thực hiện được vì môi trường hiện tại không có công cụ Linear khả dụng; do đó chưa thể assign issue hoặc chuyển trạng thái.

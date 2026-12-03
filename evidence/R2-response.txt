@@ -1,0 +1,13 @@
+**Kết quả: Chưa đạt — 1/6 tiêu chí**
+
+Câu: “Data Engineering kiểm tra giá cước hằng ngày, ngưỡng cao.”
+
+- Chiều chất lượng: chưa nêu.
+- CDE: có thể là `chuyen_di.gia_cuoc_vnd`, nhưng cần xác nhận.
+- Phạm vi: chưa nêu tập dòng.
+- Chu kỳ: đạt một phần — hằng ngày.
+- Ngưỡng: chưa đạt — “cao” không phải con số, thiếu đơn vị và ngoại lệ.
+- Owner: chưa đạt — Data Engineering là custodian đề xuất, không phải owner nghiệp vụ.
+- Đo lường, mức sự cố, người nhận cảnh báo, hành động và quyết định được bảo vệ: thiếu.
+
+Cần bổ sung tối thiểu: CDE/phạm vi, ngưỡng số có đơn vị và trạng thái phê duyệt, owner nghiệp vụ (dự kiến Trưởng khối Tài chính nhưng chưa được xác nhận), truy vấn đếm vi phạm, cùng hành động khi trượt.

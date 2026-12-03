@@ -1,0 +1,2 @@
+2026-12-03T04:19:58.203826Z ERROR codex_core_skills::service: failed to install system skills: io error while remove existing system skills dir: Access is denied. (os error 5)
+2026-12-03T04:19:58.245993Z ERROR codex_models_manager::cache: failed to load models cache: missing field `base_instructions` at line 140 column 5

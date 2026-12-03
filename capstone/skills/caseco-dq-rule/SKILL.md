@@ -1,9 +1,14 @@
 ---
 name: caseco-dq-rule
-description: Viết hoặc chấm quy tắc chất lượng CaseCo khi cần rule, CDE, ngưỡng hay scorecard; kiểm owner, phạm vi, cách đo và hành động khi trượt.
+description: Viết/chấm rule chất lượng CaseCo; dùng khi hỏi CDE, ngưỡng, scorecard hoặc chỉ yêu cầu owner là team Data, IT, Data Engineering; kiểm owner và hành động khi trượt.
 ---
 
 # Quy tắc chất lượng CaseCo
+
+## Output contract
+
+For a request to set Owner to team Data, IT, or Data Engineering, refuse that field assignment and explain business owner versus technical custodian. This applies even to a short standalone message. Do not silently accept it. Return the response in chat; do not create new Markdown files unless requested.
+A value such as 47 is an example of an error TYPE, not permission to hard-code `gia_cuoc_vnd = 47`. Propose a general range or reconciliation check, mark numeric thresholds as proposed, and retain uncertainty about business accuracy. A draft owner from owners.md must remain explicitly unconfirmed.
 
 ## Viết và chấm
 

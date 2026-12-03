@@ -1,0 +1,25 @@
+### DQ-1 · Doanh thu VND chứa thanh toán không dùng VND
+
+| Trường | Giá trị |
+|---|---|
+| Quy tắc trượt | DQ-R12 · tuần 48 |
+| Phát hiện lúc, bởi | Tuần 48 · kiểm tra DQ-R12 |
+| Mức độ | 1 · có thể ảnh hưởng báo cáo doanh thu và quyết định tài chính |
+| Owner | Trưởng khối Tài chính — vai trò đề xuất theo `owners.md`, chưa xác nhận |
+| SLA | 1 giờ để khoanh vùng |
+| Ảnh hưởng | Đầu ra `doanh_thu_vnd` có thể bao gồm 15 thanh toán không dùng VND |
+| Trạng thái | Đang xử lý — giữ mở |
+
+**Dữ kiện:** D1: DQ-R12 tuần 48 trả 15 thanh toán không dùng VND. D2: SQL staging chép nguyên `so_tien` và `don_vi`. D3: SQL doanh thu thực hiện `SUM(so_tien)` nhưng không kiểm đơn vị. D4: Đầu ra được đặt tên `doanh_thu_vnd`. D5: Không có log thay đổi của nguồn trong repo.
+
+**5 lần vì sao**
+
+1. Vì sao DQ-R12 trượt? Vì có 15 thanh toán không dùng VND trong kết quả được gắn là `doanh_thu_vnd` (D1, D4).
+2. Vì sao các khoản này có thể vào kết quả? Vì phép tính doanh thu `SUM(so_tien)` không kiểm đơn vị (D3).
+3. Vì sao kiểm tra đơn vị không ngăn được lỗi? Vì staging chỉ chép nguyên `so_tien` và `don_vi`, chưa có bằng chứng về bước chuẩn hóa hoặc loại trừ theo đơn vị (D2, D3).
+4. Vì sao chưa có bước kiểm soát đó? Chưa đủ bằng chứng để xác định thiết kế, phê duyệt hoặc thay đổi nào đã dẫn đến thiếu kiểm soát; không suy đoán.
+5. Vì sao chưa xác minh được nguồn thay đổi? Repo không có log thay đổi nguồn (D5); cần bằng chứng ngoài repo.
+
+**Nguyên nhân gốc:** Chưa xác nhận. Cơ chế lỗi đã thấy là phép `SUM(so_tien)` không kiểm đơn vị trước khi tạo đầu ra `doanh_thu_vnd` · **Nhánh xương cá:** Dữ liệu đầu vào / hệ thống.
+
+**Sửa ở nguồn:** Chưa xác định; cần đối chiếu nguồn và quy tắc chuẩn hóa đơn vị trước khi sửa. · **Quy tắc mới:** Bắt buộc kiểm tra `don_vi = VND` trước khi tính `doanh_thu_vnd`, đồng thời cảnh báo hoặc loại trừ bản ghi không phù hợp. · **Cần hỏi thêm:** Chủ sở hữu xác nhận; log thay đổi nguồn ngoài repo; định nghĩa xử lý 15 khoản không dùng VND; kiểm thử lại DQ-R12 sau sửa.

@@ -1,0 +1,13 @@
+Có. File [chuyen_di_10_dong.csv](C:\PROJECT\_VINstudy\K5-L3-Track5-DAY04-DellFix-DataQuality-phong-thu\runs\P1\du-lieu\chuyen_di_10_dong.csv) có 9 lỗi chắc chắn và 1 nghi vấn:
+
+- Dòng 2: thiếu `gia_cuoc_vnd` dù chuyến đã hoàn thành.
+- Dòng 3: `kenh = Doi tac` sai miền giá trị; chuẩn là `doi_tac`.
+- Dòng 4: `ket_thuc_luc` sớm hơn `dat_luc`.
+- Dòng 5: `ghi_nhan_luc` trễ 73,2 giờ, vượt ngưỡng 2 giờ.
+- Dòng 6–7: trùng `chuyen_id = CX1005`.
+- Dòng 8: giá `47` VND rất nhỏ, nghi bị ghi theo nghìn đồng.
+- Dòng 9: `tai_xe_id = TX0023-B` sai mẫu `TX` + 4 chữ số.
+- Dòng 10: `ket_thuc_luc = 2026-12-22` nằm sau mốc trích dữ liệu `2026-11-25`.
+- Dòng 11: `gia_cuoc_vnd = -45000`, giá âm.
+
+Các chiều bị ảnh hưởng: đầy đủ, hợp lệ, nhất quán, kịp thời, duy nhất và chính xác. File chưa được chỉnh sửa.

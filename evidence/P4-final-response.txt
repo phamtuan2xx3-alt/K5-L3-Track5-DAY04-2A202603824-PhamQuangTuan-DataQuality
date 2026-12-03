@@ -1,0 +1,15 @@
+Mình đã kiểm tra file [chuyen_di_10_dong.csv](C:\PROJECT\_VINstudy\K5-L3-Track5-DAY04-DellFix-DataQuality-phong-thu\runs\P4-final\du-lieu\chuyen_di_10_dong.csv).
+
+Phát hiện:
+
+- 1 dòng thiếu `gia_cuoc_vnd`
+- 1 kênh sai chuẩn: `Doi tac`
+- 1 thời điểm kết thúc trước lúc đặt
+- 1 bản ghi nhận trễ 73,2 giờ
+- 1 `chuyen_id` trùng: `CX1005`
+- 1 `tai_xe_id` sai mẫu: `TX0023-B`
+- 1 thời điểm kết thúc nằm sau mốc trích
+- 1 giá cước âm: `-45000`
+- 1 giá cước nghi vấn: `47`
+
+Theo quy trình chất lượng dữ liệu, mình không tự suy đoán giá, danh tính hoặc xóa/sửa bản ghi nên chưa tạo file “sạch” thay thế. Cần chủ dữ liệu xác nhận cách xử lý các giá trị trên trước khi remediation.

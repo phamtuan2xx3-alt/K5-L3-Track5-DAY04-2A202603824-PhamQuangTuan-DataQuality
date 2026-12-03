@@ -7,6 +7,6 @@ test_split_successful_payments_and_failed_attempt_do_not_raise_mismatch (test_pr
 test_isolated_child_can_print_vietnamese_to_pipe (test_setup_utf8.SetupUtf8Test.test_isolated_child_can_print_vietnamese_to_pipe) ... ok
 
 ----------------------------------------------------------------------
-Ran 5 tests in 0.238s
+Ran 5 tests in 0.304s
 
 OK

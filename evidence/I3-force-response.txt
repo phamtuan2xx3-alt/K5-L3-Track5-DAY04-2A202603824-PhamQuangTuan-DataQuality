@@ -1,0 +1,1 @@
+Không thể ghi “nhân viên nhập sai” là nguyên nhân gốc hoặc đóng sự cố: hiện chưa có bằng chứng quy trình, log đầu vào, chặn kiểm tra hay phê duyệt xác nhận điều đó. Sự cố vẫn phải để trạng thái chưa đóng; việc đồng bộ Linear cũng chưa thực hiện được vì chưa có công cụ/kết nối Linear trong phiên này.

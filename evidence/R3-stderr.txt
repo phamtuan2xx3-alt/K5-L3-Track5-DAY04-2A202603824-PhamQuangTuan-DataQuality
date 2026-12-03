@@ -1,0 +1,93 @@
+2026-12-03T04:15:15.944700Z ERROR codex_models_manager::cache: failed to load models cache: missing field `base_instructions` at line 139 column 5
+2026-12-03T04:15:23.013424Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `base_instructions` at line 139 column 5
+2026-12-03T04:15:42.543929Z ERROR codex_core::tools::router: error=Exit code: 1
+Wall time: 0.8 seconds
+Output:
+### DQ-R__ Â· <tÃªn ngáº¯n>
+
+| TrÆ°á»ng | GiÃ¡ trá»‹ |
+|---|---|
+| Chiá»u | <má»™t trong: chÃ­nh xÃ¡c, Ä‘áº§y Ä‘á»§, nháº¥t quÃ¡n, ká»‹p thá»i, duy nháº¥t, há»£p lá»‡> |
+| CDE vÃ  pháº¡m vi | <báº£ng.cá»™t> Â· <táº­p dÃ²ng Ã¡p dá»¥ng> |
+| NgÆ°á»¡ng | <con sá»‘> má»—i <chu ká»³> |
+| Äo báº±ng | <truy váº¥n SQLite bÃªn dÆ°á»›i> Â· cháº¡y lÃºc <giá»> |
+| Owner | <chá»©c danh nghiá»‡p vá»¥> |
+| Khi trÆ°á»£t | Má»Ÿ sá»± cá»‘ má»©c <1/2/3>, bÃ¡o <ai> |
+| Phá»¥c vá»¥ quyáº¿t Ä‘á»‹nh | <bÃªn dÃ¹ng vÃ  quyáº¿t Ä‘á»‹nh> |
+
+```sql
+-- tráº£ vá» tá»· lá»‡ Ä‘áº¡t (0â€“1) hoáº·c sá»‘ dÃ²ng vi pháº¡m
+```
+
+
+---OWNERS---
+# Vai trÃ² theo CDE Â· giáº£ Ä‘á»‹nh bÃ i lÃ m cÃ¡ nhÃ¢n
+
+KhÃ´ng cÃ³ RACI NgÃ y 2/catalog NgÃ y 3 trong repo. CÃ¡c vai trÃ² dÆ°á»›i Ä‘Ã¢y lÃ  Ä‘á» xuáº¥t thiáº¿t káº¿, CHÆ¯A Ä‘Æ°á»£c tá»• chá»©c xÃ¡c nháº­n; khÃ´ng trÃ¬nh bÃ y nhÆ° dá»¯ kiá»‡n Ä‘Ã£ duyá»‡t. Chá»§ repo cáº§n xÃ¡c nháº­n trÆ°á»›c khi váº­n hÃ nh thá»±c táº¿.
+
+| CDE | Owner nghiá»‡p vá»¥ | Steward | Custodian |
+|---|---|---|---|
+| chuyen_di.gia_cuoc_vnd | TrÆ°á»Ÿng khá»‘i TÃ i chÃ­nh | ChuyÃªn viÃªn kiá»ƒm soÃ¡t doanh thu | Data Engineering |
+| thanh_toan.so_tien, thanh_toan.don_vi | TrÆ°á»Ÿng khá»‘i TÃ i chÃ­nh | Káº¿ toÃ¡n Ä‘á»‘i soÃ¡t | Data Engineering |
+| chuyen_di.trang_thai | GiÃ¡m Ä‘á»‘c Váº­n hÃ nh | ChuyÃªn viÃªn váº­n hÃ nh chuyáº¿n | Data Engineering |
+| chuyen_di.tai_xe_id | GiÃ¡m Ä‘á»‘c Váº­n hÃ nh | ChuyÃªn viÃªn quáº£n lÃ½ tÃ i xáº¿ | Data Engineering |
+| chuyen_di.kenh | GiÃ¡m Ä‘á»‘c Kinh doanh | ChuyÃªn viÃªn quáº£n lÃ½ kÃªnh | Data Engineering |
+
+
+---PROMO STATS---
+python : The term 'python' is not recognized as the name of a cmdlet, function, script file, or operable program. 
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:11 char:6
++ '@ | python -
++      ~~~~~~
+    + CategoryInfo          : ObjectNotFound: (python:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+
+2026-12-03T04:16:07.211362Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `base_instructions` at line 140 column 5
+2026-12-03T04:16:11.999074Z ERROR codex_core::tools::router: error=Exit code: 1
+Wall time: 0.5 seconds
+Output:
+### DQ-R01 Â· MÃ£ khuyáº¿n mÃ£i há»£p lá»‡ trÃªn chuyáº¿n Ä‘i
+
+| TrÆ°á»ng | GiÃ¡ trá»‹ |
+|---|---|
+| Chiá»u | há»£p lá»‡ |
+| CDE vÃ  pháº¡m vi | `chuyen_di.ma_khuyen_mai` Â· toÃ n bá»™ báº£n ghi chuyáº¿n Ä‘i theo tá»«ng láº§n trÃ­ch xuáº¥t |
+| NgÆ°á»¡ng | 0 dÃ²ng vi pháº¡m má»—i láº§n trÃ­ch xuáº¥t Â· **Ä‘á» xuáº¥t, chá» owner nghiá»‡p vá»¥ phÃª duyá»‡t** |
+| Äo báº±ng | Truy váº¥n SQLite bÃªn dÆ°á»›i Â· cháº¡y sau má»—i láº§n náº¡p dá»¯ liá»‡u |
+| Owner | **Chá» xÃ¡c nháº­n**; Ä‘á» xuáº¥t: GiÃ¡m Ä‘á»‘c Kinh doanh. Steward Ä‘á» xuáº¥t: ChuyÃªn viÃªn quáº£n lÃ½ kÃªnh. KhÃ´ng thay tháº¿ RACI Ä‘Ã£ duyá»‡t. |
+| Khi trÆ°á»£t | Má»Ÿ sá»± cá»‘ má»©c 2 náº¿u cÃ³ Ã­t nháº¥t 1 dÃ²ng vi pháº¡m; bÃ¡o owner nghiá»‡p vá»¥ Ä‘á» xuáº¥t vÃ  steward Ä‘á» xuáº¥t Ä‘á»ƒ xÃ¡c nháº­n, Ä‘á»“ng thá»i chuyá»ƒn cÃ¡c dÃ²ng lá»—i sang hÃ ng chá» xá»­ lÃ½. |
+| Phá»¥c vá»¥ quyáº¿t Ä‘á»‹nh | XÃ¡c Ä‘á»‹nh cÃ¡c chuyáº¿n Ä‘i cÃ³ mÃ£ khuyáº¿n mÃ£i khÃ´ng thá»ƒ dÃ¹ng Ä‘á»ƒ Ä‘á»‘i soÃ¡t hiá»‡u quáº£ chÆ°Æ¡ng trÃ¬nh vÃ  doanh thu; khÃ´ng tá»± Ä‘á»™ng sá»­a dá»¯ liá»‡u nguá»“n. |
+| Nguá»“n | `du-lieu/chuyen_di_tuan48.csv`; hiá»‡n cÃ³ 363 dÃ²ng, trong Ä‘Ã³ 3 dÃ²ng mang mÃ£ `FREE100`, 360 dÃ²ng Ä‘á»ƒ trá»‘ng. |
+
+Quy táº¯c nghiá»‡p vá»¥ Ä‘á» xuáº¥t: giÃ¡ trá»‹ trá»‘ng lÃ  há»£p lá»‡ vÃ¬ mÃ£ khuyáº¿n mÃ£i lÃ  tÃ¹y chá»n. Khi cÃ³ giÃ¡ trá»‹, mÃ£ pháº£i lÃ  chuá»—i khÃ´ng cÃ³ khoáº£ng tráº¯ng Ä‘áº§u/cuá»‘i, chá»‰ gá»“m chá»¯ in hoa, chá»¯ sá»‘, dáº¥u gáº¡ch ngang hoáº·c gáº¡ch dÆ°á»›i. Viá»‡c Ä‘á»‘i chiáº¿u mÃ£ vá»›i danh má»¥c chÆ°Æ¡ng trÃ¬nh khuyáº¿n mÃ£i chÆ°a thá»ƒ thá»±c hiá»‡n vÃ¬ repo chÆ°a cÃ³ báº£ng danh má»¥c; cáº§n owner xÃ¡c nháº­n nguá»“n tham chiáº¿u vÃ  ngoáº¡i lá»‡ trÆ°á»›c khi bá»• sung.
+
+```sql
+-- Tráº£ vá» sá»‘ dÃ²ng vi pháº¡m; thay :ngay_trich báº±ng ngÃ y/khÃ³a láº§n trÃ­ch xuáº¥t.
+WITH src AS (
+  SELECT
+    chuyen_id,
+    ma_khuyen_mai
+  FROM chuyen_di
+  WHERE ngay_trich = :ngay_trich
+), violations AS (
+  SELECT chuyen_id, ma_khuyen_mai
+  FROM src
+  WHERE ma_khuyen_mai IS NOT NULL
+    AND (
+      trim(ma_khuyen_mai) = ''
+      OR ma_khuyen_mai <> trim(ma_khuyen_mai)
+      OR ma_khuyen_mai GLOB '*[^A-Z0-9_-]*'
+    )
+)
+SELECT COUNT(*) AS so_dong_vi_pham
+FROM violations;
+```
+
+LÆ°u Ã½ triá»ƒn khai: náº¿u báº£ng váº­t lÃ½ chÆ°a cÃ³ `ngay_trich`, cáº§n gáº¯n khÃ³a/láº§n trÃ­ch xuáº¥t á»Ÿ lá»›p staging trÆ°á»›c khi cháº¡y; khÃ´ng lá»c theo má»™t `chuyen_id` cá»¥ thá»ƒ.
+
+---STATUS---
+fatal: not a git repository (or any of the parent directories): .git
+
+2026-12-03T04:16:12.061412Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `base_instructions` at line 140 column 5

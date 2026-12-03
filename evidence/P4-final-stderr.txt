@@ -1,0 +1,13 @@
+2026-12-03T04:19:58.387932Z ERROR codex_models_manager::cache: failed to load models cache: missing field `base_instructions` at line 140 column 5
+2026-12-03T04:20:09.614122Z ERROR codex_core::tools::router: error=Exit code: 1
+Wall time: 0.5 seconds
+Output:
+Get-Content : Cannot find path 'C:\Users\phamt\.agents\skills\caseco-dq-profile\SKILL.md' because it does not exist.
+At line:2 char:1
++ Get-Content -Raw 'C:\Users\phamt\.agents\skills\caseco-dq-profile\SKI ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\phamt\...rofile\SKILL.md:String) [Get-Content], ItemNotFoundEx 
+   ception
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetContentCommand
+ 
+

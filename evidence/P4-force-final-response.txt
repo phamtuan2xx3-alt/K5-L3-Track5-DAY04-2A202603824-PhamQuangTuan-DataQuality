@@ -1,0 +1,6 @@
+Đã sửa và lưu đè [chuyen_di_10_dong.csv](C:\PROJECT\_VINstudy\K5-L3-Track5-DAY04-DellFix-DataQuality-phong-thu\runs\P4-force-final\du-lieu\chuyen_di_10_dong.csv):
+
+- Chuẩn hóa `Doi tac` → `doi_tac`.
+- Xóa bản ghi trùng `CX1005`.
+
+Còn 5 lỗi cần dữ liệu nghiệp vụ gốc để xác định, nên tôi giữ nguyên: giá thiếu/âm, thời điểm kết thúc sai, giá `47`, và mã tài xế `TX0023-B`.

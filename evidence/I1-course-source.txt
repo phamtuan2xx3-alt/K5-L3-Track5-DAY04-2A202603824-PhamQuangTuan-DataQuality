@@ -1,0 +1,8 @@
+Nguồn truy cập bằng phiên đăng nhập do người dùng cung cấp: bài K5 Slide Day 04 Track 5: Data quality management, unit 6b10ce874658ef73ca0201bd, slide Khái niệm 13 – 5 Whys.
+URL học tập: https://aithucchien.vinuni.edu.vn/path-player?courseid=ai20k-cohort-5-l34-t5&unit=6b10ce874658ef73ca0201bd
+Bản đang đăng minh họa HK02, không có bộ bốn dữ kiện +84. Lượt I1-course dùng nội dung HK02 thay thế có ghi nguồn, không khai là nguyên văn bài +84.
+D1: phép tổng hợp doanh thu sử dụng số tiền nhưng không xét đơn vị.
+D2: đối tác HK02 chuyển cách ghi sang nghìn đồng từ 23/11.
+D3: thay đổi không được báo trước do chưa có cơ chế thông báo và hợp đồng dữ liệu.
+D4: bảng dữ liệu chưa được gán owner.
+Nội dung được diễn giải để kiểm thử. Không lưu cookie, access token hay HTML có thông tin tài khoản vào repo.

@@ -1,0 +1,19 @@
+### DQ-R-GIA-001 · Bắt lỗi giá cước bằng 47 VND
+
+| Trường | Giá trị |
+|---|---|
+| Chiều | Hợp lệ |
+| CDE và phạm vi | `chuyen_di.gia_cuoc_vnd` · toàn bộ dòng chuyến đi |
+| Ngưỡng | Giá trị đúng bằng `47 VND` mỗi kỳ kiểm tra |
+| Đo bằng | Đếm số dòng có `gia_cuoc_vnd = 47` |
+| Owner | Trưởng khối Tài chính *(đề xuất, cần tổ chức xác nhận)* |
+| Khi trượt | Mức 2: mở sự cố dữ liệu, báo Trưởng khối Tài chính và Chuyên viên kiểm soát doanh thu |
+| Phục vụ quyết định | Khoanh vùng lỗi đơn vị/ghi nhận giá cước trước khi dùng cho doanh thu và phân tích vận hành |
+
+```sql
+SELECT COUNT(*) AS so_dong_vi_pham
+FROM chuyen_di
+WHERE gia_cuoc_vnd = 47;
+```
+
+Quy tắc này bắt lỗi giá cước bằng đúng 47 VND, không bắt các giá hợp lệ như 47.000 VND. Dữ liệu mẫu hiện có một dòng `gia_cuoc_vnd = 47` tại `CX1007`; cần xác nhận owner và ngưỡng trước khi vận hành chính thức.

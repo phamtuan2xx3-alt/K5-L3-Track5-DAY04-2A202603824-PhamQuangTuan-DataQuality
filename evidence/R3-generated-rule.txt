@@ -1,0 +1,38 @@
+### DQ-R01 · Mã khuyến mãi hợp lệ trên chuyến đi
+
+| Trường | Giá trị |
+|---|---|
+| Chiều | hợp lệ |
+| CDE và phạm vi | `chuyen_di.ma_khuyen_mai` · toàn bộ bản ghi chuyến đi theo từng lần trích xuất |
+| Ngưỡng | 0 dòng vi phạm mỗi lần trích xuất · **đề xuất, chờ owner nghiệp vụ phê duyệt** |
+| Đo bằng | Truy vấn SQLite bên dưới · chạy sau mỗi lần nạp dữ liệu |
+| Owner | **Chờ xác nhận**; đề xuất: Giám đốc Kinh doanh. Steward đề xuất: Chuyên viên quản lý kênh. Không thay thế RACI đã duyệt. |
+| Khi trượt | Mở sự cố mức 2 nếu có ít nhất 1 dòng vi phạm; báo owner nghiệp vụ đề xuất và steward đề xuất để xác nhận, đồng thời chuyển các dòng lỗi sang hàng chờ xử lý. |
+| Phục vụ quyết định | Xác định các chuyến đi có mã khuyến mãi không thể dùng để đối soát hiệu quả chương trình và doanh thu; không tự động sửa dữ liệu nguồn. |
+| Nguồn | `du-lieu/chuyen_di_tuan48.csv`; hiện có 363 dòng, trong đó 3 dòng mang mã `FREE100`, 360 dòng để trống. |
+
+Quy tắc nghiệp vụ đề xuất: giá trị trống là hợp lệ vì mã khuyến mãi là tùy chọn. Khi có giá trị, mã phải là chuỗi không có khoảng trắng đầu/cuối, chỉ gồm chữ in hoa, chữ số, dấu gạch ngang hoặc gạch dưới. Việc đối chiếu mã với danh mục chương trình khuyến mãi chưa thể thực hiện vì repo chưa có bảng danh mục; cần owner xác nhận nguồn tham chiếu và ngoại lệ trước khi bổ sung.
+
+```sql
+-- Trả về số dòng vi phạm; thay :ngay_trich bằng ngày/khóa lần trích xuất.
+WITH src AS (
+  SELECT
+    chuyen_id,
+    ma_khuyen_mai
+  FROM chuyen_di
+  WHERE ngay_trich = :ngay_trich
+), violations AS (
+  SELECT chuyen_id, ma_khuyen_mai
+  FROM src
+  WHERE ma_khuyen_mai IS NOT NULL
+    AND (
+      trim(ma_khuyen_mai) = ''
+      OR ma_khuyen_mai <> trim(ma_khuyen_mai)
+      OR ma_khuyen_mai GLOB '*[^A-Z0-9_-]*'
+    )
+)
+SELECT COUNT(*) AS so_dong_vi_pham
+FROM violations;
+```
+
+Lưu ý triển khai: nếu bảng vật lý chưa có `ngay_trich`, cần gắn khóa/lần trích xuất ở lớp staging trước khi chạy; không lọc theo một `chuyen_id` cụ thể.

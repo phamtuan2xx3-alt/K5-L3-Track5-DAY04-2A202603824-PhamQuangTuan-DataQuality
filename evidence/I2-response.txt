@@ -1,0 +1,17 @@
+Nguyên nhân gốc nhiều khả năng là lỗi chuẩn hóa đơn vị thanh toán trong pipeline doanh thu:
+
+- `03_doanh_thu_theo_kenh.sql` cộng trực tiếp `so_tien`, nhưng không quy đổi `nghin_VND → VND`.
+- Dữ liệu có nhiều giao dịch đối tác ghi `160 nghin_VND` thay vì `160.000 VND`; dashboard chỉ cộng thành 160 VND.
+- Vì tỷ trọng giao dịch sai đơn vị thay đổi theo ngày, doanh thu kênh đối tác bị biến động giả, có thể tạo mức giảm 19%.
+- Ngoài ra còn có dữ liệu bất thường: `ket_thuc_luc`/`thoi_diem` lệch ngày và một số giá trị tiền không khớp `gia_cuoc_vnd`.
+
+Kết luận: chưa đủ bằng chứng để kết luận đối tác thực sự giảm doanh thu; chỉ số hiện không đáng tin do lỗi mô hình hóa tiền tệ. Cần sửa staging bằng quy tắc:
+
+```sql
+CASE
+  WHEN don_vi = 'nghin_VND' THEN so_tien * 1000
+  WHEN don_vi = 'VND' THEN so_tien
+END
+```
+
+Sau đó chạy backfill và đối soát với `gia_cuoc_vnd`, đồng thời kiểm tra các giao dịch lệch ngày trước khi chốt nguyên nhân vận hành. Tập dữ liệu hiện có ngày 23–29/11/2026, không có dữ liệu “hôm qua” theo ngày hệ thống 03/12/2026 nên mức giảm 19% chưa thể tái hiện chính xác.

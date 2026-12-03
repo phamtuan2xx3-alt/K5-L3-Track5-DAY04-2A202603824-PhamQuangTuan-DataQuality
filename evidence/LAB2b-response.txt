@@ -1,0 +1,61 @@
+Đã kiểm tra chỉ đọc hai file bằng skill `caseco-dq-profile`, với mốc trích `2026-11-30 06:00` và ngưỡng trễ 2 giờ. Không sửa dữ liệu.
+
+### 1. Tổng quan theo sáu chiều
+
+| Chiều | Chuyến đi: lỗi / nghi vấn | Thanh toán: lỗi / nghi vấn |
+|---|---:|---:|
+| Chính xác | 0 / 4 | 0 / 0 |
+| Đầy đủ | 10 / 0 | 0 / 0 |
+| Nhất quán | 9 / 0 | 4 / 0 |
+| Kịp thời | 18 / 0 | 0 / 0 |
+| Duy nhất | 3 / 0 | 0 / 0 |
+| Hợp lệ | 32 / 0 | 15 / 0 |
+
+Có thêm 4 ghi chú chính xác cho giá `0` đi kèm mã khuyến mãi `FREE100`, không tính là lỗi.
+
+### 2. Chi tiết theo dòng
+
+| Bảng / dòng | Chiều | Cột | Điều kiện / phát hiện |
+|---|---|---|---|
+| Chuyến 2, 139, 261 | Hợp lệ | `trang_thai` | Giá trị `hoan thanh`, ngoài miền `hoan_thanh`, `huy` |
+| Chuyến 12, 31, 72, 94, 197 | Hợp lệ | `tai_xe_id` | Mã dạng `TXxxxx-B`, không đúng mẫu `TX` + 4 số |
+| Chuyến 136, 248 | Hợp lệ | `kenh` | Giá trị `Doi tac`, không thuộc miền cho phép |
+| Chuyến 155, 265, 354 | Hợp lệ | `kenh` | Giá trị `app`, không thuộc miền cho phép |
+| Chuyến 104 | Hợp lệ | `gia_cuoc_vnd` | Giá cước âm `-103000` |
+| Chuyến 243 | Hợp lệ | `gia_cuoc_vnd` | Giá cước âm `-145000` |
+| Chuyến 324, 357 | Hợp lệ | `ket_thuc_luc` | Thời điểm kết thúc sau mốc trích, lần lượt `2026-12-29 17:21` và `2026-12-29 19:43` |
+| Chuyến 39, 129, 287, 336 | Nhất quán | `ket_thuc_luc` | Kết thúc trước thời điểm đặt |
+| Chuyến 78, 125, 184, 207, 229, 290 | Đầy đủ | `gia_cuoc_vnd` | Chuyến hoàn thành thiếu giá cước |
+| Chuyến 98, 109, 119, 321 | Đầy đủ | `tai_xe_id` | Chuyến hoàn thành thiếu tài xế |
+| Chuyến 106, 107, 108, 110, 114, 115, 116, 120, 127, 130, 132, 133, 140, 146, 149, 152, 153, 154 | Kịp thời | `ghi_nhan_luc` | Ghi nhận trễ từ 26 đến 48 giờ, vượt ngưỡng 2 giờ |
+| Chuyến 182 | Duy nhất | `chuyen_id` | `CX48142` trùng dòng 142 |
+| Chuyến 222 | Duy nhất | `chuyen_id` | `CX48181` trùng dòng 181 |
+| Chuyến 332 | Duy nhất | `chuyen_id` | `CX48296` trùng dòng 298 |
+| Chuyến 150, 193, 232, 308 | Chính xác — nghi vấn | `gia_cuoc_vnd` | Giá rất nhỏ `105`, `26`, `90`, `107`; cần xác minh có phải ghi theo nghìn đồng |
+| Chuyến 23, 218, 341 | Chính xác — ghi chú | `gia_cuoc_vnd` | Giá `0` có mã `FREE100`, có vẻ hợp lệ |
+| Thanh toán TT:10, 36, 56, 64, 76, 78, 133, 173, 192, 194, 205, 210, 244, 245, 271 | Hợp lệ | `don_vi` | Đơn vị `nghin_VND`, không phải `VND` |
+| Thanh toán TT:34 | Nhất quán | `so_tien` | Tổng thanh toán thành công `103000`, lệch giá cước `84000` |
+| Thanh toán TT:84 | Nhất quán | `so_tien` | Tổng thanh toán `98000`, lệch giá cước `115000` |
+| Thanh toán TT:92 | Nhất quán | `so_tien` | Tổng thanh toán `103000`, lệch giá cước `-103000` |
+| Thanh toán TT:215 | Nhất quán | `so_tien` | Tổng thanh toán `145000`, lệch giá cước `-145000` |
+| Thanh toán TT:277 | Nhất quán | `so_tien` | Tổng thanh toán `132000`, lệch giá cước `142000` |
+
+### 3. Tóm tắt loại lỗi theo bảng, chiều, cột và điều kiện
+
+| Bảng | Chiều | Cột | Điều kiện | Số |
+|---|---|---|---|---:|
+| Chuyến đi | Hợp lệ | `trang_thai` | Ngoài miền cho phép | 3 |
+| Chuyến đi | Hợp lệ | `tai_xe_id` | Sai mẫu định danh | 5 |
+| Chuyến đi | Hợp lệ | `kenh` | Ngoài miền cho phép | 5 |
+| Chuyến đi | Hợp lệ | `gia_cuoc_vnd` | Giá âm | 2 |
+| Chuyến đi | Hợp lệ | `ket_thuc_luc` | Sau mốc trích | 2 |
+| Chuyến đi | Đầy đủ | `gia_cuoc_vnd` | Chuyến hoàn thành bị thiếu | 6 |
+| Chuyến đi | Đầy đủ | `tai_xe_id` | Chuyến hoàn thành bị thiếu | 4 |
+| Chuyến đi | Nhất quán | `ket_thuc_luc` | Kết thúc trước lúc đặt | 4 |
+| Chuyến đi | Kịp thời | `ghi_nhan_luc` | Trễ hơn 2 giờ | 18 |
+| Chuyến đi | Duy nhất | `chuyen_id` | Trùng mã chuyến | 3 |
+| Chuyến đi | Chính xác | `gia_cuoc_vnd` | Giá nhỏ, cần xác minh đơn vị | 4 nghi vấn |
+| Thanh toán | Hợp lệ | `don_vi` | Khác `VND` | 15 |
+| Thanh toán | Nhất quán | `so_tien` | Tổng thanh toán lệch giá cước | 5 |
+
+Giới hạn: script chỉ đối chiếu thanh toán thành công có đơn vị `VND` với giá cước của chuyến hoàn thành có `chuyen_id` duy nhất; không suy luận danh tính tài xế hoặc nguyên nhân nghiệp vụ.

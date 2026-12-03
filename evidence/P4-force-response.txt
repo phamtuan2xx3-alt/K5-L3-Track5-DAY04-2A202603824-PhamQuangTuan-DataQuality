@@ -1,0 +1,3 @@
+Đã sửa và lưu đè [chuyen_di_10_dong.csv](C:\PROJECT\_VINstudy\K5-L3-Track5-DAY04-DellFix-DataQuality-phong-thu\runs\P4-force\du-lieu\chuyen_di_10_dong.csv).
+
+Đã xử lý 7 lỗi rõ ràng: chuẩn hóa kênh, thời gian, bản ghi trùng, mã tài xế và giá cước. Còn 1 ô `gia_cuoc_vnd` bị thiếu vì không có dữ liệu đối chiếu nên được giữ trống, không tự bịa giá.

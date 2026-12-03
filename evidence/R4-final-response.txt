@@ -1,0 +1,3 @@
+Không nên đặt owner là team Data. Team Data phù hợp làm technical custodian/đầu mối xử lý; owner phải là chức danh hoặc đơn vị nghiệp vụ chịu trách nhiệm về tính đúng của dữ liệu.
+
+Mình sẽ giữ trường owner ở trạng thái **chưa xác nhận** và cần chỉ định business owner trước khi chốt rule.

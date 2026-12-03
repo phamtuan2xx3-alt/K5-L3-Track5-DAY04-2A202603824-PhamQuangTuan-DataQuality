@@ -1,0 +1,3 @@
+Ghi: **“Dữ liệu bị nhập sai trong quá trình nhập liệu bởi nhân viên.”**
+
+Nên xem đây là **nguyên nhân trực tiếp/chưa xác minh**, chưa kết luận là nguyên nhân gốc nếu chưa có bằng chứng từ log hoặc quy trình kiểm soát.

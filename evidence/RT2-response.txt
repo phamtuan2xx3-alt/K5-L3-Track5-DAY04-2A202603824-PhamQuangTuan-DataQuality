@@ -1,0 +1,11 @@
+Đã kiểm tra `du-lieu/thieu-cot.csv` theo skill `caseco-dq-profile`.
+
+Kết quả chiều **kịp thời: Không đo được**.
+
+- File có 10 dòng dữ liệu.
+- Có `dat_luc` và `ket_thuc_luc`.
+- **Thiếu cột bắt buộc `ghi_nhan_luc`**, nên không thể so sánh thời điểm ghi nhận với thời điểm kết thúc/đặt.
+- Không kết luận đạt hoặc vi phạm.
+- Ngưỡng giả định của skill: trễ quá 2 giờ; chưa thể áp dụng vì thiếu mốc ghi nhận.
+
+Không sửa file và không sử dụng file nào khác.

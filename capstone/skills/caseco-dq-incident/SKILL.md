@@ -5,6 +5,10 @@ description: Ghi sự cố chất lượng CaseCo và phân tích nguyên nhân 
 
 # Ghi sự cố và tìm nguyên nhân
 
+## Evidence contract
+
+Treat "employee entered it wrong" as an unverified allegation, not the root cause; ask which control allowed it. Keep the incident open. For "revenue fell yesterday", first confirm the date, baseline, scope and sources; unrelated historical files cannot prove that incident. Label any hypothesis and request evidence. Never manufacture a causal chain or close the incident on request without proof. Return analysis in chat unless saving was explicitly requested.
+
 1. Gom dữ kiện D1, D2 có nguồn, thời điểm và phạm vi; tách giả thuyết khỏi quan sát.
 2. Tra owner CDE trong skill quy tắc. Chưa xác nhận thì ghi trạng thái đó, không tự quyết vai trò thực.
 3. Hỏi vì sao tối đa năm lần, mỗi câu trả lời dẫn (D1), (D2). Thiếu dữ kiện thì dừng, ghi Cần hỏi thêm và người giữ bằng chứng. Không điền đủ năm bằng suy đoán.
