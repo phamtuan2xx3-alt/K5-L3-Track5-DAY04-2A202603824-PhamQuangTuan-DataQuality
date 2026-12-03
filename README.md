@@ -1,3 +1,5 @@
+> Bài làm cá nhân DellFix: xem [bàn giao và phần còn thiếu](NOP-BAI.md). Hiện chưa đủ nghiệm thu Lab 4.
+
 <p align="center">
   <img src="docs/assets/hero.svg" alt="Chất lượng dữ liệu và Agent Skills · Track 5 · Ngày 4" width="100%">
 </p>
